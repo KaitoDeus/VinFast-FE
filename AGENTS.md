@@ -18,7 +18,17 @@ Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-ev-p
 ## Local Skills & References
 - `.agents/skills/vinfast-nextjs-frontend/SKILL.md`
 - `.agents/skills/vinfast-fullstack-qa/SKILL.md`
+- `.agents/skills/unslop/SKILL.md`
+- `.agents/skills/impeccable/SKILL.md`
+- `.agents/skills/vercel-react-best-practices/SKILL.md`
+- `.agents/skills/tailwind-design-system/SKILL.md`
+- `.agents/skills/webapp-testing/SKILL.md`
 - [CLAUDE.md](CLAUDE.md)
 - [docs/SRS.md](docs/SRS.md)
 - [MEMORY.md](MEMORY.md)
 - [CONTRIBUTING.md](CONTRIBUTING.md)
+
+## Tooling Hygiene (`INK-Q/agy-fast`)
+- **Reads:** Use parallel `read_file` for `<=800`-line files; use `quick_outline` / `read_slices` for large files.
+- **Search:** Batch `>=2` `text`/`regex`/`symbol`/`glob`/`git` queries into `batch_search`.
+- **Edits & Checks:** Batch multi-file edits into `apply_edits` and parallel shell checks into `run_checks` (subagents without MCP can use `agy-fast-mcp --cli`).
