@@ -1,4 +1,4 @@
-# VinFast-FE (`vinfast-ev-platform`)
+# VinFast-FE (`vinfast-fe`)
 
 Frontend Next.js 16.3 cho **Trang giới thiệu & Đặt cọc B2C VinFast EV (`/`)**, **Hệ thống Xác thực (`/login`, `/register`, `/forgot-password`)**, và **Dashboard Quản trị Đội xe (`/dashboard/*`)**.
 

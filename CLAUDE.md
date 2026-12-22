@@ -1,4 +1,4 @@
-# VinFast EV Platform - AI Agent Instructions
+# VinFast - AI Agent Instructions
 
 This document provides mandatory project context, coding standards, and operational guidelines for all AI Coding Agents (Claude Code, Antigravity, Cursor, Windsurf, Copilot).
 

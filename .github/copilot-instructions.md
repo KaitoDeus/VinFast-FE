@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions - VinFast EV Platform
+# GitHub Copilot Instructions - VinFast
 
 This repository is built with Next.js 16 (App Router), TypeScript, and Tailwind CSS v4.
 

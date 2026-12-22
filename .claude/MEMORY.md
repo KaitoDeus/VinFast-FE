@@ -1,12 +1,12 @@
-# VinFast EV Platform - Project Memory, Architecture & Future Roadmap
+# VinFast - Project Memory, Architecture & Future Roadmap
 
-Tài liệu này ghi lại toàn bộ **lịch sử tiến trình phát triển**, **kiến trúc hệ thống**, **Project Memory (Bộ nhớ dự án)** và **giáo án lộ trình tương lai** của nền tảng VinFast EV Platform.
+Tài liệu này ghi lại toàn bộ **lịch sử tiến trình phát triển**, **kiến trúc hệ thống**, **Project Memory (Bộ nhớ dự án)** và **giáo án lộ trình tương lai** của nền tảng VinFast.
 
 ---
 
 ## 📌 1. Tổng Quan Dự Án (Project Overview)
 
-**VinFast EV Platform** là hệ thống web doanh nghiệp kép tích hợp 3 phân hệ chủ lực:
+**VinFast** là hệ thống web doanh nghiệp kép tích hợp 3 phân hệ chủ lực:
 1. **B2C Consumer Landing Page (`/`)**: Trang giới thiệu và đặt cọc chính thức các dòng xe máy điện thông minh VinFast (Klara, Feliz, Vento, Evo200) với thiết kế song ngữ (VI/EN) và hỗ trợ chuyển đổi Light/Dark mode.
 2. **Authentication Suite (`/login`, `/register`, `/forgot-password`)**: Hệ thống xác thực đăng nhập, đăng ký với thanh đo độ mạnh mật khẩu, đặt lại mật khẩu và nhập mã OTP 6 số thời gian thực, đồng bộ cờ quốc gia SVG vector `🇻🇳 VIE` / `🇺🇸 ENG`.
 3. **B2B Fleet Management & Car Rental Dashboard (`/dashboard/*`)**: Bảng điều khiển quản trị vận hành đội xe điện toàn diện, quản lý định vị GPS trực tiếp, luồng tin nhắn khách hàng, hợp đồng thuê xe, tài xế, lịch bảo dưỡng và hạch toán tài chính. Toàn bộ Dashboard được **khóa cứng chế độ Dark Mode chuẩn than chì `#1f1f1f`**.
@@ -17,7 +17,7 @@ Tài liệu này ghi lại toàn bộ **lịch sử tiến trình phát triển*
 
 ```mermaid
 timeline
-    title Tiến trình phát triển VinFast EV Platform
+    title Tiến trình phát triển VinFast
     Phase 1 : B2C Landing Page (Desktop & Mobile) : Đa ngôn ngữ VI/EN & Đổi theme : 360° Color Picker & Specs & SEO JSON-LD
     Phase 2 : B2B Fleet Management Dashboard : Tracking GPS (OpenStreetMap) : Messages Chat System : Bookings & Units & Financials
     Phase 3 : Căn chỉnh UI/UX theo Figma : Tiêu đề động TopHeader : Sửa Sidebar chữ đen thuần, không mờ hover : Bản đồ GPS tối ưu

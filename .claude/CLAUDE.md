@@ -1,6 +1,6 @@
-# VinFast EV Platform - AI Assistant Guide (Claude & AI Coding Agents)
+# VinFast - AI Assistant Guide (Claude & AI Coding Agents)
 
-This repository contains the **VinFast EV Platform**, an enterprise-grade web application built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS v4**. It features an official consumer landing page for smart electric scooters and a full-featured B2B fleet management & car rental admin dashboard.
+This repository contains the **VinFast**, an enterprise-grade web application built with **Next.js 16 (App Router)**, **TypeScript**, and **Tailwind CSS v4**. It features an official consumer landing page for smart electric scooters and a full-featured B2B fleet management & car rental admin dashboard.
 
 ---
 

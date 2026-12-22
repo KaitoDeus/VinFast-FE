@@ -1,4 +1,4 @@
-# VinFast EV Platform - Master Design System
+# VinFast - Master Design System
 
 ## 🎨 1. Core Color Palette
 

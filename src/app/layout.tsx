@@ -10,7 +10,7 @@ const mulish = Mulish({
 });
 
 export const metadata: Metadata = {
-  title: "VinFast EV Platform - Xe Máy Điện Thông Minh VinFast Chính Thức",
+  title: "VinFast - Xe Máy Điện Thông Minh VinFast Chính Thức",
   description:
     "Trang web chính thức VinFast EV. Khám phá các dòng xe máy điện thông minh VinFast Klara, Feliz, Vento, Evo200 với công nghệ pin CATL, trợ lý ảo AI và trạm sạc V-GREEN toàn quốc.",
   keywords: [
@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   authors: [{ name: "VinFast Vietnam", url: "https://vinfastauto.com" }],
   metadataBase: new URL("https://vinfast-ev.vn"),
   openGraph: {
-    title: "VinFast EV Platform - Xe Máy Điện Thông Minh",
+    title: "VinFast - Xe Máy Điện Thông Minh",
     description:
       "Tận hưởng công nghệ tiên phong từ VinFast: Động cơ điện Bosch, pin LFP/CATL sạc siêu nhanh, trợ lý ảo AI Tiếng Việt.",
     url: "https://vinfast-ev.vn",
-    siteName: "VinFast EV Platform",
+    siteName: "VinFast",
     images: [
       {
         url: "/section/sec1.png",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VinFast EV Platform - Xe Máy Điện Thông Minh",
+    title: "VinFast - Xe Máy Điện Thông Minh",
     description: "Xe máy điện thông minh VinFast - Công nghệ xanh cho tương lai.",
     images: ["/section/sec1.png"],
   },
@@ -73,7 +73,7 @@ const jsonLdSchema = {
     {
       "@type": "AutoDealer",
       "@id": "https://vinfast-ev.vn/#organization",
-      name: "VinFast Official EV Platform",
+      name: "VinFast Official VinFast",
       url: "https://vinfast-ev.vn",
       logo: "https://vinfast-ev.vn/VinFast-logo-2026.webp",
       image: "https://vinfast-ev.vn/section/Banner.png",

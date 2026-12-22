@@ -2,12 +2,12 @@
 name: vinfast-component-generator
 description: >-
   Expert guide for generating accessible, responsive, and type-safe React components
-  for the VinFast EV Platform (Landing Page and Fleet Management Dashboard).
+  for the VinFast (Landing Page and Fleet Management Dashboard).
 ---
 
 # VinFast Component Generator Skill
 
-This skill provides step-by-step instructions and templates for building new UI components in the VinFast EV Platform.
+This skill provides step-by-step instructions and templates for building new UI components in the VinFast.
 
 ## 🎯 Component Design Principles
 

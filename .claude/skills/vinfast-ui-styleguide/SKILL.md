@@ -2,7 +2,7 @@
 name: vinfast-ui-styleguide
 description: >-
   Reference for UI design tokens, color palettes, responsive rules, and aesthetics
-  for the VinFast EV Platform.
+  for the VinFast.
 ---
 
 # VinFast UI Styleguide Skill

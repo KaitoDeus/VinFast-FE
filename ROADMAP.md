@@ -1,4 +1,4 @@
-# Roadmap Phát triển MVP 2 Tháng — VinFast-FE (`vinfast-ev-platform`)
+# Roadmap Phát triển MVP 2 Tháng — VinFast-FE (`vinfast-fe`)
 
 **Mục tiêu:** Chuyển đổi `VinFast-FE` từ giao diện chạy mock data sang ứng dụng **MVP v1.0** kết nối hoàn chỉnh với `VinFast-BE`, giao diện đồng bộ Dark Mode / VinFast branding và có kiểm thử E2E trong vòng **8 tuần**.
 

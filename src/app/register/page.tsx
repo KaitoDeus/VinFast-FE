@@ -3,8 +3,8 @@ import { AuthLayout } from "@/components/auth/AuthLayout";
 import { SignUpForm } from "@/components/auth/SignUpForm";
 
 export const metadata: Metadata = {
-  title: "Sign Up | VinFast EV Platform",
-  description: "Create your VinFast EV Platform account.",
+  title: "Sign Up | VinFast",
+  description: "Create your VinFast account.",
 };
 
 export default function RegisterPage() {

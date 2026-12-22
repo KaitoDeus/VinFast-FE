@@ -2,7 +2,7 @@
 name: vinfast-data-modeling
 description: >-
   Guide for defining TypeScript interfaces in src/types/ and mock data collections
-  in src/data/ for the VinFast EV Platform.
+  in src/data/ for the VinFast.
 ---
 
 # VinFast Data Modeling Skill

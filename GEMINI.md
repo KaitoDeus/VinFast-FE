@@ -1,6 +1,6 @@
 # GEMINI.md - VinFast-FE Context
 
-Context guide for Gemini / Antigravity models operating in `VinFast-FE` (`vinfast-ev-platform`).
+Context guide for Gemini / Antigravity models operating in `VinFast-FE` (`vinfast-fe`).
 
 ## Repository Overview
 `VinFast-FE` is a Next.js 16.3 App Router frontend covering:

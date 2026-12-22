@@ -1,6 +1,6 @@
-# VinFast EV Platform - AGENTS.md
+# VinFast - AGENTS.md
 
-Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-ev-platform`).
+Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-fe`).
 
 ## Stack Overview
 - **Next.js 16.3** App Router

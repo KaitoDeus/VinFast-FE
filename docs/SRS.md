@@ -1,5 +1,5 @@
 # Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) — VinFast-FE
-## Nền tảng Giao diện VinFast EV & Dashboard Vận hành Đội xe (`vinfast-ev-platform`)
+## Nền tảng Giao diện VinFast EV & Dashboard Vận hành Đội xe (`vinfast-fe`)
 
 **Phiên bản:** 1.0.0  
 **Ngày cập nhật:** 2026-12-23  

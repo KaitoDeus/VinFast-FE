@@ -1,6 +1,6 @@
 # Hướng dẫn Đóng góp - VinFast-FE
 
-Cảm ơn bạn đã đóng góp cho `VinFast-FE` (`vinfast-ev-platform`).
+Cảm ơn bạn đã đóng góp cho `VinFast-FE` (`vinfast-fe`).
 
 ## 1. Quy trình Git
 - Branch chính: `main` (`https://github.com/KaitoDeus/VinFast-FE.git`).
