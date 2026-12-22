@@ -1,0 +1,19 @@
+name: Feature Request (VinFast-FE)
+description: Đề xuất màn hình, component hoặc tích hợp API mới cho Frontend
+title: "feat(scope): "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Tóm tắt tính năng
+      description: Mô tả UI/UX hoặc API cần tích hợp theo SRS.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Tiêu chí nghiệm thu (Acceptance Criteria)
+      placeholder: |
+        - Tuân thủ Dark Mode (#1f1f1f) nếu nằm trong /dashboard/*
+        - Pass npx tsc --noEmit và npm run lint

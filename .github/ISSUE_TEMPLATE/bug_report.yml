@@ -1,0 +1,23 @@
+name: Bug Report (VinFast-FE)
+description: Báo lỗi UI, responsive, theme hoặc tích hợp API trên Frontend
+title: "fix(scope): "
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: route
+    attributes:
+      label: Route bị lỗi
+      placeholder: "/dashboard/bookings hoặc /"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Mô tả lỗi & Các bước tái hiện
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console / Build Error (nếu có)
+      render: shell
