@@ -30,6 +30,8 @@ Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-fe`)
 - `.agents/skills/understand-domain/SKILL.md`
 - `.agents/skills/understand-explain/SKILL.md`
 - `.agents/skills/understand-onboard/SKILL.md`
+- `.agents/skills/archify/SKILL.md`
+- `.agents/skills/archify-pr/SKILL.md`
 - [CLAUDE.md](CLAUDE.md)
 - [docs/SRS.md](docs/SRS.md)
 - [MEMORY.md](MEMORY.md)
