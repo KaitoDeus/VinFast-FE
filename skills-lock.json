@@ -1,6 +1,18 @@
 {
   "version": 1,
   "skills": {
+    "design-taste-frontend": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "computedHash": "1de710a849b303f915aed0f9bde2e8df3d4b48d24c6da51d49a0cdda929da55c"
+    },
+    "diagram-design": {
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "computedHash": "879b634cf48f3d3f2d1e8c36b897c82d08f2f21850780a81ad79c363090c98b2"
+    },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
@@ -12,6 +24,36 @@
       "sourceType": "github",
       "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
       "computedHash": "9e60f9fad6a645b173f076102b76f67d2dc4a1c0867e26c4bff9b9c7dd7f99cd"
+    },
+    "taste-copywriting": {
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "computedHash": "91047a48250ce8db5663c73c50fdd90fd8dd321d2133d3a8e8056e754e6eba2d"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "381599cd05f3da61ba30e27ae84056b17b50437d8938f139746f11a16d5b78df"
+    },
+    "understand-domain": {
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github",
+      "skillPath": "understand-anything-plugin/skills/understand-domain/SKILL.md",
+      "computedHash": "c70abe161f3e0ff19b03e5f5b12dfe59243e1d0b1f3b389121bf405aaaa94915"
+    },
+    "understand-explain": {
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github",
+      "skillPath": "understand-anything-plugin/skills/understand-explain/SKILL.md",
+      "computedHash": "69b86d2946786291430c1b4c3ecf60ef0222896e982db6242f6c413e165d8078"
+    },
+    "understand-onboard": {
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github",
+      "skillPath": "understand-anything-plugin/skills/understand-onboard/SKILL.md",
+      "computedHash": "56119fb62b0da6a74a3718ca4c94f106307efa37d26e909476bd50eb9bc18d39"
     },
     "unslop": {
       "source": "heydamir/unslop",

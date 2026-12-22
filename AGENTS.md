@@ -23,6 +23,13 @@ Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-fe`)
 - `.agents/skills/vercel-react-best-practices/SKILL.md`
 - `.agents/skills/tailwind-design-system/SKILL.md`
 - `.agents/skills/webapp-testing/SKILL.md`
+- `.agents/skills/ui-ux-pro-max/SKILL.md`
+- `.agents/skills/design-taste-frontend/SKILL.md`
+- `.agents/skills/taste-copywriting/SKILL.md`
+- `.agents/skills/diagram-design/SKILL.md`
+- `.agents/skills/understand-domain/SKILL.md`
+- `.agents/skills/understand-explain/SKILL.md`
+- `.agents/skills/understand-onboard/SKILL.md`
 - [CLAUDE.md](CLAUDE.md)
 - [docs/SRS.md](docs/SRS.md)
 - [MEMORY.md](MEMORY.md)
