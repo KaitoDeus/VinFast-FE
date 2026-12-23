@@ -1,51 +1,158 @@
 "use client";
 
-import React, { useState } from "react";
-import { MOCK_TRACKING_VEHICLES } from "@/data";
-import {
-  TrackingSidebarList,
-  TrackingInfoBar,
-  TrackingMapCanvas,
-} from "@/components/dashboard/tracking";
+import React, { useCallback, useEffect, useState } from "react";
+import { RefreshCw, Search, Activity, Zap, Wifi, WifiOff } from "lucide-react";
+import { api } from "@/lib/api/client";
+import { subscribeTopic } from "@/lib/api/stomp";
+import { ChargingStationDto, TelemetryVehicleDto } from "@/lib/api/types";
+import { extractArray } from "@/lib/format";
+import { useLanguage } from "@/components/language-provider";
+import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
+import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
 export default function TrackingPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedVehicleId, setSelectedVehicleId] = useState("TRK-003");
+  const { lang } = useLanguage();
+  const [vehicles, setVehicles] = useState<TelemetryVehicleDto[]>([]);
+  const [stations, setStations] = useState<ChargingStationDto[]>([]);
+  const [selectedId, setSelectedId] = useState<string>("");
+  const [search, setSearch] = useState("");
+  const [wsLive, setWsLive] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const filteredVehicles = MOCK_TRACKING_VEHICLES.filter(
+  const loadSnapshot = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const [vRes, sRes] = await Promise.all([
+        api.get<TelemetryVehicleDto[]>("/tracking/vehicles"),
+        api.get<ChargingStationDto[]>("/tracking/charging-stations"),
+      ]);
+      const vList = extractArray<TelemetryVehicleDto>(vRes);
+      setVehicles(vList);
+      setStations(extractArray<ChargingStationDto>(sRes));
+      setSelectedId((prev) => prev || vList[0]?.id || "");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tải dữ liệu GPS.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const t = setTimeout(() => { void loadSnapshot(); }, 0);
+    const unsub = subscribeTopic("/topic/telemetry/fleet", (msg) => {
+      setWsLive(true);
+      try {
+        const update = JSON.parse(msg.body) as TelemetryVehicleDto;
+        setVehicles((prev) => {
+          const exists = prev.some((v) => v.id === update.id);
+          return exists ? prev.map((v) => (v.id === update.id ? update : v)) : [update, ...prev];
+        });
+      } catch {
+        // ignore malformed telemetry frames
+      }
+    });
+    return () => {
+      clearTimeout(t);
+      unsub();
+    };
+  }, [loadSnapshot]);
+
+  const filtered = vehicles.filter(
     (v) =>
-      v.clientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.carModel.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.carNumber.toLowerCase().includes(searchQuery.toLowerCase())
+      !search.trim() ||
+      v.name?.toLowerCase().includes(search.toLowerCase()) ||
+      v.plateNumber?.toLowerCase().includes(search.toLowerCase()) ||
+      v.id?.toLowerCase().includes(search.toLowerCase())
   );
 
-  const selectedVehicle =
-    filteredVehicles.find((v) => v.id === selectedVehicleId) ||
-    MOCK_TRACKING_VEHICLES.find((v) => v.id === "TRK-003") ||
-    filteredVehicles[0];
+  const selected = filtered.find((v) => v.id === selectedId) || filtered[0] || null;
+  const lat = selected?.coordinates?.[0] ?? 10.7951;
+  const lng = selected?.coordinates?.[1] ?? 106.7218;
+  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.03}%2C${lat - 0.02}%2C${lng + 0.03}%2C${lat + 0.02}&layer=mapnik&marker=${lat}%2C${lng}`;
 
   return (
     <div className="space-y-6">
-      {/* 2-column grid: left list (4 cols) | right info + map (8 cols) matching Wheelzie mockup */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left — vehicle list */}
-        <div className="lg:col-span-4">
-          <TrackingSidebarList
-            vehicles={filteredVehicles}
-            selectedVehicleId={selectedVehicle?.id || "TRK-003"}
-            onSelectVehicle={(v) => setSelectedVehicleId(v.id)}
-            searchQuery={searchQuery}
-            onSearchChange={setSearchQuery}
-            onAddCarClick={() => alert("Opening Add Vehicle to Tracking modal...")}
-          />
+      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+            <Activity className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Định vị GPS & Trạm sạc V-GREEN" : "Live GPS & V-GREEN Stations"}</h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
+              {wsLive ? <><Wifi className="w-3.5 h-3.5 text-emerald-600" /> STOMP /topic/telemetry/fleet Live</> : <><WifiOff className="w-3.5 h-3.5" /> REST Snapshot (STOMP listening)</>}
+            </p>
+          </div>
         </div>
-
-        {/* Right — info bar + map */}
-        <div className="lg:col-span-8 space-y-5">
-          {selectedVehicle && <TrackingInfoBar vehicle={selectedVehicle} />}
-          <TrackingMapCanvas />
-        </div>
+        <button type="button" onClick={() => void loadSnapshot()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+          <RefreshCw className="w-3.5 h-3.5" /> {lang === "vi" ? "Làm mới" : "Refresh"}
+        </button>
       </div>
+
+      {error && <ApiErrorBanner message={error} onRetry={() => void loadSnapshot()} />}
+
+      {loading ? (
+        <LoadingSkeleton rows={6} />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-4 space-y-4">
+            <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-4 space-y-3">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={lang === "vi" ? "Tìm xe, biển số..." : "Search vehicle..."} className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              </div>
+              <div className="space-y-2 max-h-[340px] overflow-y-auto">
+                {filtered.map((v) => (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => setSelectedId(v.id)}
+                    className={`w-full text-left p-3 rounded-xl border transition-colors cursor-pointer ${
+                      selected?.id === v.id
+                        ? "bg-sky-50 border-sky-300 dark:bg-sky-950/40 dark:border-sky-700/50"
+                        : "bg-slate-50 border-slate-200 dark:bg-[#262626] dark:border-[#333333]"
+                    }`}
+                  >
+                    <div className="flex justify-between text-xs font-bold text-slate-900 dark:text-white">
+                      <span>{v.name}</span>
+                      <span>{v.battery || `${v.batteryPercent ?? 0}%`}</span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{v.plateNumber || v.id} • {v.speed || `${v.speedKmh ?? 0} km/h`} • {v.status || "—"}</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-4 space-y-2.5">
+              <h3 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> {lang === "vi" ? "Trạm sạc V-GREEN" : "V-GREEN Stations"} ({stations.length})
+              </h3>
+              {stations.map((s) => (
+                <div key={s.id} className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#262626] border border-slate-200 dark:border-[#333333] text-[11px]">
+                  <p className="font-bold text-slate-900 dark:text-white">{s.name}</p>
+                  <p className="text-slate-600 dark:text-slate-400">{s.portsAvailable || `${s.availablePorts}/${s.totalPorts}`} • {s.power || `${s.powerKw} kW`}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 space-y-4">
+            {selected && (
+              <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div><span className="text-slate-600 dark:text-slate-400 block">{lang === "vi" ? "Xe" : "Vehicle"}</span><strong className="text-slate-900 dark:text-white">{selected.name}</strong></div>
+                <div><span className="text-slate-600 dark:text-slate-400 block">{lang === "vi" ? "Tốc độ" : "Speed"}</span><strong className="text-slate-900 dark:text-white">{selected.speed || `${selected.speedKmh ?? 0} km/h`}</strong></div>
+                <div><span className="text-slate-600 dark:text-slate-400 block">{lang === "vi" ? "Pin" : "Battery"}</span><strong className="text-emerald-700 dark:text-emerald-400">{selected.battery || `${selected.batteryPercent ?? 0}%`}</strong></div>
+                <div><span className="text-slate-600 dark:text-slate-400 block">{lang === "vi" ? "Động cơ" : "Engine"}</span><strong className="text-slate-900 dark:text-white">{selected.engine || "ON"}</strong></div>
+              </div>
+            )}
+            <div className="w-full h-[460px] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#333333] bg-white dark:bg-[#1f1f1f]">
+              <iframe src={mapUrl} title="Live Vehicle Tracking Map" className="w-full h-full border-0" loading="lazy" />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,85 +1,187 @@
 "use client";
 
-import React, { useState } from "react";
-import { MOCK_PAYMENTS } from "@/data";
-import { PaymentItem } from "@/types";
-import {
-  PaymentsKpiCards,
-  PaymentsHeaderControls,
-  PaymentsTable,
-  CreateInvoiceModal,
-} from "@/components/dashboard/financials";
-import { ClientsPagination } from "@/components/dashboard/clients/ClientsPagination";
+import React, { useCallback, useEffect, useState } from "react";
+import { Plus, RefreshCw, CheckCircle2, X, Receipt } from "lucide-react";
+import { api } from "@/lib/api/client";
+import { FinancialOverviewDto, InvoiceDto } from "@/lib/api/types";
+import { extractArray, formatVND } from "@/lib/format";
+import { useLanguage } from "@/components/language-provider";
+import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
+import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
 export default function PaymentsPage() {
-  const [payments, setPayments] = useState<PaymentItem[]>(MOCK_PAYMENTS);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [paymentToEdit, setPaymentToEdit] = useState<PaymentItem | null>(null);
+  const { lang } = useLanguage();
+  const [overview, setOverview] = useState<FinancialOverviewDto | null>(null);
+  const [invoices, setInvoices] = useState<InvoiceDto[]>([]);
+  const [statusFilter, setStatusFilter] = useState("ALL");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ amount: "5000000", paymentMethod: "VNPAY", status: "PENDING", dueDate: new Date().toISOString().slice(0, 10) });
 
-  const filteredPayments = payments.filter((p) => {
-    const matchesQ =
-      !searchQuery ||
-      p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.clientName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.carModel.toLowerCase().includes(searchQuery.toLowerCase());
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const qs = statusFilter === "ALL" ? "" : `&status=${encodeURIComponent(statusFilter)}`;
+      const [oRes, iRes] = await Promise.all([
+        api.get<FinancialOverviewDto>("/financials/overview"),
+        api.get<unknown>(`/invoices?page=0&size=50${qs}`),
+      ]);
+      setOverview(oRes);
+      setInvoices(extractArray<InvoiceDto>(iRes, ["invoices"]));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tải dữ liệu hóa đơn.");
+    } finally {
+      setLoading(false);
+    }
+  }, [statusFilter]);
 
-    const matchesStatus =
-      !statusFilter || statusFilter === "All" || p.status === statusFilter;
+  useEffect(() => {
+    const t = setTimeout(() => { void loadData(); }, 0);
+    return () => clearTimeout(t);
+  }, [loadData]);
 
-    return matchesQ && matchesStatus;
-  });
-
-  const handleOpenCreateModal = () => {
-    setPaymentToEdit(null);
-    setIsModalOpen(true);
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
+    try {
+      await api.post("/invoices", {
+        amount: Number(form.amount),
+        paymentMethod: form.paymentMethod,
+        status: form.status,
+        dueDate: form.dueDate,
+      });
+      setModalOpen(false);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tạo hóa đơn.");
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const handleOpenEditModal = (payment: PaymentItem) => {
-    setPaymentToEdit(payment);
-    setIsModalOpen(true);
-  };
-
-  const handleDeletePayment = (id: string) => {
-    if (confirm(`Are you sure you want to delete invoice ${id}?`)) {
-      setPayments((prev) => prev.filter((p) => p.id !== id));
+  const handleMarkPaid = async (numericId: number) => {
+    setError(null);
+    try {
+      await api.patch(`/invoices/${numericId}/pay`);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Xác nhận thanh toán thất bại.");
     }
   };
 
   return (
     <div className="space-y-6">
-      {/* Top 3 Financial Summary Cards */}
-      <PaymentsKpiCards />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">{lang === "vi" ? "Tổng doanh thu (VNĐ)" : "Total Revenue (VND)"}</p>
+          <p className="text-2xl font-extrabold text-emerald-700 dark:text-emerald-400 mt-1">{formatVND(overview?.totalRevenueValue ?? 0, lang)}</p>
+        </div>
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">{lang === "vi" ? "Chờ thanh toán (VNĐ)" : "Pending Payments (VND)"}</p>
+          <p className="text-2xl font-extrabold text-amber-700 dark:text-amber-400 mt-1">{formatVND(overview?.pendingPaymentsValue ?? 0, lang)}</p>
+        </div>
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5">
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">{lang === "vi" ? "Lợi nhuận ròng (VNĐ)" : "Net Profit (VND)"}</p>
+          <p className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">{formatVND(overview?.netProfitValue ?? 0, lang)}</p>
+        </div>
+      </div>
 
-      {/* Header Search & Filter Bar */}
-      <PaymentsHeaderControls
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
-        onCreateInvoiceClick={handleOpenCreateModal}
-      />
+      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Receipt className="w-5 h-5 text-sky-700 dark:text-[#38bdf8]" />
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Khoản thu & Hóa đơn" : "Payments & Invoices"}</h2>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white">
+            <option value="ALL">{lang === "vi" ? "Tất cả" : "All"}</option>
+            <option value="PENDING">PENDING</option>
+            <option value="COMPLETED">COMPLETED</option>
+            <option value="OVERDUE">OVERDUE</option>
+          </select>
+          <button type="button" onClick={() => void loadData()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"><RefreshCw className="w-3.5 h-3.5" /></button>
+          <button type="button" onClick={() => setModalOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer"><Plus className="w-4 h-4" /> {lang === "vi" ? "Lập hóa đơn" : "Create Invoice"}</button>
+        </div>
+      </div>
 
-      {/* Payments Invoices Table */}
-      <PaymentsTable
-        payments={filteredPayments}
-        onEditPayment={handleOpenEditModal}
-        onDeletePayment={handleDeletePayment}
-      />
+      {error && <ApiErrorBanner message={error} onRetry={() => void loadData()} />}
 
-      {/* Pagination Footer */}
-      <ClientsPagination />
+      {loading ? (
+        <LoadingSkeleton rows={5} />
+      ) : (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[740px]">
+              <thead className="bg-slate-50 dark:bg-[#262626] border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+                <tr>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Số HĐ" : "Invoice"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Khách hàng" : "Client"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Phương thức" : "Method"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Số tiền (VNĐ)" : "Amount (VND)"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Hạn TT" : "Due"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trạng thái" : "Status"}</th>
+                  <th className="py-3 px-4 font-semibold text-right">{lang === "vi" ? "Thao tác" : "Actions"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+                {invoices.length === 0 ? (
+                  <tr><td colSpan={7} className="py-10 text-center text-slate-600 dark:text-slate-400">{lang === "vi" ? "Chưa có hóa đơn nào." : "No invoices yet."}</td></tr>
+                ) : (
+                  invoices.map((inv) => (
+                    <tr key={inv.id} className="hover:bg-slate-50 dark:hover:bg-[#262626]">
+                      <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{inv.id}</td>
+                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300">{inv.clientName}</td>
+                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300">{inv.paymentMethod}</td>
+                      <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{formatVND(inv.amountValue, lang)}</td>
+                      <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{inv.dueDate || "—"}</td>
+                      <td className="py-3 px-4">
+                        <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/40">
+                          {inv.status}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        {inv.status.toUpperCase() !== "COMPLETED" && (
+                          <button type="button" onClick={() => void handleMarkPaid(inv.numericId)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer">
+                            <CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Xác nhận thu" : "Mark Paid"}
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
-      {/* Create / Edit Invoice Modal */}
-      <CreateInvoiceModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSuccess={() => {
-          alert("Invoice saved successfully!");
-        }}
-        paymentToEdit={paymentToEdit}
-      />
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <form onSubmit={handleCreate} className="w-full max-w-md bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Lập hóa đơn mới (VNĐ)" : "New Invoice (VND)"}</h3>
+              <button type="button" onClick={() => setModalOpen(false)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <input required type="number" min={1000} placeholder={lang === "vi" ? "Số tiền (VNĐ)" : "Amount (VND)"} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              <select value={form.paymentMethod} onChange={(e) => setForm({ ...form, paymentMethod: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white">
+                <option value="VNPAY">VNPAY</option>
+                <option value="MOMO">MOMO</option>
+                <option value="BANK_TRANSFER">BANK_TRANSFER</option>
+                <option value="CASH">CASH</option>
+              </select>
+              <input type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">{lang === "vi" ? "Hủy" : "Cancel"}</button>
+              <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-[#1464f4] hover:bg-[#0f52cc] text-white text-xs font-bold cursor-pointer">{saving ? "..." : lang === "vi" ? "Lưu" : "Save"}</button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,153 +1,234 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import { Boxes, RefreshCw, AlertCircle } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Boxes, RefreshCw, Plus, Truck, CheckCircle2, X } from "lucide-react";
 import { api } from "@/lib/api/client";
-import { InventoryItemDto, SpringPage } from "@/lib/api/types";
-import { useTheme } from "@/components/theme-provider";
-import { formatCurrency } from "@/lib/utils";
+import { AllocationDto, InventoryItemDto, InventoryListPayload, PartDto } from "@/lib/api/types";
+import { extractArray, formatVND } from "@/lib/format";
+import { useLanguage } from "@/components/language-provider";
+import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
+import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+
+const PART_CATEGORIES = ["BATTERY", "MOTOR", "POWERTRAIN", "CONTROLLER", "CHARGER", "SUSPENSION", "BRAKES", "ELECTRONICS", "BODY", "INTERIOR", "HVAC", "OTHER"];
 
 export default function WarrantyInventoryPage() {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const { lang } = useLanguage();
+  const [tab, setTab] = useState<"stock" | "parts" | "allocations">("stock");
   const [items, setItems] = useState<InventoryItemDto[]>([]);
+  const [parts, setParts] = useState<PartDto[]>([]);
+  const [allocations, setAllocations] = useState<AllocationDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [partModalOpen, setPartModalOpen] = useState(false);
+  const [partForm, setPartForm] = useState({ partNumber: "", name: "", category: "BATTERY", price: "5000000", warrantyMonths: "24" });
 
-  const loadInventory = useCallback(async () => {
+  const loadAll = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
-      const res = await api.get<SpringPage<InventoryItemDto> | InventoryItemDto[]>("/sc/inventory?page=0&size=50");
-      setItems(Array.isArray(res) ? res : res?.content || []);
+      const [invRes, partRes, allocRes] = await Promise.all([
+        api.get<InventoryListPayload>("/sc/inventory"),
+        api.get<unknown>("/evm/parts?page=0&size=50"),
+        api.get<AllocationDto[]>("/evm/allocations"),
+      ]);
+      setItems(invRes?.inventory || []);
+      setParts(extractArray<PartDto>(partRes));
+      setAllocations(extractArray<AllocationDto>(allocRes));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể tải kho linh kiện.");
-      setItems([]);
+      setError(err instanceof Error ? err.message : "Không thể tải dữ liệu kho linh kiện.");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    let active = true;
-    api
-      .get<SpringPage<InventoryItemDto> | InventoryItemDto[]>("/sc/inventory?page=0&size=50")
-      .then((res) => {
-        if (!active) return;
-        setError(null);
-        setItems(Array.isArray(res) ? res : res?.content || []);
-      })
-      .catch((err) => {
-        if (!active) return;
-        setError(err instanceof Error ? err.message : "Không thể tải kho linh kiện.");
-        setItems([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+    const t = setTimeout(() => { void loadAll(); }, 0);
+    return () => clearTimeout(t);
+  }, [loadAll]);
 
-  const cardClass = isDark
-    ? "bg-[#262626] border-[#333333]"
-    : "bg-white border-slate-200";
-  const textMain = isDark ? "text-white" : "text-slate-900";
-  const textSub = isDark ? "text-slate-600 dark:text-slate-400" : "text-slate-600 dark:text-slate-400";
+  const handleAdjust = async (id: number, delta: number) => {
+    setError(null);
+    try {
+      await api.post(`/sc/inventory/${id}/adjust?adjustment=${delta}`);
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Điều chỉnh tồn kho thất bại.");
+    }
+  };
+
+  const handleCreatePart = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      await api.post("/evm/parts", { ...partForm, price: Number(partForm.price), warrantyMonths: Number(partForm.warrantyMonths) });
+      setPartModalOpen(false);
+      setPartForm({ partNumber: "", name: "", category: "BATTERY", price: "5000000", warrantyMonths: "24" });
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể thêm linh kiện.");
+    }
+  };
+
+  const handleShip = async (id: number) => {
+    const trk = window.prompt(lang === "vi" ? "Nhập mã vận đơn:" : "Tracking number:");
+    if (!trk?.trim()) return;
+    await api.post(`/evm/allocations/${id}/ship?trackingNumber=${encodeURIComponent(trk.trim())}`);
+    await loadAll();
+  };
+
+  const handleReceive = async (id: number) => {
+    await api.post(`/evm/allocations/${id}/receive`);
+    await loadAll();
+  };
 
   return (
     <div className="space-y-6">
-      <div className={`rounded-2xl border p-5 flex items-center justify-between gap-4 ${cardClass}`}>
+      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isDark ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400" : "bg-emerald-50 text-emerald-600"}`}>
+          <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
             <Boxes className="w-5 h-5" />
           </div>
           <div>
-            <h2 className={`text-lg font-bold ${textMain}`}>Kho Linh kiện & Phụ tùng</h2>
-            <p className={`text-xs ${textSub}`}>Theo dõi số lượng tồn kho tại các Trung tâm Dịch vụ VinFast.</p>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Kho Linh kiện & Chuỗi cung ứng" : "Inventory & Supply Chain"}</h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Quản lý tồn kho (gồm POWERTRAIN), danh mục phụ tùng và cấp phát." : "Manage stock, parts catalog, and allocations."}</p>
           </div>
         </div>
-        <button
-          onClick={() => void loadInventory()}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer ${
-            isDark
-              ? "border-[#3a3a3a] bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:bg-[#333333]"
-              : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-          }`}
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} /> Làm mới
-        </button>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => void loadAll()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"><RefreshCw className="w-3.5 h-3.5" /></button>
+          <button type="button" onClick={() => setPartModalOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer"><Plus className="w-4 h-4" /> {lang === "vi" ? "Thêm linh kiện" : "New Part"}</button>
+        </div>
       </div>
 
-      {error && (
-        <div className={`rounded-2xl border px-4 py-3 text-xs flex items-center gap-2 ${isDark ? "border-rose-700/40 bg-rose-50 dark:bg-rose-950/40 text-rose-200" : "border-rose-200 bg-rose-50 text-rose-700"}`}>
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
+      <div className="flex flex-wrap gap-2">
+        {(["stock", "parts", "allocations"] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setTab(k)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold border cursor-pointer ${
+              tab === k
+                ? "bg-[#1464f4] text-white border-[#1464f4]"
+                : "bg-white text-slate-700 border-slate-200 dark:bg-[#262626] dark:text-slate-300 dark:border-[#333333]"
+            }`}
+          >
+            {k === "stock" ? (lang === "vi" ? `Tồn kho (${items.length})` : `Stock (${items.length})`) : k === "parts" ? (lang === "vi" ? `Danh mục (${parts.length})` : `Parts (${parts.length})`) : (lang === "vi" ? `Điều phối (${allocations.length})` : `Allocations (${allocations.length})`)}
+          </button>
+        ))}
+      </div>
 
-      <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className={isDark ? "bg-[#1f1f1f] text-slate-600 dark:text-slate-400 border-b border-[#333333]" : "bg-slate-50 text-slate-600 dark:text-slate-400 border-b border-slate-200"}>
+      {error && <ApiErrorBanner message={error} onRetry={() => void loadAll()} />}
+
+      {loading ? (
+        <LoadingSkeleton rows={6} />
+      ) : tab === "stock" ? (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-x-auto">
+          <table className="w-full text-left text-xs min-w-[700px]">
+            <thead className="bg-slate-50 dark:bg-[#262626] border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
               <tr>
-                <th className="py-3 px-4 font-semibold">Mã linh kiện</th>
-                <th className="py-3 px-4 font-semibold">Tên linh kiện</th>
-                <th className="py-3 px-4 font-semibold">Danh mục</th>
-                <th className="py-3 px-4 font-semibold">Trung tâm DV</th>
-                <th className="py-3 px-4 font-semibold">Đơn giá</th>
-                <th className="py-3 px-4 font-semibold text-right">Tồn kho</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Mã LK" : "Part #"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Tên linh kiện" : "Part"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Danh mục" : "Category"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trung tâm" : "Center"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Tồn kho" : "Qty"}</th>
+                <th className="py-3 px-4 font-semibold text-right">{lang === "vi" ? "Điều chỉnh" : "Adjust"}</th>
               </tr>
             </thead>
-            <tbody className={isDark ? "divide-y divide-[#333333]" : "divide-y divide-slate-100"}>
-              {loading ? (
-                <tr>
-                  <td colSpan={6} className={`py-10 text-center ${textSub}`}>
-                    Đang tải tồn kho từ backend...
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+              {items.map((i) => (
+                <tr key={i.id}>
+                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{i.part?.partNumber}</td>
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-200">{i.part?.name}</td>
+                  <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{i.part?.category}</td>
+                  <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{i.serviceCenter}</td>
+                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{i.quantityOnHand ?? i.quantity ?? 0}</td>
+                  <td className="py-3 px-4 text-right space-x-1">
+                    <button type="button" onClick={() => void handleAdjust(i.id, -1)} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-[#2a2a2a] text-slate-900 dark:text-white font-bold cursor-pointer">-1</button>
+                    <button type="button" onClick={() => void handleAdjust(i.id, 1)} className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">+1</button>
                   </td>
                 </tr>
-              ) : items.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className={`py-10 text-center ${textSub}`}>
-                    Không có dữ liệu tồn kho linh kiện.
-                  </td>
-                </tr>
-              ) : (
-                items.map((item) => {
-                  const lowStock = (item.quantity ?? 0) <= (item.minThreshold ?? 5);
-                  return (
-                    <tr key={item.id} className={isDark ? "hover:bg-[#2a2a2a]/60" : "hover:bg-slate-50"}>
-                      <td className={`py-3 px-4 font-bold ${textMain}`}>{item.part?.partNumber || `#${item.id}`}</td>
-                      <td className={`py-3 px-4 font-semibold ${textMain}`}>{item.part?.name || "—"}</td>
-                      <td className={`py-3 px-4 ${textSub}`}>{item.part?.category || "—"}</td>
-                      <td className={`py-3 px-4 ${textSub}`}>{item.serviceCenter || item.location || "—"}</td>
-                      <td className={`py-3 px-4 ${textMain}`}>
-                        {item.part?.unitPrice != null ? formatCurrency(item.part.unitPrice) : "—"}
-                      </td>
-                      <td className="py-3 px-4 text-right">
-                        <span
-                          className={`inline-block px-2.5 py-1 rounded-lg border text-[11px] font-bold ${
-                            lowStock
-                              ? isDark
-                                ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-700/40"
-                                : "bg-rose-50 text-rose-700 border-rose-200"
-                              : isDark
-                              ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-700/40"
-                              : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          }`}
-                        >
-                          {item.quantity ?? 0}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
+              ))}
             </tbody>
           </table>
         </div>
-      </div>
+      ) : tab === "parts" ? (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-x-auto">
+          <table className="w-full text-left text-xs min-w-[680px]">
+            <thead className="bg-slate-50 dark:bg-[#262626] border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+              <tr>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Mã LK" : "Part #"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Tên" : "Name"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Danh mục" : "Category"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Đơn giá" : "Price"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Bảo hành" : "Warranty"}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+              {parts.map((p) => (
+                <tr key={p.id}>
+                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{p.partNumber}</td>
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-200">{p.name}</td>
+                  <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{p.category}</td>
+                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{formatVND(Number(p.price ?? p.unitPrice ?? 0), lang)}</td>
+                  <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{p.warrantyMonths ?? 0} {lang === "vi" ? "tháng" : "mo"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-x-auto">
+          <table className="w-full text-left text-xs min-w-[680px]">
+            <thead className="bg-slate-50 dark:bg-[#262626] border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+              <tr>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Linh kiện" : "Part"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trung tâm" : "Center"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "SL" : "Qty"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Vận đơn" : "Tracking"}</th>
+                <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trạng thái" : "Status"}</th>
+                <th className="py-3 px-4 font-semibold text-right">{lang === "vi" ? "Thao tác" : "Action"}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+              {allocations.map((a) => (
+                <tr key={a.id}>
+                  <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">{a.partName || a.partNumber}</td>
+                  <td className="py-3 px-4 text-slate-700 dark:text-slate-300">{a.serviceCenter}</td>
+                  <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{a.quantity}</td>
+                  <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">{a.trackingNumber || "—"}</td>
+                  <td className="py-3 px-4 font-bold text-sky-700 dark:text-[#38bdf8]">{a.status}</td>
+                  <td className="py-3 px-4 text-right space-x-1">
+                    {a.status === "PENDING" && <button type="button" onClick={() => void handleShip(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1464f4] text-white font-semibold cursor-pointer"><Truck className="w-3 h-3" /> {lang === "vi" ? "Xuất kho" : "Ship"}</button>}
+                    {a.status === "SHIPPED" && <button type="button" onClick={() => void handleReceive(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer"><CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Đã nhận" : "Receive"}</button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {partModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <form onSubmit={handleCreatePart} className="w-full max-w-md bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Thêm linh kiện mới" : "Add Part"}</h3>
+              <button type="button" onClick={() => setPartModalOpen(false)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <input required placeholder={lang === "vi" ? "Mã linh kiện" : "Part number"} value={partForm.partNumber} onChange={(e) => setPartForm({ ...partForm, partNumber: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              <input required placeholder={lang === "vi" ? "Tên linh kiện" : "Part name"} value={partForm.name} onChange={(e) => setPartForm({ ...partForm, name: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              <select value={partForm.category} onChange={(e) => setPartForm({ ...partForm, category: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white">
+                {PART_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+              <input type="number" required placeholder={lang === "vi" ? "Đơn giá (VNĐ)" : "Price"} value={partForm.price} onChange={(e) => setPartForm({ ...partForm, price: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setPartModalOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">{lang === "vi" ? "Hủy" : "Cancel"}</button>
+              <button type="submit" className="px-4 py-2 rounded-xl bg-[#1464f4] hover:bg-[#0f52cc] text-white text-xs font-bold cursor-pointer">{lang === "vi" ? "Lưu" : "Save"}</button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

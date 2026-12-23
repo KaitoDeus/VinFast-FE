@@ -88,6 +88,18 @@ export function TopHeader() {
     if (pathname.startsWith("/dashboard/warranty/inventory")) {
       return lang === "vi" ? "Kho linh kiện" : "Parts Inventory";
     }
+    if (pathname.startsWith("/dashboard/warranty/policies")) {
+      return lang === "vi" ? "Chính sách bảo hành" : "Warranty Policies";
+    }
+    if (pathname.startsWith("/dashboard/admin/users")) {
+      return lang === "vi" ? "Quản lý người dùng" : "User Management";
+    }
+    if (pathname.startsWith("/dashboard/admin/audit-logs")) {
+      return lang === "vi" ? "Nhật ký kiểm toán" : "Audit Logs";
+    }
+    if (pathname.startsWith("/dashboard/admin/ai-insights")) {
+      return lang === "vi" ? "Phân tích & Dự báo AI" : "AI Insights";
+    }
     return t("header.dashboard");
   };
 

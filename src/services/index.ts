@@ -1,4 +1,2 @@
-export * from "./carService";
-export * from "./colorService";
-export * from "./faqService";
-export * from "./featureService";
+// API calls live in @/lib/api/client and @/lib/api/stomp
+export {};

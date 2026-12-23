@@ -8,6 +8,7 @@ import {
   saveAuthSession,
   USER_STORAGE_KEY,
 } from "@/lib/api/client";
+import { disconnectStomp } from "@/lib/api/stomp";
 import { LoginResponse, RegisterResponse, UserSummary } from "@/lib/api/types";
 
 interface AuthContextValue {
@@ -106,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // Clear local session regardless of server logout result
     } finally {
+      disconnectStomp();
       clearAuthSession();
       setUser(null);
     }

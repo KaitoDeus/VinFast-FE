@@ -1,12 +1,33 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
-import { ShieldCheck, RefreshCw, CheckCircle2, XCircle, Send, AlertCircle } from "lucide-react";
-import { api } from "@/lib/api/client";
-import { ClaimStatus, SpringPage, WarrantyClaimDto } from "@/lib/api/types";
-import { useTheme } from "@/components/theme-provider";
+import React, { useCallback, useEffect, useState } from "react";
+import {
+  ShieldCheck,
+  RefreshCw,
+  CheckCircle2,
+  XCircle,
+  Send,
+  Plus,
+  Paperclip,
+  Trash2,
+  Download,
+  UserPlus,
+  Wrench,
+  X,
+} from "lucide-react";
+import { api, API_BASE_URL, getAccessToken } from "@/lib/api/client";
+import {
+  AdminUserDto,
+  ClaimAttachmentDto,
+  ClaimStatus,
+  VehicleDto,
+  WarrantyClaimDto,
+} from "@/lib/api/types";
+import { extractArray, formatVND } from "@/lib/format";
 import { useAuth } from "@/components/providers/auth-provider";
-import { formatCurrency } from "@/lib/utils";
+import { useLanguage } from "@/components/language-provider";
+import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
+import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
 const STATUS_FILTERS: Array<"ALL" | ClaimStatus> = [
   "ALL",
@@ -15,111 +36,139 @@ const STATUS_FILTERS: Array<"ALL" | ClaimStatus> = [
   "UNDER_REVIEW",
   "APPROVED",
   "REJECTED",
-  "ASSIGNED",
   "IN_PROGRESS",
   "COMPLETED",
 ];
 
-function statusStyle(status: ClaimStatus, isDark: boolean) {
+function badgeClass(status: string) {
   switch (status) {
     case "APPROVED":
     case "COMPLETED":
-      return isDark
-        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-700/40"
-        : "bg-emerald-50 text-emerald-700 border-emerald-200";
+      return "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/40";
     case "REJECTED":
-      return isDark
-        ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-700/40"
-        : "bg-rose-50 text-rose-700 border-rose-200";
+      return "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/40";
     case "SUBMITTED":
     case "UNDER_REVIEW":
-      return isDark
-        ? "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-700/40"
-        : "bg-amber-50 text-amber-700 border-amber-200";
+    case "IN_PROGRESS":
+      return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/40";
     default:
-      return isDark
-        ? "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border-sky-700/40"
-        : "bg-sky-50 text-sky-700 border-sky-200";
+      return "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-700/40";
   }
 }
 
 export default function WarrantyClaimsPage() {
-  const { theme } = useTheme();
+  const { lang } = useLanguage();
   const { hasRole } = useAuth();
-  const isDark = theme === "dark";
   const canReview = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF");
 
   const [claims, setClaims] = useState<WarrantyClaimDto[]>([]);
+  const [vehicles, setVehicles] = useState<VehicleDto[]>([]);
+  const [users, setUsers] = useState<AdminUserDto[]>([]);
   const [statusFilter, setStatusFilter] = useState<"ALL" | ClaimStatus>("ALL");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionId, setActionId] = useState<number | null>(null);
 
-  const loadClaims = useCallback(async (showSpinner = true) => {
-    if (showSpinner) setLoading(true);
+  // Create modal
+  const [createOpen, setCreateOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    vehicleId: "",
+    failureDescription: "",
+    diagnosisNotes: "",
+    mileageAtClaim: "10000",
+    serviceCenter: "SC-HANOI-01",
+    laborCost: "500000",
+    partsCost: "0",
+  });
+
+  // Detail & attachments modal
+  const [selectedClaim, setSelectedClaim] = useState<WarrantyClaimDto | null>(null);
+  const [attachments, setAttachments] = useState<ClaimAttachmentDto[]>([]);
+  const [techId, setTechId] = useState("");
+  const [uploading, setUploading] = useState(false);
+
+  const loadClaims = useCallback(async () => {
+    setLoading(true);
     setError(null);
     try {
-      const query = statusFilter === "ALL" ? "" : `&status=${statusFilter}`;
-      const res = await api.get<SpringPage<WarrantyClaimDto> | WarrantyClaimDto[]>(
-        `/evm/claims?page=0&size=20${query}`
-      );
-      if (Array.isArray(res)) {
-        setClaims(res);
-      } else {
-        setClaims(res?.content || []);
+      const qs = statusFilter === "ALL" ? "" : `&status=${statusFilter}`;
+      const [cRes, vRes] = await Promise.all([
+        api.get<unknown>(`/evm/claims?page=0&size=50${qs}`),
+        api.get<unknown>("/vehicles?page=0&size=50"),
+      ]);
+      setClaims(extractArray<WarrantyClaimDto>(cRes));
+      setVehicles(extractArray<VehicleDto>(vRes, ["vehicles"]));
+      if (canReview) {
+        api.get<unknown>("/admin/users?page=0&size=50").then((uRes) => setUsers(extractArray<AdminUserDto>(uRes))).catch(() => {});
       }
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Không thể tải danh sách yêu cầu bảo hành."
-      );
-      setClaims([]);
+      setError(err instanceof Error ? err.message : "Không thể tải danh sách yêu cầu bảo hành.");
     } finally {
       setLoading(false);
     }
-  }, [statusFilter]);
+  }, [statusFilter, canReview]);
 
   useEffect(() => {
-    let active = true;
-    const query = statusFilter === "ALL" ? "" : `&status=${statusFilter}`;
-    api
-      .get<SpringPage<WarrantyClaimDto> | WarrantyClaimDto[]>(`/evm/claims?page=0&size=20${query}`)
-      .then((res) => {
-        if (!active) return;
-        setError(null);
-        setClaims(Array.isArray(res) ? res : res?.content || []);
-      })
-      .catch((err) => {
-        if (!active) return;
-        setError(err instanceof Error ? err.message : "Không thể tải danh sách yêu cầu bảo hành.");
-        setClaims([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [statusFilter]);
+    const t = setTimeout(() => { void loadClaims(); }, 0);
+    return () => clearTimeout(t);
+  }, [loadClaims]);
 
-  const handleAction = async (id: number, action: "approve" | "reject" | "submit") => {
+  const openDetail = async (claim: WarrantyClaimDto) => {
+    setSelectedClaim(claim);
+    setTechId(claim.technician?.id ? String(claim.technician.id) : "");
+    try {
+      const res = await api.get<ClaimAttachmentDto[]>(`/claims/${claim.id}/attachments`);
+      setAttachments(extractArray<ClaimAttachmentDto>(res));
+    } catch {
+      setAttachments([]);
+    }
+  };
+
+  const handleCreate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.vehicleId) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const laborCost = Number(form.laborCost || 0);
+      const partsCost = Number(form.partsCost || 0);
+      await api.post(`/sc/claims?vehicleId=${form.vehicleId}`, {
+        failureDescription: form.failureDescription,
+        diagnosisNotes: form.diagnosisNotes,
+        mileageAtClaim: Number(form.mileageAtClaim || 0),
+        serviceCenter: form.serviceCenter,
+        laborCost,
+        partsCost,
+        totalCost: laborCost + partsCost,
+      });
+      setCreateOpen(false);
+      setForm({ ...form, failureDescription: "", diagnosisNotes: "" });
+      await loadClaims();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể tạo yêu cầu bảo hành.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleAction = async (id: number, action: "submit" | "approve" | "reject" | "complete") => {
     setActionId(id);
     setError(null);
     try {
-      if (action === "approve") {
-        await api.post(`/evm/claims/${id}/approve`);
-      } else if (action === "reject") {
-        const reason = window.prompt("Nhập lý do từ chối yêu cầu bảo hành:");
+      if (action === "submit") await api.post(`/sc/claims/${id}/submit`);
+      else if (action === "approve") await api.post(`/evm/claims/${id}/approve`);
+      else if (action === "complete") await api.post(`/sc/claims/${id}/complete`);
+      else {
+        const reason = window.prompt(lang === "vi" ? "Nhập lý do từ chối:" : "Rejection reason:");
         if (!reason?.trim()) {
           setActionId(null);
           return;
         }
         await api.post(`/evm/claims/${id}/reject?rejectionReason=${encodeURIComponent(reason.trim())}`);
-      } else {
-        await api.post(`/sc/claims/${id}/submit`);
       }
       await loadClaims();
+      if (selectedClaim?.id === id) setSelectedClaim(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Thao tác thất bại.");
     } finally {
@@ -127,152 +176,264 @@ export default function WarrantyClaimsPage() {
     }
   };
 
-  const cardClass = isDark
-    ? "bg-[#262626] border-[#333333]"
-    : "bg-white border-slate-200";
-  const textMain = isDark ? "text-white" : "text-slate-900";
-  const textSub = isDark ? "text-slate-600 dark:text-slate-400" : "text-slate-600 dark:text-slate-400";
+  const handleAssignTech = async () => {
+    if (!selectedClaim || !techId) return;
+    setError(null);
+    try {
+      await api.post(`/sc/claims/${selectedClaim.id}/assign?technicianId=${techId}`);
+      await loadClaims();
+      setSelectedClaim(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Phân công kỹ thuật viên thất bại.");
+    }
+  };
+
+  const handleUploadAttachment = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !selectedClaim) return;
+    setUploading(true);
+    setError(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("attachmentType", "DIAGNOSTIC_REPORT");
+      fd.append("description", file.name);
+      await api.post(`/claims/${selectedClaim.id}/attachments`, fd);
+      const res = await api.get<ClaimAttachmentDto[]>(`/claims/${selectedClaim.id}/attachments`);
+      setAttachments(extractArray<ClaimAttachmentDto>(res));
+      await loadClaims();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Tải tệp đính kèm thất bại.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
+  };
+
+  const handleDownloadAttachment = async (att: ClaimAttachmentDto) => {
+    const token = getAccessToken();
+    const res = await fetch(`${API_BASE_URL}/attachments/${att.id}/download`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+    });
+    if (!res.ok) return;
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = att.fileName;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDeleteAttachment = async (attId: number) => {
+    if (!selectedClaim) return;
+    try {
+      await api.delete(`/attachments/${attId}`);
+      setAttachments((prev) => prev.filter((a) => a.id !== attId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Xóa tệp thất bại.");
+    }
+  };
 
   return (
     <div className="space-y-6">
-      <div className={`rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${cardClass}`}>
+      <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isDark ? "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-[#38bdf8]" : "bg-sky-50 text-sky-600"}`}>
+          <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-[#38bdf8] flex items-center justify-center">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h2 className={`text-lg font-bold ${textMain}`}>Quản lý Yêu cầu Bảo hành</h2>
-            <p className={`text-xs ${textSub}`}>
-              Theo dõi, xét duyệt và hoàn tất hồ sơ bảo hành xe điện VinFast.
-            </p>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Quản lý Yêu cầu Bảo hành" : "Warranty Claims Management"}</h2>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Tạo hồ sơ, đính kèm chẩn đoán, phân công KTV và xét duyệt." : "Create claims, attach diagnostics, assign technicians, and review."}</p>
           </div>
         </div>
-        <button
-          onClick={() => void loadClaims()}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
-            isDark
-              ? "border-[#3a3a3a] bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:bg-[#333333]"
-              : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-          }`}
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span>Làm mới</span>
-        </button>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => void loadClaims()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} /> {lang === "vi" ? "Làm mới" : "Refresh"}
+          </button>
+          <button type="button" onClick={() => setCreateOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer">
+            <Plus className="w-4 h-4" /> {lang === "vi" ? "Tạo claim" : "New Claim"}
+          </button>
+        </div>
       </div>
 
-      {/* Status filter pills */}
       <div className="flex flex-wrap gap-2">
-        {STATUS_FILTERS.map((s) => {
-          const active = statusFilter === s;
-          return (
-            <button
-              key={s}
-              onClick={() => setStatusFilter(s)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
-                active
-                  ? isDark
-                    ? "bg-[#38bdf8]/15 text-sky-700 dark:text-[#38bdf8] border-[#38bdf8]/40"
-                    : "bg-sky-50 text-sky-700 border-sky-300"
-                  : isDark
-                  ? "bg-[#262626] text-slate-600 dark:text-slate-400 border-[#333333] hover:text-white"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              {s}
-            </button>
-          );
-        })}
+        {STATUS_FILTERS.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => setStatusFilter(s)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+              statusFilter === s
+                ? "bg-sky-50 text-sky-700 border-sky-300 dark:bg-[#38bdf8]/15 dark:text-[#38bdf8] dark:border-[#38bdf8]/40"
+                : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-[#262626] dark:text-slate-300 dark:border-[#333333]"
+            }`}
+          >
+            {s}
+          </button>
+        ))}
       </div>
 
-      {error && (
-        <div className={`rounded-2xl border px-4 py-3 text-xs flex items-center gap-2 ${isDark ? "border-rose-700/40 bg-rose-50 dark:bg-rose-950/40 text-rose-200" : "border-rose-200 bg-rose-50 text-rose-700"}`}>
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
+      {error && <ApiErrorBanner message={error} onRetry={() => void loadClaims()} />}
+
+      {loading ? (
+        <LoadingSkeleton rows={6} />
+      ) : (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[820px]">
+              <thead className="bg-slate-50 dark:bg-[#262626] border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+                <tr>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Mã claim" : "Claim #"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Xe / VIN" : "Vehicle / VIN"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trung tâm" : "Center"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Mô tả lỗi" : "Issue"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Chi phí (VNĐ)" : "Cost"}</th>
+                  <th className="py-3 px-4 font-semibold">{lang === "vi" ? "Trạng thái" : "Status"}</th>
+                  <th className="py-3 px-4 font-semibold text-right">{lang === "vi" ? "Thao tác" : "Actions"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+                {claims.length === 0 ? (
+                  <tr><td colSpan={7} className="py-10 text-center text-slate-600 dark:text-slate-400">{lang === "vi" ? "Không có hồ sơ bảo hành nào." : "No warranty claims found."}</td></tr>
+                ) : (
+                  claims.map((c) => (
+                    <tr key={c.id} className="hover:bg-slate-50 dark:hover:bg-[#262626]">
+                      <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
+                        <button type="button" onClick={() => void openDetail(c)} className="hover:underline text-[#1464f4] dark:text-[#38bdf8] cursor-pointer">
+                          {c.claimNumber || `#${c.id}`}
+                        </button>
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-slate-900 dark:text-white">{c.vehicle?.model || "VinFast"}</div>
+                        <div className="text-[11px] font-mono text-slate-600 dark:text-slate-400">{c.vehicle?.vin || "—"}</div>
+                      </td>
+                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300 whitespace-nowrap">{c.serviceCenter || "—"}</td>
+                      <td className="py-3 px-4 max-w-[200px] truncate text-slate-600 dark:text-slate-400">{c.failureDescription || "—"}</td>
+                      <td className="py-3 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">{c.totalCost != null ? formatVND(c.totalCost, lang) : "—"}</td>
+                      <td className="py-3 px-4">
+                        <span className={`inline-block px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${badgeClass(c.status)}`}>{c.status}</span>
+                      </td>
+                      <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                        <button type="button" onClick={() => void openDetail(c)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#3a3a3a] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer">
+                          <Paperclip className="w-3 h-3" /> {c.attachmentCount ?? 0}
+                        </button>
+                        {c.status === "DRAFT" && (
+                          <button type="button" disabled={actionId === c.id} onClick={() => void handleAction(c.id, "submit")} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-700 text-white font-semibold hover:bg-sky-600 cursor-pointer"><Send className="w-3 h-3" /> {lang === "vi" ? "Gửi" : "Submit"}</button>
+                        )}
+                        {canReview && (c.status === "SUBMITTED" || c.status === "UNDER_REVIEW") && (
+                          <>
+                            <button type="button" disabled={actionId === c.id} onClick={() => void handleAction(c.id, "approve")} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-600 cursor-pointer"><CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Duyệt" : "Approve"}</button>
+                            <button type="button" disabled={actionId === c.id} onClick={() => void handleAction(c.id, "reject")} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-700 text-white font-semibold hover:bg-rose-600 cursor-pointer"><XCircle className="w-3 h-3" /> {lang === "vi" ? "Từ chối" : "Reject"}</button>
+                          </>
+                        )}
+                        {(c.status === "APPROVED" || c.status === "IN_PROGRESS") && (
+                          <button type="button" disabled={actionId === c.id} onClick={() => void handleAction(c.id, "complete")} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-700 text-white font-semibold hover:bg-indigo-600 cursor-pointer"><Wrench className="w-3 h-3" /> {lang === "vi" ? "Hoàn tất" : "Complete"}</button>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 
-      {/* Table */}
-      <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
-            <thead className={isDark ? "bg-[#1f1f1f] text-slate-600 dark:text-slate-400 border-b border-[#333333]" : "bg-slate-50 text-slate-600 dark:text-slate-400 border-b border-slate-200"}>
-              <tr>
-                <th className="py-3 px-4 font-semibold">Mã claim</th>
-                <th className="py-3 px-4 font-semibold">Xe / VIN</th>
-                <th className="py-3 px-4 font-semibold">Trung tâm DV</th>
-                <th className="py-3 px-4 font-semibold">Mô tả lỗi</th>
-                <th className="py-3 px-4 font-semibold">Chi phí</th>
-                <th className="py-3 px-4 font-semibold">Trạng thái</th>
-                <th className="py-3 px-4 font-semibold text-right">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody className={isDark ? "divide-y divide-[#333333]" : "divide-y divide-slate-100"}>
-              {loading ? (
-                <tr>
-                  <td colSpan={7} className={`py-10 text-center ${textSub}`}>
-                    Đang tải dữ liệu bảo hành từ backend...
-                  </td>
-                </tr>
-              ) : claims.length === 0 ? (
-                <tr>
-                  <td colSpan={7} className={`py-10 text-center ${textSub}`}>
-                    Không có yêu cầu bảo hành nào cho bộ lọc hiện tại.
-                  </td>
-                </tr>
-              ) : (
-                claims.map((c) => (
-                  <tr key={c.id} className={isDark ? "hover:bg-[#2a2a2a]/60" : "hover:bg-slate-50"}>
-                    <td className={`py-3 px-4 font-bold ${textMain}`}>{c.claimNumber || `#${c.id}`}</td>
-                    <td className="py-3 px-4">
-                      <div className={`font-semibold ${textMain}`}>{c.vehicle?.model || "VinFast EV"}</div>
-                      <div className={`text-[11px] ${textSub}`}>{c.vehicle?.vin || "—"}</div>
-                    </td>
-                    <td className={`py-3 px-4 ${textSub}`}>{c.serviceCenter || "—"}</td>
-                    <td className={`py-3 px-4 max-w-[260px] truncate ${textSub}`}>{c.failureDescription || "—"}</td>
-                    <td className={`py-3 px-4 font-semibold ${textMain}`}>
-                      {c.totalCost != null ? formatCurrency(c.totalCost) : "—"}
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className={`inline-block px-2.5 py-1 rounded-lg border text-[11px] font-bold ${statusStyle(c.status, isDark)}`}>
-                        {c.status}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
-                      {c.status === "DRAFT" && (
-                        <button
-                          disabled={actionId === c.id}
-                          onClick={() => void handleAction(c.id, "submit")}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-600 text-white font-semibold hover:bg-sky-500 disabled:opacity-50 cursor-pointer"
-                        >
-                          <Send className="w-3 h-3" /> Gửi
-                        </button>
-                      )}
-                      {canReview && (c.status === "SUBMITTED" || c.status === "UNDER_REVIEW") && (
-                        <>
-                          <button
-                            disabled={actionId === c.id}
-                            onClick={() => void handleAction(c.id, "approve")}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-500 disabled:opacity-50 cursor-pointer"
-                          >
-                            <CheckCircle2 className="w-3 h-3" /> Duyệt
-                          </button>
-                          <button
-                            disabled={actionId === c.id}
-                            onClick={() => void handleAction(c.id, "reject")}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 text-white font-semibold hover:bg-rose-500 disabled:opacity-50 cursor-pointer"
-                          >
-                            <XCircle className="w-3 h-3" /> Từ chối
-                          </button>
-                        </>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+      {/* Create Claim Modal */}
+      {createOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <form onSubmit={handleCreate} className="w-full max-w-lg bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Tạo yêu cầu bảo hành mới" : "Create Warranty Claim"}</h3>
+              <button type="button" onClick={() => setCreateOpen(false)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <select required value={form.vehicleId} onChange={(e) => setForm({ ...form, vehicleId: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white">
+                <option value="">-- {lang === "vi" ? "Chọn xe cần bảo hành" : "Select vehicle"} --</option>
+                {vehicles.map((v) => <option key={v.id} value={v.id}>{v.modelName || v.model} ({v.vin})</option>)}
+              </select>
+              <textarea required rows={3} placeholder={lang === "vi" ? "Mô tả hiện tượng lỗi..." : "Failure description..."} value={form.failureDescription} onChange={(e) => setForm({ ...form, failureDescription: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              <textarea rows={2} placeholder={lang === "vi" ? "Ghi chú chẩn đoán (tùy chọn)" : "Diagnosis notes (optional)"} value={form.diagnosisNotes} onChange={(e) => setForm({ ...form, diagnosisNotes: e.target.value })} className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              <div className="grid grid-cols-2 gap-3">
+                <input type="number" placeholder="Km" value={form.mileageAtClaim} onChange={(e) => setForm({ ...form, mileageAtClaim: e.target.value })} className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+                <input placeholder={lang === "vi" ? "Trung tâm DV" : "Service center"} value={form.serviceCenter} onChange={(e) => setForm({ ...form, serviceCenter: e.target.value })} className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+                <input type="number" placeholder={lang === "vi" ? "Chi phí nhân công (VNĐ)" : "Labor cost (VND)"} value={form.laborCost} onChange={(e) => setForm({ ...form, laborCost: e.target.value })} className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+                <input type="number" placeholder={lang === "vi" ? "Chi phí linh kiện (VNĐ)" : "Parts cost (VND)"} value={form.partsCost} onChange={(e) => setForm({ ...form, partsCost: e.target.value })} className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white" />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setCreateOpen(false)} className="px-4 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">{lang === "vi" ? "Hủy" : "Cancel"}</button>
+              <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-[#1464f4] hover:bg-[#0f52cc] text-white text-xs font-bold cursor-pointer">{saving ? "..." : lang === "vi" ? "Tạo hồ sơ" : "Create"}</button>
+            </div>
+          </form>
         </div>
-      </div>
+      )}
+
+      {/* Detail / Attachments / Technician Assignment Modal */}
+      {selectedClaim && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="w-full max-w-xl bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold text-sky-700 dark:text-[#38bdf8]">{selectedClaim.claimNumber}</p>
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{selectedClaim.vehicle?.model || "VinFast"} — {selectedClaim.vehicle?.vin}</h3>
+              </div>
+              <button type="button" onClick={() => setSelectedClaim(null)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
+            </div>
+
+            <div className="text-xs space-y-2 p-4 rounded-xl bg-slate-50 dark:bg-[#262626] border border-slate-200 dark:border-[#333333]">
+              <p className="text-slate-900 dark:text-white"><strong>{lang === "vi" ? "Lỗi:" : "Issue:"}</strong> {selectedClaim.failureDescription}</p>
+              {selectedClaim.diagnosisNotes && <p className="text-slate-700 dark:text-slate-300"><strong>{lang === "vi" ? "Chẩn đoán:" : "Diagnosis:"}</strong> {selectedClaim.diagnosisNotes}</p>}
+              <p className="text-slate-700 dark:text-slate-300"><strong>{lang === "vi" ? "KTV phụ trách:" : "Technician:"}</strong> {selectedClaim.technician?.fullName || "—"}</p>
+            </div>
+
+            {/* Assign Technician */}
+            <div className="space-y-2">
+              <label className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><UserPlus className="w-4 h-4 text-[#1464f4]" /> {lang === "vi" ? "Phân công Kỹ thuật viên" : "Assign Technician"}</label>
+              <div className="flex gap-2">
+                {users.length > 0 ? (
+                  <select value={techId} onChange={(e) => setTechId(e.target.value)} className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-xs text-slate-900 dark:text-white">
+                    <option value="">-- {lang === "vi" ? "Chọn kỹ thuật viên" : "Select technician"} --</option>
+                    {users.map((u) => <option key={u.id} value={u.id}>{u.fullName} ({u.username})</option>)}
+                  </select>
+                ) : (
+                  <input type="number" placeholder="Technician User ID" value={techId} onChange={(e) => setTechId(e.target.value)} className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-xs text-slate-900 dark:text-white" />
+                )}
+                <button type="button" onClick={() => void handleAssignTech()} className="px-4 py-2 rounded-xl bg-[#1464f4] hover:bg-[#0f52cc] text-white text-xs font-bold cursor-pointer">
+                  {lang === "vi" ? "Phân công" : "Assign"}
+                </button>
+              </div>
+            </div>
+
+            {/* Attachments */}
+            <div className="space-y-3 border-t border-slate-200 dark:border-[#333333] pt-4">
+              <div className="flex items-center justify-between">
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5"><Paperclip className="w-4 h-4" /> {lang === "vi" ? "Tệp đính kèm chẩn đoán" : "Diagnostic Attachments"} ({attachments.length})</h4>
+                <label className="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+                  {uploading ? "..." : lang === "vi" ? "+ Tải tệp lên" : "+ Upload"}
+                  <input type="file" onChange={handleUploadAttachment} className="hidden" />
+                </label>
+              </div>
+              {attachments.length === 0 ? (
+                <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Chưa có tệp đính kèm nào." : "No attachments yet."}</p>
+              ) : (
+                <div className="space-y-2">
+                  {attachments.map((att) => (
+                    <div key={att.id} className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-[#262626] border border-slate-200 dark:border-[#333333] text-xs">
+                      <span className="truncate font-medium text-slate-900 dark:text-white">{att.fileName}</span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onClick={() => void handleDownloadAttachment(att)} className="p-1.5 rounded-lg text-sky-700 dark:text-sky-400 hover:bg-sky-50 dark:hover:bg-sky-950/50 cursor-pointer"><Download className="w-4 h-4" /></button>
+                        <button type="button" onClick={() => void handleDeleteAttachment(att.id)} className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

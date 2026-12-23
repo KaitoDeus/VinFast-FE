@@ -13,6 +13,9 @@ interface PreorderSuccessModalProps {
     name: string;
     email: string;
     phone: string;
+    preorderId?: string;
+    model?: string;
+    color?: string;
   };
 }
 
@@ -21,7 +24,7 @@ export function PreorderSuccessModal({
   onClose,
   customerData,
 }: PreorderSuccessModalProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
 
   if (!isOpen) return null;
 
@@ -46,7 +49,6 @@ export function PreorderSuccessModal({
               src="/VinFast-logo-2026.webp"
               alt="VinFast"
               fill
-              priority
               sizes="144px"
               className="object-contain filter brightness-0 invert"
             />
@@ -74,6 +76,22 @@ export function PreorderSuccessModal({
           </div>
 
           <div className="space-y-2 text-xs divide-y divide-[#333333]">
+            {customerData.preorderId && (
+              <div className="flex items-center justify-between py-1">
+                <span className="text-slate-300">Mã đặt cọc</span>
+                <span className="font-mono font-extrabold text-[#38bdf8]">
+                  {customerData.preorderId}
+                </span>
+              </div>
+            )}
+            {customerData.model && (
+              <div className="flex items-center justify-between py-1">
+                <span className="text-slate-300">Mẫu xe / Màu</span>
+                <span className="font-semibold text-white">
+                  {customerData.model} {customerData.color ? `— ${customerData.color}` : ""}
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between py-1">
               <span className="text-slate-400 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5" />

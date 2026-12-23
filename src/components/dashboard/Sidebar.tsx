@@ -24,6 +24,11 @@ import {
   ShieldCheck,
   Megaphone,
   Boxes,
+  FileCheck2,
+  Settings2,
+  Users,
+  ScrollText,
+  Sparkles,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -41,6 +46,9 @@ export function Sidebar() {
   const [warrantyOpen, setWarrantyOpen] = useState(
     pathname.startsWith("/dashboard/warranty")
   );
+  const [adminOpen, setAdminOpen] = useState(
+    pathname.startsWith("/dashboard/admin")
+  );
 
   const canViewWarranty = hasRole(
     "ADMIN",
@@ -50,6 +58,7 @@ export function Sidebar() {
     "SC_TECHNICIAN",
     "FLEET_MANAGER"
   );
+  const canViewAdmin = hasRole("ADMIN", "SUPER_ADMIN");
 
   const navItems = [
     { name: t("sidebar.dashboard"), icon: LayoutGrid, href: "/dashboard" },
@@ -90,6 +99,38 @@ export function Sidebar() {
                 name: lang === "vi" ? "Kho linh kiện" : "Inventory",
                 href: "/dashboard/warranty/inventory",
                 icon: Boxes,
+              },
+              {
+                name: lang === "vi" ? "Chính sách" : "Policies",
+                href: "/dashboard/warranty/policies",
+                icon: FileCheck2,
+              },
+            ],
+          },
+        ]
+      : []),
+    ...(canViewAdmin
+      ? [
+          {
+            name: lang === "vi" ? "Quản trị" : "Admin",
+            icon: Settings2,
+            href: "/dashboard/admin/users",
+            key: "admin",
+            subItems: [
+              {
+                name: lang === "vi" ? "Người dùng" : "Users",
+                href: "/dashboard/admin/users",
+                icon: Users,
+              },
+              {
+                name: lang === "vi" ? "Nhật ký Audit" : "Audit Logs",
+                href: "/dashboard/admin/audit-logs",
+                icon: ScrollText,
+              },
+              {
+                name: lang === "vi" ? "Phân tích AI" : "AI Insights",
+                href: "/dashboard/admin/ai-insights",
+                icon: Sparkles,
               },
             ],
           },
@@ -157,12 +198,17 @@ export function Sidebar() {
             {navItems.map((item) => {
               if (item.subItems) {
                 const isWarranty = item.key === "warranty";
-                const isOpen = isWarranty ? warrantyOpen : financialsOpen;
+                const isAdmin = item.key === "admin";
+                const isOpen = isWarranty ? warrantyOpen : isAdmin ? adminOpen : financialsOpen;
                 const toggle = isWarranty
                   ? () => setWarrantyOpen((v) => !v)
+                  : isAdmin
+                  ? () => setAdminOpen((v) => !v)
                   : () => setFinancialsOpen((v) => !v);
                 const isSubActive = isWarranty
                   ? pathname.startsWith("/dashboard/warranty")
+                  : isAdmin
+                  ? pathname.startsWith("/dashboard/admin")
                   : pathname.startsWith("/dashboard/financials");
 
                 return (
