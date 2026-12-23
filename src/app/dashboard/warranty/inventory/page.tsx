@@ -9,6 +9,7 @@ import { useLanguage } from "@/components/language-provider";
 import { useAuth } from "@/components/providers/auth-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+import { PromptModal } from "@/components/dashboard/common/PromptModal";
 
 const PART_CATEGORIES = ["BATTERY", "MOTOR", "POWERTRAIN", "CONTROLLER", "CHARGER", "SUSPENSION", "BRAKES", "ELECTRONICS", "BODY", "INTERIOR", "HVAC", "OTHER"];
 
@@ -24,6 +25,8 @@ export default function WarrantyInventoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [partModalOpen, setPartModalOpen] = useState(false);
+  const [shipTargetId, setShipTargetId] = useState<number | null>(null);
+  const [shipping, setShipping] = useState(false);
   const [partForm, setPartForm] = useState({ partNumber: "", name: "", category: "BATTERY", price: "5000000", warrantyMonths: "24" });
 
   const loadAll = useCallback(async () => {
@@ -73,11 +76,23 @@ export default function WarrantyInventoryPage() {
     }
   };
 
-  const handleShip = async (id: number) => {
-    const trk = window.prompt(lang === "vi" ? "Nhập mã vận đơn:" : "Tracking number:");
-    if (!trk?.trim()) return;
-    await api.post(`/evm/allocations/${id}/ship?trackingNumber=${encodeURIComponent(trk.trim())}`);
-    await loadAll();
+  const handleShip = (id: number) => {
+    setShipTargetId(id);
+  };
+
+  const confirmShip = async (trackingNumber: string) => {
+    if (shipTargetId == null) return;
+    setShipping(true);
+    setError(null);
+    try {
+      await api.post(`/evm/allocations/${shipTargetId}/ship?trackingNumber=${encodeURIComponent(trackingNumber)}`);
+      setShipTargetId(null);
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Xuất kho thất bại.");
+    } finally {
+      setShipping(false);
+    }
   };
 
   const handleReceive = async (id: number) => {
@@ -241,6 +256,19 @@ export default function WarrantyInventoryPage() {
           </form>
         </div>
       )}
+      <PromptModal
+        open={shipTargetId !== null}
+        title={lang === "vi" ? "Xác nhận xuất kho điều phối" : "Confirm Allocation Shipment"}
+        description={lang === "vi" ? "Nhập mã vận đơn để theo dõi lô linh kiện giao đến trung tâm dịch vụ." : "Enter the tracking number for this service center shipment."}
+        label={lang === "vi" ? "Mã vận đơn" : "Tracking number"}
+        placeholder={lang === "vi" ? "Ví dụ: VNPOST-VF-2026-001" : "e.g., VNPOST-VF-2026-001"}
+        confirmLabel={lang === "vi" ? "Xuất kho" : "Ship"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        requiredMessage={lang === "vi" ? "Vui lòng nhập mã vận đơn." : "Tracking number is required."}
+        loading={shipping}
+        onSubmit={(trk) => void confirmShip(trk)}
+        onCancel={() => setShipTargetId(null)}
+      />
     </div>
   );
 }
