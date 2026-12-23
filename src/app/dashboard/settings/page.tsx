@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { UserCog, KeyRound, CheckCircle2, Shield } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { UserSummary } from "@/lib/api/types";
@@ -98,9 +99,12 @@ export default function SettingsPage() {
         </div>
 
         <div className="flex items-center gap-4">
-          <img
+          <Image
             src={safeAvatar(avatarUrl, fullName || user?.fullName)}
             alt={fullName || "Avatar"}
+            width={64}
+            height={64}
+            unoptimized
             className="w-16 h-16 rounded-full object-cover border border-slate-200 dark:border-[#3a3a3a]"
           />
           <div className="text-xs space-y-1">

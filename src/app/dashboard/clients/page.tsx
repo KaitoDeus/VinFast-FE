@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { Plus, RefreshCw, Search, X, Users } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { ClientDto } from "@/lib/api/types";
@@ -112,7 +113,7 @@ export default function ClientsPage() {
                       <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{c.id}</td>
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-2.5">
-                          <img src={safeAvatar(c.avatarUrl, c.fullName)} alt={c.fullName} className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
+                          <Image src={safeAvatar(c.avatarUrl, c.fullName)} alt={c.fullName} width={32} height={32} unoptimized className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
                           <span className="font-semibold text-slate-900 dark:text-white">{c.fullName}</span>
                         </div>
                       </td>

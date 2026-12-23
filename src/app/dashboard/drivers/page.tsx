@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { Plus, RefreshCw, Search, X, IdCard } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { DriverDto } from "@/lib/api/types";
@@ -123,7 +124,7 @@ export default function DriversPage() {
                       <tr key={d.id} onClick={() => setSelected(d)} className={`cursor-pointer ${selected?.id === d.id ? "bg-sky-50 dark:bg-sky-950/30" : "hover:bg-slate-50 dark:hover:bg-[#262626]"}`}>
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-2.5">
-                            <img src={safeAvatar(d.avatarUrl, d.fullName)} alt={d.fullName} className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
+                            <Image src={safeAvatar(d.avatarUrl, d.fullName)} alt={d.fullName} width={32} height={32} unoptimized className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
                             <div>
                               <p className="font-semibold text-slate-900 dark:text-white">{d.fullName}</p>
                               <p className="text-[11px] text-slate-600 dark:text-slate-400">{d.id}</p>
@@ -149,7 +150,7 @@ export default function DriversPage() {
             {selected ? (
               <>
                 <div className="flex flex-col items-center text-center space-y-2">
-                  <img src={safeAvatar(selected.avatarUrl, selected.fullName)} alt={selected.fullName} className="w-20 h-20 rounded-full object-cover border-2 border-slate-200 dark:border-[#3a3a3a]" />
+                  <Image src={safeAvatar(selected.avatarUrl, selected.fullName)} alt={selected.fullName} width={80} height={80} unoptimized className="w-20 h-20 rounded-full object-cover border-2 border-slate-200 dark:border-[#3a3a3a]" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">{selected.fullName}</h3>
                   <p className="text-xs text-slate-600 dark:text-slate-400">{selected.id} • ⭐ {selected.rating ?? 5.0}</p>
                 </div>

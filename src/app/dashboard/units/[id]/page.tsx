@@ -2,6 +2,7 @@
 
 import React, { use, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Sparkles, BatteryCharging, Gauge, Shield } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { PredictionResultDto, VehicleDto } from "@/lib/api/types";
@@ -71,10 +72,13 @@ export default function UnitDetailsPage({ params }: { params: Promise<{ id: stri
       {unit && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-5">
-            <div className="w-full aspect-[16/9] max-h-[420px] bg-slate-100 dark:bg-[#262626] rounded-xl overflow-hidden">
-              <img
+            <div className="relative w-full aspect-[16/9] max-h-[420px] bg-slate-100 dark:bg-[#262626] rounded-xl overflow-hidden">
+              <Image
                 src={resolveCarImage(unit.image || unit.heroImageUrl, unit.brand || unit.make, unit.modelName || unit.model)}
                 alt={unit.modelName || unit.model || unit.vin}
+                fill
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 58vw"
                 onError={(e) => {
                   const img = e.currentTarget;
                   if (!img.dataset.fallback) {
@@ -82,7 +86,7 @@ export default function UnitDetailsPage({ params }: { params: Promise<{ id: stri
                     img.src = "/cars/vf8.jpg";
                   }
                 }}
-                className="w-full h-full object-cover"
+                className="object-cover"
               />
             </div>
             <div>

@@ -238,11 +238,14 @@ export default function CustomerPortalPage() {
             {lookup && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div className="lg:col-span-5 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333] rounded-2xl overflow-hidden">
-                  <div className="h-48 bg-slate-100 dark:bg-[#262626]">
-                    <img
+                  <div className="relative h-48 bg-slate-100 dark:bg-[#262626]">
+                    <Image
                       src={resolveCarImage(lookup.vehicle.heroImageUrl, lookup.vehicle.brand, lookup.vehicle.model)}
                       alt={lookup.vehicle.model}
-                      className="w-full h-full object-cover"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
                     />
                   </div>
                   <div className="p-5 space-y-2.5 text-xs">

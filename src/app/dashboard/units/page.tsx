@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Plus, RefreshCw, Search, Trash2, X, Car } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { VehicleDto } from "@/lib/api/types";
@@ -147,9 +148,12 @@ export default function UnitsPage() {
           {units.map((u) => (
             <div key={u.id} className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-hidden flex flex-col">
               <div className="h-44 bg-slate-100 dark:bg-[#262626] overflow-hidden relative">
-                <img
+                <Image
                   src={resolveCarImage(u.image || u.heroImageUrl, u.brand || u.make, u.modelName || u.model)}
                   alt={u.modelName || u.model || u.vin}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                   onError={(e) => {
                     const img = e.currentTarget;
                     if (!img.dataset.fallback) {
@@ -157,7 +161,7 @@ export default function UnitsPage() {
                       img.src = FALLBACK_CAR_IMG;
                     }
                   }}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  className="object-cover transition-transform duration-300 hover:scale-105"
                 />
               </div>
               <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">

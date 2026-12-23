@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { Send, Search, RefreshCw, MessageCircle, Wifi, WifiOff } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { publishStomp, subscribeTopic } from "@/lib/api/stomp";
@@ -154,7 +155,7 @@ export default function MessagesPage() {
                         : "hover:bg-slate-50 dark:hover:bg-[#262626]"
                     }`}
                   >
-                    <img src={safeAvatar(t.avatarUrl, t.contactName)} alt={t.contactName} className="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200 dark:border-[#333333]" />
+                    <Image src={safeAvatar(t.avatarUrl, t.contactName)} alt={t.contactName} width={40} height={40} unoptimized className="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200 dark:border-[#333333]" />
                     <div className="min-w-0 flex-1">
                       <div className="flex justify-between gap-2">
                         <span className="text-xs font-bold text-slate-900 dark:text-white truncate">{t.contactName}</span>
@@ -173,7 +174,7 @@ export default function MessagesPage() {
             {selected ? (
               <>
                 <div className="p-4 border-b border-slate-200 dark:border-[#333333] flex items-center gap-3">
-                  <img src={safeAvatar(selected.avatarUrl, selected.contactName)} alt={selected.contactName} className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
+                  <Image src={safeAvatar(selected.avatarUrl, selected.contactName)} alt={selected.contactName} width={36} height={36} unoptimized className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-[#333333]" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">{selected.contactName}</h3>
                     <p className="text-[11px] text-slate-600 dark:text-slate-400">{selected.contactRole || selected.contactEmail || (lang === "vi" ? "Trực tuyến" : "Online")}</p>
