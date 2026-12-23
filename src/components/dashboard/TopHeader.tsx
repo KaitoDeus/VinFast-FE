@@ -9,6 +9,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useSidebar } from "@/components/dashboard/SidebarContext";
 import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import { GlobalSearch } from "@/components/dashboard/GlobalSearch";
+import { ShortcutsModal } from "@/components/dashboard/ShortcutsModal";
 import {
   Settings,
   Menu,
@@ -151,6 +152,9 @@ export function TopHeader() {
       {/* Right Action Icons & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <GlobalSearch />
+
+        {/* Keyboard Shortcuts (?) */}
+        <ShortcutsModal buttonClassName={btnSurface} />
 
         {/* Theme Switcher (Dark #1f1f1f <-> Light) */}
         <button
