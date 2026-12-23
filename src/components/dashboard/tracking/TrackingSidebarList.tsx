@@ -37,16 +37,16 @@ export function TrackingSidebarList({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="w-full pl-9 pr-3 py-2.5 text-[13px] rounded-lg
-              bg-[#2a2a2a] border border-[#3a3a3a]
-              text-white placeholder:text-slate-400
+              bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a]
+              text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400
               outline-none focus:ring-2 focus:ring-[#38bdf8]
               transition-all"
           />
         </div>
         <button
-          className="p-2.5 rounded-lg border border-[#3a3a3a]
-            bg-[#2a2a2a] text-slate-300
-            hover:bg-[#333333] transition-colors cursor-pointer"
+          className="p-2.5 rounded-lg border border-slate-300 dark:border-[#3a3a3a]
+            bg-slate-100 dark:bg-[#2a2a2a] text-slate-300
+            hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors cursor-pointer"
           title="Filter"
         >
           <SlidersHorizontal className="w-4 h-4" />
@@ -65,24 +65,24 @@ export function TrackingSidebarList({
               className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3
                 ${
                   isSelected
-                    ? "bg-[#2a2a2a] border-[#38bdf8]/60 shadow-md ring-1 ring-[#38bdf8]/30"
-                    : "bg-[#1f1f1f] border-[#333333] hover:bg-[#262626] hover:border-[#444444]"
+                    ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/60 shadow-md ring-1 ring-[#38bdf8]/30"
+                    : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626] hover:border-slate-300 dark:hover:border-[#444444]"
                 }`}
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div className="relative w-12 h-12 rounded-xl bg-[#2a2a2a] p-1 shrink-0 overflow-hidden border border-[#333333]">
+                <div className="relative w-12 h-12 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] p-1 shrink-0 overflow-hidden border border-slate-200 dark:border-[#333333]">
                   <Image src={v.carImage} alt={v.carModel} fill sizes="48px" className="object-contain" />
                 </div>
                 <div className="min-w-0">
-                  <h4 className="text-[13px] font-bold text-white truncate">{v.carModel}</h4>
+                  <h4 className="text-[13px] font-bold text-slate-900 dark:text-white truncate">{v.carModel}</h4>
                   <p className="text-[11px] text-slate-400 truncate">{v.clientName}</p>
-                  <p className="text-[10px] text-slate-500 font-mono font-bold mt-0.5">{v.carNumber}</p>
+                  <p className="text-[11px] text-slate-500 font-mono font-bold mt-0.5">{v.carNumber}</p>
                 </div>
               </div>
 
               <div className="text-right shrink-0">
                 <span
-                  className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold ${
+                  className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
                     v.status === "On Trip"
                       ? "bg-sky-950 text-sky-400 border border-sky-800/40"
                       : "bg-rose-950 text-rose-400 border border-rose-800/40"

@@ -13,7 +13,7 @@ export function UnitDetailsHeader() {
       {/* Back Arrow Button */}
       <Link
         href="/dashboard/units"
-        className="w-10 h-10 rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-[#38bdf8] flex items-center justify-center transition-all shadow-2xs hover:bg-[#333333] shrink-0"
+        className="w-10 h-10 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-[#38bdf8] flex items-center justify-center transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] shrink-0"
       >
         <ArrowLeft className="w-5 h-5" />
       </Link>
@@ -24,9 +24,9 @@ export function UnitDetailsHeader() {
             {t("header.units")}
           </Link>
           <span>/</span>
-          <span className="text-white font-bold">{t("header.unitDetails")}</span>
+          <span className="text-slate-900 dark:text-white font-bold">{t("header.unitDetails")}</span>
         </div>
-        <h2 className="text-2xl font-extrabold text-white tracking-tight">{t("header.unitDetails")}</h2>
+        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">{t("header.unitDetails")}</h2>
       </div>
     </div>
   );

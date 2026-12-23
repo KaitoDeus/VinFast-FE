@@ -38,27 +38,27 @@ export function ClientsTable({
 
   if (clients.length === 0) {
     return (
-      <div className="bg-[#1f1f1f] p-12 rounded-2xl border border-[#333333] text-center space-y-2">
-        <p className="text-sm font-bold text-white">No clients found</p>
+      <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
+        <p className="text-sm font-bold text-slate-900 dark:text-white">No clients found</p>
         <p className="text-xs text-slate-400">Try adjusting your search query.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse min-w-[700px]">
           <thead>
             <tr
-              className="border-b border-[#333333] bg-[#262626] text-white font-black uppercase tracking-wider text-[11px]"
+              className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-900 dark:text-white font-black uppercase tracking-wider text-[11px]"
             >
               <th className="py-3.5 px-4 w-10 text-center">
                 <input
                   type="checkbox"
                   checked={selectedIds.length === clients.length && clients.length > 0}
                   onChange={toggleSelectAll}
-                  className="rounded border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
+                  className="rounded border-slate-300 dark:border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
                 />
               </th>
               <th className="py-3.5 px-4">
@@ -106,15 +106,15 @@ export function ClientsTable({
               <th className="py-3.5 px-4 text-center">{t("common.action")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#2a2a2a] font-medium text-slate-200">
+          <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
             {clients.map((client) => {
               const isSelected = selectedIds.includes(client.id);
 
               return (
                 <tr
                   key={client.id}
-                  className={`hover:bg-[#262626] transition-colors ${
-                    isSelected ? "bg-[#262626]/80" : ""
+                  className={`hover:bg-slate-50 dark:bg-[#262626] transition-colors ${
+                    isSelected ? "bg-slate-50 dark:bg-[#262626]/80" : ""
                   }`}
                 >
                   <td className="py-3.5 px-4 text-center">
@@ -122,15 +122,15 @@ export function ClientsTable({
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => toggleSelectRow(client.id)}
-                      className="rounded border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
+                      className="rounded border-slate-300 dark:border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
                     />
                   </td>
-                  <td className="py-3.5 px-4 font-bold text-white whitespace-nowrap">
+                  <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">
                     {client.id}
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
                     <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-full overflow-hidden relative border border-[#3a3a3a]">
+                      <div className="w-7 h-7 rounded-full overflow-hidden relative border border-slate-300 dark:border-[#3a3a3a]">
                         <Image
                           src={client.avatar}
                           alt={client.name}
@@ -139,7 +139,7 @@ export function ClientsTable({
                           className="object-cover"
                         />
                       </div>
-                      <span className="font-semibold text-white">{client.name}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{client.name}</span>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
@@ -160,14 +160,14 @@ export function ClientsTable({
                       <span>{client.driverLicense}</span>
                     </button>
                   </td>
-                  <td className="py-3.5 px-4 font-extrabold text-white whitespace-nowrap">
+                  <td className="py-3.5 px-4 font-extrabold text-slate-900 dark:text-white whitespace-nowrap">
                     {client.points.toLocaleString()} pts
                   </td>
                   <td className="py-3.5 px-4 text-center whitespace-nowrap">
                     <div className="flex items-center justify-center gap-2">
                       <button
                         onClick={() => onEditClient(client)}
-                        className="px-3 py-1 rounded-lg bg-[#2a2a2a] text-white font-bold text-[11px] hover:bg-[#333333] transition-all shadow-sm cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white font-bold text-[11px] hover:bg-slate-200 dark:hover:bg-[#333333] transition-all shadow-sm cursor-pointer"
                       >
                         {t("common.edit")}
                       </button>

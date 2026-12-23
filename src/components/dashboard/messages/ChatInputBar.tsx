@@ -20,15 +20,15 @@ export function ChatInputBar({ onSendMessage }: ChatInputBarProps) {
   };
 
   return (
-    <div className="p-4 bg-[#1f1f1f] border-t border-[#333333]">
+    <div className="p-4 bg-white dark:bg-[#1f1f1f] border-t border-slate-200 dark:border-[#333333]">
       <form
         onSubmit={handleSubmit}
-        className="bg-[#2a2a2a] border border-[#3a3a3a] rounded-2xl px-4 py-2 flex items-center gap-3"
+        className="bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] rounded-2xl px-4 py-2 flex items-center gap-3"
       >
         {/* Emoji Button */}
         <button
           type="button"
-          className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
           title="Add Emoji"
         >
           <Smile className="w-5 h-5" />
@@ -40,13 +40,13 @@ export function ChatInputBar({ onSendMessage }: ChatInputBarProps) {
           placeholder={t("messages.typePlaceholder")}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="flex-1 py-2 text-xs bg-transparent outline-none text-white placeholder:text-slate-400 font-normal"
+          className="flex-1 py-2 text-xs bg-transparent outline-none text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 font-normal"
         />
 
         {/* Attachment Button */}
         <button
           type="button"
-          className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
           title="Attach File"
         >
           <Paperclip className="w-5 h-5" />

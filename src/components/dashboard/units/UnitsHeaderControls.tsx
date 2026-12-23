@@ -39,7 +39,7 @@ export function UnitsHeaderControls({
           placeholder={t("units.search")}
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
+          className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
         />
       </div>
 
@@ -50,7 +50,7 @@ export function UnitsHeaderControls({
           <select
             value={selectedType}
             onChange={(e) => onTypeChange(e.target.value)}
-            className="pl-3.5 pr-8 py-2.5 text-xs font-semibold rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-white outline-none cursor-pointer shadow-2xs appearance-none"
+            className="pl-3.5 pr-8 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white outline-none cursor-pointer shadow-2xs appearance-none"
           >
             <option value="All">{t("units.allTypes")}</option>
             <option value="SUV">SUV</option>
@@ -66,7 +66,7 @@ export function UnitsHeaderControls({
           <select
             value={selectedStatus}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="pl-3.5 pr-8 py-2.5 text-xs font-semibold rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-white outline-none cursor-pointer shadow-2xs appearance-none"
+            className="pl-3.5 pr-8 py-2.5 text-xs font-semibold rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white outline-none cursor-pointer shadow-2xs appearance-none"
           >
             <option value="All">{t("common.status")}: {t("common.all")}</option>
             <option value="Available">Available</option>
@@ -78,14 +78,14 @@ export function UnitsHeaderControls({
 
         {/* View Mode Toggle Buttons */}
         <div
-          className="flex items-center p-1 rounded-2xl border border-[#3a3a3a] bg-[#2a2a2a] shadow-2xs gap-1"
+          className="flex items-center p-1 rounded-2xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] shadow-2xs gap-1"
         >
           <button
             onClick={() => onViewModeChange("list")}
             className={`p-2 rounded-xl transition-all border cursor-pointer ${
               viewMode === "list"
-                ? "bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
-                : "border-transparent text-slate-400 hover:text-white"
+                ? "bg-white dark:bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
+                : "border-transparent text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="List View"
           >
@@ -95,8 +95,8 @@ export function UnitsHeaderControls({
             onClick={() => onViewModeChange("grid")}
             className={`p-2 rounded-xl transition-all border cursor-pointer ${
               viewMode === "grid"
-                ? "bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
-                : "border-transparent text-slate-400 hover:text-white"
+                ? "bg-white dark:bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
+                : "border-transparent text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Grid View"
           >

@@ -57,23 +57,23 @@ export function ExpensesTable({
 
   if (expenses.length === 0) {
     return (
-      <div className="bg-[#1f1f1f] p-12 rounded-2xl border border-[#333333] text-center space-y-2">
-        <p className="text-sm font-bold text-white">No expense transactions found</p>
+      <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
+        <p className="text-sm font-bold text-slate-900 dark:text-white">No expense transactions found</p>
         <p className="text-xs text-slate-400">Try adjusting your search query or status filter.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-sm overflow-hidden p-4 sm:p-0">
+    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm overflow-hidden p-4 sm:p-0">
       {/* Mobile Switcher header */}
-      <div className="flex items-center justify-between pb-3 sm:hidden border-b border-[#333333]">
-        <span className="text-xs font-bold text-white">{t("financials.expensesList")} ({expenses.length})</span>
-        <div className="flex items-center bg-[#2a2a2a] p-1 rounded-xl border border-[#3a3a3a]">
+      <div className="flex items-center justify-between pb-3 sm:hidden border-b border-slate-200 dark:border-[#333333]">
+        <span className="text-xs font-bold text-slate-900 dark:text-white">{t("financials.expensesList")} ({expenses.length})</span>
+        <div className="flex items-center bg-slate-100 dark:bg-[#2a2a2a] p-1 rounded-xl border border-slate-300 dark:border-[#3a3a3a]">
           <button
             onClick={() => setViewMode("cards")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-white"
+              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.cards")}
@@ -81,7 +81,7 @@ export function ExpensesTable({
           <button
             onClick={() => setViewMode("table")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-white"
+              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.table")}
@@ -94,7 +94,7 @@ export function ExpensesTable({
         {expenses.map((expense) => (
           <div
             key={expense.id}
-            className="bg-[#262626] p-4 rounded-xl border border-[#333333] space-y-3 shadow-xs"
+            className="bg-slate-50 dark:bg-[#262626] p-4 rounded-xl border border-slate-200 dark:border-[#333333] space-y-3 shadow-xs"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -102,12 +102,12 @@ export function ExpensesTable({
                   type="checkbox"
                   checked={selectedIds.includes(expense.id)}
                   onChange={() => toggleSelectRow(expense.id)}
-                  className="rounded border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
+                  className="rounded border-slate-300 dark:border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
                 />
-                <span className="text-xs font-bold text-white">{expense.id}</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white">{expense.id}</span>
               </div>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                   expense.status === "Completed"
                     ? "bg-emerald-950 text-emerald-300 border border-emerald-800/40"
                     : "bg-amber-950 text-amber-300 border border-amber-800/40"
@@ -117,35 +117,35 @@ export function ExpensesTable({
               </span>
             </div>
 
-            <div className="space-y-1 pt-1 border-t border-[#333333]">
-              <p className="text-xs font-bold text-white leading-snug">{expense.name}</p>
+            <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-[#333333]">
+              <p className="text-xs font-bold text-slate-900 dark:text-white leading-snug">{expense.name}</p>
               <div className="flex items-center justify-between text-[11px]">
                 <div className="flex items-center gap-1.5 font-semibold text-slate-200">
                   <span className={`w-2 h-2 rounded-full ${getCategoryDotColor(expense.category)}`} />
                   <span>{expense.category}</span>
                 </div>
-                <span className="text-slate-400 text-[10px] flex items-center gap-1">
+                <span className="text-slate-400 text-[11px] flex items-center gap-1">
                   <Package className="w-3 h-3" /> {t("financials.quantity")}: {expense.quantity}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#333333] text-xs">
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
               <div>
-                <span className="text-slate-400 text-[10px] flex items-center gap-1">
+                <span className="text-slate-400 text-[11px] flex items-center gap-1">
                   <Calendar className="w-3 h-3" /> {t("bookings.date")}
                 </span>
                 <p className="text-slate-300 font-medium">{expense.date}</p>
               </div>
               <div className="text-right">
-                <span className="text-slate-400 text-[10px] flex items-center justify-end gap-1">
+                <span className="text-slate-400 text-[11px] flex items-center justify-end gap-1">
                   <DollarSign className="w-3 h-3" /> {t("financials.amount")}
                 </span>
-                <p className="font-black text-white text-sm">${expense.amount.toLocaleString()}</p>
+                <p className="font-black text-slate-900 dark:text-white text-sm">${expense.amount.toLocaleString()}</p>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#333333]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-[#333333]">
               <button
                 onClick={() => onEditExpense(expense)}
                 className="px-3 py-1.5 rounded-lg bg-[#333333] text-white text-xs font-semibold hover:bg-slate-700 transition-colors"
@@ -176,13 +176,13 @@ export function ExpensesTable({
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-[#333333] bg-[#262626] text-slate-300 font-black uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-300 font-black uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4 w-10 text-center">
                   <input
                     type="checkbox"
                     checked={selectedIds.length === expenses.length && expenses.length > 0}
                     onChange={toggleSelectAll}
-                    className="rounded border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
+                    className="rounded border-slate-300 dark:border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
                   />
                 </th>
                 <th className="py-3.5 px-4">
@@ -225,15 +225,15 @@ export function ExpensesTable({
                 <th className="py-3.5 px-4 text-center">{t("common.action")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#2a2a2a] font-medium text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
               {expenses.map((expense) => {
                 const isSelected = selectedIds.includes(expense.id);
 
                 return (
                   <tr
                     key={expense.id}
-                    className={`hover:bg-[#262626] transition-colors ${
-                      isSelected ? "bg-[#262626]/80" : ""
+                    className={`hover:bg-slate-50 dark:bg-[#262626] transition-colors ${
+                      isSelected ? "bg-slate-50 dark:bg-[#262626]/80" : ""
                     }`}
                   >
                     <td className="py-3.5 px-4 text-center">
@@ -241,16 +241,16 @@ export function ExpensesTable({
                         type="checkbox"
                         checked={isSelected}
                         onChange={() => toggleSelectRow(expense.id)}
-                        className="rounded border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
+                        className="rounded border-slate-300 dark:border-[#3a3a3a] accent-[#1464f4] w-4 h-4 cursor-pointer"
                       />
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-white whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 dark:text-white whitespace-nowrap">
                       {expense.id}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-white whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       {expense.name}
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-white whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <span className={`w-2.5 h-2.5 rounded-full ${getCategoryDotColor(expense.category)}`} />
                         <span>{expense.category}</span>
@@ -259,7 +259,7 @@ export function ExpensesTable({
                     <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
                       {expense.quantity}
                     </td>
-                    <td className="py-3.5 px-4 font-black text-white whitespace-nowrap">
+                    <td className="py-3.5 px-4 font-black text-slate-900 dark:text-white whitespace-nowrap">
                       ${expense.amount.toLocaleString()}
                     </td>
                     <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
@@ -267,12 +267,12 @@ export function ExpensesTable({
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
                       {expense.status === "Completed" && (
-                        <span className="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-800/40">
                           Completed
                         </span>
                       )}
                       {expense.status === "Pending" && (
-                        <span className="px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950 text-amber-300 border border-amber-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-950 text-amber-300 border border-amber-800/40">
                           Pending
                         </span>
                       )}
@@ -281,7 +281,7 @@ export function ExpensesTable({
                       <div className="flex items-center justify-center gap-2">
                         <button
                           onClick={() => onEditExpense(expense)}
-                          className="px-3 py-1 rounded-lg bg-[#2a2a2a] text-white font-bold text-[11px] hover:bg-slate-700 transition-all shadow-sm cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#2a2a2a] text-white font-bold text-[11px] hover:bg-slate-700 transition-all shadow-sm cursor-pointer"
                         >
                           {t("common.edit")}
                         </button>

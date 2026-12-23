@@ -21,7 +21,7 @@ export function UnitInfoOverview({ unit, onEdit, onDelete }: UnitInfoOverviewPro
         <div className="space-y-1">
           <span className="text-xs font-semibold text-slate-400 block">{unit.carType}</span>
           <div className="flex items-center gap-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               {unit.brand} {unit.modelName}
             </h1>
             
@@ -29,7 +29,7 @@ export function UnitInfoOverview({ unit, onEdit, onDelete }: UnitInfoOverviewPro
             <div className="flex items-center gap-2">
               <button
                 onClick={onEdit}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2a2a2a] text-white hover:bg-[#333333] transition-colors text-xs font-semibold border border-[#3a3a3a] shadow-2xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors text-xs font-semibold border border-slate-300 dark:border-[#3a3a3a] shadow-2xs cursor-pointer"
                 title="Edit Unit"
               >
                 <Edit className="w-3.5 h-3.5" />
@@ -53,7 +53,7 @@ export function UnitInfoOverview({ unit, onEdit, onDelete }: UnitInfoOverviewPro
               {unit.status === "Available" ? t("common.available") : unit.status}
             </span>
             {unit.unitsCount > 0 && (
-              <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#2a2a2a] text-white border border-[#3a3a3a]">
+              <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white border border-slate-300 dark:border-[#3a3a3a]">
                 {unit.unitsCount} {t("metrics.units")}
               </span>
             )}
@@ -62,14 +62,14 @@ export function UnitInfoOverview({ unit, onEdit, onDelete }: UnitInfoOverviewPro
 
         {/* Daily Price Tag */}
         <div className="text-left sm:text-right shrink-0">
-          <p className="text-3xl font-extrabold text-white">{unit.dailyPrice}</p>
+          <p className="text-3xl font-extrabold text-slate-900 dark:text-white">{unit.dailyPrice}</p>
           <p className="text-xs text-slate-400 font-medium">{t("common.perDay")}</p>
         </div>
       </div>
 
       {/* About Description Paragraph */}
       <div className="space-y-1.5 pt-2">
-        <h4 className="text-sm font-bold text-white tracking-tight">
+        <h4 className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
           {lang === "vi" ? "Giới thiệu & Tổng quan" : "About"}
         </h4>
         <p className="text-xs text-slate-300 leading-relaxed max-w-3xl">

@@ -59,7 +59,7 @@ export function BookingKpiCards() {
       {cards.map((card, index) => (
         <div
           key={index}
-          className="bg-[#1f1f1f] p-5 rounded-2xl border border-[#333333] shadow-sm flex items-center justify-between relative overflow-hidden transition-all hover:border-[#444444]"
+          className="bg-white dark:bg-[#1f1f1f] p-5 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm flex items-center justify-between relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-[#444444]"
         >
           <div className="space-y-3 z-10">
             <div className="flex items-center gap-2.5">
@@ -70,10 +70,10 @@ export function BookingKpiCards() {
             </div>
 
             <div>
-              <h3 className="text-2xl font-bold text-white tracking-tight">{card.value}</h3>
+              <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">{card.value}</h3>
               <div className="flex items-center gap-1.5 pt-1">
                 <span
-                  className={`inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                  className={`inline-flex items-center text-[11px] font-bold px-1.5 py-0.5 rounded ${
                     card.isPositive
                       ? "bg-cyan-950/60 text-cyan-400 border border-cyan-800/40"
                       : "bg-rose-950/60 text-rose-400 border border-rose-800/40"

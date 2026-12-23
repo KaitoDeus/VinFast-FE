@@ -32,7 +32,7 @@ export function DriversHeaderControls({
             placeholder={t("drivers.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
+            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
           />
         </div>
 
@@ -41,7 +41,7 @@ export function DriversHeaderControls({
           <select
             value={statusFilter}
             onChange={(e) => onStatusFilterChange(e.target.value)}
-            className="pl-3.5 pr-8 py-2.5 text-xs font-bold rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-white outline-none appearance-none cursor-pointer shadow-2xs"
+            className="pl-3.5 pr-8 py-2.5 text-xs font-bold rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white outline-none appearance-none cursor-pointer shadow-2xs"
           >
             <option value="">{t("common.status")}: {t("common.all")}</option>
             <option value="On Duty">On Duty</option>

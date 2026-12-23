@@ -23,7 +23,7 @@ export function ExpensesHeaderControls({
 
   return (
     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <h3 className="text-xl font-extrabold text-white tracking-tight">
+      <h3 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
         {lang === "vi" ? "Giao dịch chi phí gần đây" : "Recent Transactions"}
       </h3>
 
@@ -36,7 +36,7 @@ export function ExpensesHeaderControls({
             placeholder={t("financials.searchExpense")}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
+            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
           />
         </div>
 
@@ -45,7 +45,7 @@ export function ExpensesHeaderControls({
           <select
             value={statusFilter}
             onChange={(e) => onStatusFilterChange(e.target.value)}
-            className="pl-3.5 pr-8 py-2.5 text-xs font-extrabold rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-white outline-none appearance-none cursor-pointer shadow-2xs"
+            className="pl-3.5 pr-8 py-2.5 text-xs font-extrabold rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white outline-none appearance-none cursor-pointer shadow-2xs"
           >
             <option value="">{t("common.status")}: {t("common.all")}</option>
             <option value="Completed">Completed</option>
@@ -56,7 +56,7 @@ export function ExpensesHeaderControls({
 
         {/* Date Selector Dropdown Pill */}
         <div
-          className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-white text-xs font-extrabold shadow-2xs cursor-pointer"
+          className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white text-xs font-extrabold shadow-2xs cursor-pointer"
         >
           <Calendar className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>1 - 20 August 2028</span>

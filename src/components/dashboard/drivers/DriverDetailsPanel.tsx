@@ -57,13 +57,13 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
   ];
 
   return (
-    <div className="bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-sm p-6 space-y-6">
+    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm p-6 space-y-6">
       {/* Panel Top Action Bar */}
-      <div className="flex items-center justify-between border-b border-[#333333] pb-4">
-        <h3 className="text-lg font-extrabold text-white tracking-tight">{t("drivers.driverDetails")}</h3>
+      <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#333333] pb-4">
+        <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{t("drivers.driverDetails")}</h3>
         <button
           onClick={() => onEditClick(driver)}
-          className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+          className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
         >
           <MoreHorizontal className="w-5 h-5" />
         </button>
@@ -81,7 +81,7 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
           />
         </div>
         <div>
-          <h4 className="text-lg font-extrabold text-white">{driver.name}</h4>
+          <h4 className="text-lg font-extrabold text-slate-900 dark:text-white">{driver.name}</h4>
           <p className="text-xs text-slate-400 font-mono font-semibold">{driver.id}</p>
         </div>
         <span
@@ -98,55 +98,55 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
       </div>
 
       {/* Contact & Professional Details */}
-      <div className="space-y-3 pt-2 border-t border-[#333333] text-xs">
+      <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
         <div className="flex items-center justify-between">
           <span className="text-slate-400 flex items-center gap-2">
             <Mail className="w-3.5 h-3.5" /> Email
           </span>
-          <span className="text-white font-medium truncate max-w-[180px]">{driver.email}</span>
+          <span className="text-slate-900 dark:text-white font-medium truncate max-w-[180px]">{driver.email}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-slate-400 flex items-center gap-2">
             <Phone className="w-3.5 h-3.5" /> {lang === "vi" ? "Số điện thoại" : "Phone"}
           </span>
-          <span className="text-white font-medium">{driver.phone}</span>
+          <span className="text-slate-900 dark:text-white font-medium">{driver.phone}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-slate-400 flex items-center gap-2">
             <Clock className="w-3.5 h-3.5" /> {lang === "vi" ? "Giờ làm việc" : "Work Hours"}
           </span>
-          <span className="text-white font-bold">{driver.workHours} {lang === "vi" ? "Giờ" : "Hours"}</span>
+          <span className="text-slate-900 dark:text-white font-bold">{driver.workHours} {lang === "vi" ? "Giờ" : "Hours"}</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-slate-400 flex items-center gap-2">
             <Award className="w-3.5 h-3.5" /> {t("drivers.rating")}
           </span>
-          <span className="text-white font-bold">{driver.rating} ★ ({driver.performanceBadge})</span>
+          <span className="text-slate-900 dark:text-white font-bold">{driver.rating} ★ ({driver.performanceBadge})</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-slate-400 flex items-center gap-2">
             <MapPin className="w-3.5 h-3.5" /> {lang === "vi" ? "Địa chỉ" : "Address"}
           </span>
-          <span className="text-white font-medium">{driver.address}</span>
+          <span className="text-slate-900 dark:text-white font-medium">{driver.address}</span>
         </div>
       </div>
 
       {/* Mini Attendance Calendar */}
-      <div className="space-y-3 pt-4 border-t border-[#333333]">
+      <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-[#333333]">
         <div className="flex items-center justify-between">
-          <h5 className="text-xs font-bold text-white uppercase tracking-wider">{lang === "vi" ? "Lịch làm việc" : "Duty Calendar"}</h5>
+          <h5 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">{lang === "vi" ? "Lịch làm việc" : "Duty Calendar"}</h5>
           <div className="flex items-center gap-1">
-            <button className="p-1 rounded-lg hover:bg-[#2a2a2a] text-slate-400 hover:text-white transition-colors cursor-pointer">
+            <button className="p-1 rounded-lg hover:bg-slate-100 dark:bg-[#2a2a2a] text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
               <ChevronLeft className="w-4 h-4" />
             </button>
             <span className="text-xs font-bold text-slate-300">{lang === "vi" ? "Tháng 8, 2028" : currentMonth}</span>
-            <button className="p-1 rounded-lg hover:bg-[#2a2a2a] text-slate-400 hover:text-white transition-colors cursor-pointer">
+            <button className="p-1 rounded-lg hover:bg-slate-100 dark:bg-[#2a2a2a] text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
+        <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400">
           <span>{lang === "vi" ? "CN" : "Su"}</span>
           <span>{lang === "vi" ? "T2" : "Mo"}</span>
           <span>{lang === "vi" ? "T3" : "Tu"}</span>
@@ -166,7 +166,7 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
                   isActive
                     ? "bg-[#ff3366] text-white font-bold shadow-xs"
                     : d.current
-                    ? "text-slate-200 hover:bg-[#2a2a2a]"
+                    ? "text-slate-200 hover:bg-slate-100 dark:bg-[#2a2a2a]"
                     : "text-slate-600"
                 }`}
               >
@@ -180,7 +180,7 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
       {/* Direct Message CTA */}
       <button
         onClick={() => alert(`Direct messaging with ${driver.name}`)}
-        className="w-full py-3 rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white text-xs font-bold hover:bg-[#333333] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+        className="w-full py-3 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-[#333333] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
       >
         <MessageSquare className="w-4 h-4 text-[#38bdf8]" />
         <span>{t("tracking.sendMsg")}</span>

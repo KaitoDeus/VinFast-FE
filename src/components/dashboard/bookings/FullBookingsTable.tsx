@@ -30,18 +30,18 @@ export function FullBookingsTable() {
   });
 
   return (
-    <div className="bg-[#1f1f1f] p-4 sm:p-6 rounded-2xl border border-[#333333] shadow-sm space-y-4">
+    <div className="bg-white dark:bg-[#1f1f1f] p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
       {/* Table Action Controls Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center justify-between w-full sm:w-auto">
-          <h3 className="text-base sm:text-xl font-bold text-white tracking-tight">{t("bookings.title")}</h3>
+          <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">{t("bookings.title")}</h3>
 
           {/* Mobile View Mode Switcher (Cards / Table) */}
-          <div className="flex items-center bg-[#2a2a2a] p-1 rounded-xl border border-[#3a3a3a] sm:hidden">
+          <div className="flex items-center bg-slate-100 dark:bg-[#2a2a2a] p-1 rounded-xl border border-slate-300 dark:border-[#3a3a3a] sm:hidden">
             <button
               onClick={() => setViewMode("cards")}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-                viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-white"
+                viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               {t("common.cards")}
@@ -49,7 +49,7 @@ export function FullBookingsTable() {
             <button
               onClick={() => setViewMode("table")}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-                viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-white"
+                viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
               {t("common.table")}
@@ -66,7 +66,7 @@ export function FullBookingsTable() {
               placeholder={t("common.search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
 
@@ -75,7 +75,7 @@ export function FullBookingsTable() {
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="pl-3 pr-7 py-2 text-xs font-semibold rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none cursor-pointer"
+              className="pl-3 pr-7 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none cursor-pointer"
             >
               <option value="All">{t("bookings.carType")}: {t("common.all")}</option>
               <option value="SUV">SUV</option>
@@ -91,7 +91,7 @@ export function FullBookingsTable() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="pl-3 pr-7 py-2 text-xs font-semibold rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none cursor-pointer"
+              className="pl-3 pr-7 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none cursor-pointer"
             >
               <option value="All">{t("common.status")}: {t("common.all")}</option>
               <option value="Returned">Returned</option>
@@ -115,23 +115,23 @@ export function FullBookingsTable() {
       {/* ─── 1. MOBILE CARD VIEW (< 640px) ─── */}
       <div className={`${viewMode === "cards" ? "block sm:hidden" : "hidden"} space-y-3`}>
         {filteredBookings.length === 0 ? (
-          <div className="p-8 text-center bg-[#2a2a2a] rounded-xl border border-[#333333]">
-            <p className="text-xs font-bold text-white">No bookings match your filters</p>
+          <div className="p-8 text-center bg-slate-100 dark:bg-[#2a2a2a] rounded-xl border border-slate-200 dark:border-[#333333]">
+            <p className="text-xs font-bold text-slate-900 dark:text-white">No bookings match your filters</p>
           </div>
         ) : (
           filteredBookings.map((item) => (
             <div
               key={item.id}
-              className="bg-[#262626] p-4 rounded-xl border border-[#333333] space-y-3 shadow-xs"
+              className="bg-slate-50 dark:bg-[#262626] p-4 rounded-xl border border-slate-200 dark:border-[#333333] space-y-3 shadow-xs"
             >
               {/* Card Header: ID & Status */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-black text-white">{item.id}</span>
-                  <span className="text-[10px] text-slate-400 font-medium">({item.bookingDate})</span>
+                  <span className="text-xs font-black text-slate-900 dark:text-white">{item.id}</span>
+                  <span className="text-[11px] text-slate-400 font-medium">({item.bookingDate})</span>
                 </div>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
                     item.bookingStatus === "Returned"
                       ? "bg-slate-700 text-slate-200"
                       : item.bookingStatus === "Ongoing"
@@ -144,20 +144,20 @@ export function FullBookingsTable() {
               </div>
 
               {/* Client & Car info */}
-              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#333333]">
+              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200 dark:border-[#333333]">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
                     <User className="w-3 h-3" /> {t("bookings.client")}
                   </span>
-                  <p className="text-xs font-bold text-white truncate">{item.clientName}</p>
+                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{item.clientName}</p>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
                     <Car className="w-3 h-3" /> {t("bookings.car")}
                   </span>
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <p className="text-xs font-bold text-white truncate">{item.carModel}</p>
-                    <span className="px-1.5 py-0.2 text-[9px] rounded bg-[#1f1f1f] text-sky-400 font-bold border border-sky-900/40">
+                    <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{item.carModel}</p>
+                    <span className="px-1.5 py-0.2 text-[11px] rounded bg-white dark:bg-[#1f1f1f] text-sky-400 font-bold border border-sky-900/40">
                       {item.carTypeBadge}
                     </span>
                   </div>
@@ -165,15 +165,15 @@ export function FullBookingsTable() {
               </div>
 
               {/* Dates & Payment */}
-              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#333333] text-[11px]">
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 dark:border-[#333333] text-[11px]">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] text-slate-400 flex items-center gap-1">
+                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
                     <Calendar className="w-3 h-3" /> {t("bookings.period")} ({item.planDays})
                   </span>
                   <p className="text-slate-300 text-[11px] font-medium leading-tight">
                     {item.startDate} ➔ {item.endDate}
                   </p>
-                  <div className="flex items-center gap-1 pt-1 text-[10px] text-slate-400">
+                  <div className="flex items-center gap-1 pt-1 text-[11px] text-slate-400">
                     <span>{t("bookings.driver")}:</span>
                     {item.driverAssigned ? (
                       <span className="text-sky-400 font-bold flex items-center gap-0.5">
@@ -187,12 +187,12 @@ export function FullBookingsTable() {
                   </div>
                 </div>
                 <div className="space-y-0.5 text-right">
-                  <span className="text-[10px] text-slate-400 flex items-center justify-end gap-1">
+                  <span className="text-[11px] text-slate-400 flex items-center justify-end gap-1">
                     <CreditCard className="w-3 h-3" /> {t("bookings.payment")}
                   </span>
-                  <p className="text-xs font-black text-white">{item.amount}</p>
+                  <p className="text-xs font-black text-slate-900 dark:text-white">{item.amount}</p>
                   <span
-                    className={`inline-block text-[10px] font-bold ${
+                    className={`inline-block text-[11px] font-bold ${
                       item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"
                     }`}
                   >
@@ -213,15 +213,15 @@ export function FullBookingsTable() {
             <ArrowRightLeft className="w-3 h-3 text-[#38bdf8]" />
             {t("common.swipeHint")}
           </span>
-          <span className="text-[10px] bg-[#2a2a2a] px-2 py-0.5 rounded text-slate-300">
+          <span className="text-[11px] bg-slate-100 dark:bg-[#2a2a2a] px-2 py-0.5 rounded text-slate-300">
             {filteredBookings.length} {t("sidebar.bookings")}
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#333333] scrollbar-thin">
-          <table className="w-full text-left text-xs min-w-[700px] border-collapse bg-[#1f1f1f]">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#333333] scrollbar-thin">
+          <table className="w-full text-left text-xs min-w-[700px] border-collapse bg-white dark:bg-[#1f1f1f]">
             <thead>
-              <tr className="border-b border-[#333333] bg-[#262626] text-slate-400 font-semibold tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-400 font-semibold tracking-wider text-[11px]">
                 <th className="py-3 px-4">{t("bookings.id")}</th>
                 <th className="py-3 px-3">{t("bookings.date")}</th>
                 <th className="py-3 px-3">{t("bookings.client")}</th>
@@ -233,16 +233,16 @@ export function FullBookingsTable() {
                 <th className="py-3 px-4 text-center">{t("bookings.status")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#2a2a2a] font-medium text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
               {filteredBookings.map((item) => (
-                <tr key={item.id} className="hover:bg-[#262626] transition-colors">
-                  <td className="py-3.5 px-4 text-white font-bold">{item.id}</td>
+                <tr key={item.id} className="hover:bg-slate-50 dark:bg-[#262626] transition-colors">
+                  <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold">{item.id}</td>
                   <td className="py-3.5 px-3 text-slate-400">{item.bookingDate}</td>
-                  <td className="py-3.5 px-3 text-white font-semibold">{item.clientName}</td>
+                  <td className="py-3.5 px-3 text-slate-900 dark:text-white font-semibold">{item.clientName}</td>
                   <td className="py-3.5 px-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-white font-semibold">{item.carModel}</span>
-                      <span className="px-2 py-0.5 text-[10px] rounded-md font-bold bg-[#2a2a2a] text-[#38bdf8] border border-[#38bdf8]/30">
+                      <span className="text-slate-900 dark:text-white font-semibold">{item.carModel}</span>
+                      <span className="px-2 py-0.5 text-[11px] rounded-md font-bold bg-slate-100 dark:bg-[#2a2a2a] text-[#38bdf8] border border-[#38bdf8]/30">
                         {item.carTypeBadge}
                       </span>
                     </div>
@@ -251,7 +251,7 @@ export function FullBookingsTable() {
                   <td className="py-3.5 px-3">
                     <div className="inline-flex items-center gap-1 text-[11px] text-slate-300">
                       <span>{item.startDate}</span>
-                      <span className="text-slate-500 text-[10px]">to</span>
+                      <span className="text-slate-500 text-[11px]">to</span>
                       <span>{item.endDate}</span>
                     </div>
                   </td>
@@ -268,15 +268,15 @@ export function FullBookingsTable() {
                   </td>
                   <td className="py-3.5 px-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-white font-bold">{item.amount}</span>
-                      <span className={`text-[10px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"}`}>
+                      <span className="text-slate-900 dark:text-white font-bold">{item.amount}</span>
+                      <span className={`text-[11px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"}`}>
                         {item.paymentStatus}
                       </span>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 text-center">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold shadow-sm ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold shadow-sm ${
                         item.bookingStatus === "Returned"
                           ? "bg-slate-800 text-slate-200 border border-slate-700"
                           : item.bookingStatus === "Ongoing"
@@ -295,11 +295,11 @@ export function FullBookingsTable() {
       </div>
 
       {/* Pagination Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#333333] text-xs">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-[#333333] text-xs">
         <div className="flex items-center gap-2 text-slate-400">
           <span>{t("common.resultsPerPage")}</span>
           <div className="relative">
-            <select className="pl-3 pr-7 py-1 text-xs font-semibold rounded-lg bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none appearance-none cursor-pointer">
+            <select className="pl-3 pr-7 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none appearance-none cursor-pointer">
               <option value="10">10</option>
               <option value="25">25</option>
               <option value="50">50</option>
@@ -310,23 +310,23 @@ export function FullBookingsTable() {
 
         {/* Page Buttons */}
         <div className="flex items-center gap-1.5 font-semibold">
-          <button className="px-3 py-1.5 rounded-xl border border-[#333333] bg-[#2a2a2a] text-slate-300 hover:bg-[#333333] hover:text-white transition-all text-xs cursor-pointer">
+          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all text-xs cursor-pointer">
             &lt; {t("common.prev")}
           </button>
           <button className="w-8 h-8 rounded-xl bg-[#ff3366] text-white font-extrabold flex items-center justify-center shadow-md text-xs">
             1
           </button>
-          <button className="w-8 h-8 rounded-xl bg-[#2a2a2a] text-slate-300 border border-[#333333] hover:bg-[#333333] hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             2
           </button>
-          <button className="w-8 h-8 rounded-xl bg-[#2a2a2a] text-slate-300 border border-[#333333] hover:bg-[#333333] hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             3
           </button>
           <span className="px-1 text-slate-500">..</span>
-          <button className="w-8 h-8 rounded-xl bg-[#2a2a2a] text-slate-300 border border-[#333333] hover:bg-[#333333] hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             18
           </button>
-          <button className="px-3 py-1.5 rounded-xl border border-[#333333] bg-[#2a2a2a] text-slate-300 hover:bg-[#333333] hover:text-white transition-all text-xs cursor-pointer">
+          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all text-xs cursor-pointer">
             {t("common.next")} &gt;
           </button>
         </div>

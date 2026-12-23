@@ -107,13 +107,13 @@ export function CalendarGrid({
                               }`}
                             >
                               <div className="space-y-0.5">
-                                <p className="text-[10px] text-slate-900 dark:text-slate-300 font-bold leading-tight">
+                                <p className="text-[11px] text-slate-900 dark:text-slate-300 font-bold leading-tight">
                                   {evt.timeSlot}
                                 </p>
                                 <p className="text-xs font-black text-black dark:text-white leading-snug truncate">
                                   {evt.carModel}
                                 </p>
-                                <div className="flex items-center gap-1.5 text-[10px] text-slate-900 dark:text-slate-300 font-bold pt-0.5">
+                                <div className="flex items-center gap-1.5 text-[11px] text-slate-900 dark:text-slate-300 font-bold pt-0.5">
                                   <div className="relative w-4 h-4 rounded-full overflow-hidden shrink-0 border border-slate-300 dark:border-slate-700">
                                     <Image
                                       src={evt.clientAvatar}

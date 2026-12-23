@@ -17,11 +17,11 @@ export function ExpenseBreakdownChart() {
   ];
 
   return (
-    <div className="bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-sm p-6 space-y-5">
+    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm p-6 space-y-5">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <h4 className="text-base font-extrabold text-white tracking-tight">{t("financials.expenseBreakdown")}</h4>
-        <button className="text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <h4 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">{t("financials.expenseBreakdown")}</h4>
+        <button className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>
@@ -78,14 +78,14 @@ export function ExpenseBreakdownChart() {
 
           {/* Center Callout */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-[10px] text-slate-400 font-bold uppercase">{t("overview.totalStatus")}</span>
-            <span className="text-sm font-black text-white">$10,000</span>
+            <span className="text-[11px] text-slate-400 font-bold uppercase">{t("overview.totalStatus")}</span>
+            <span className="text-sm font-black text-slate-900 dark:text-white">$10,000</span>
           </div>
         </div>
       </div>
 
       {/* Category Breakdown Table */}
-      <div className="space-y-2.5 pt-2 border-t border-[#333333]">
+      <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-[#333333]">
         {categories.map((c) => (
           <div key={c.name} className="flex items-center justify-between text-xs font-semibold">
             <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export function ExpenseBreakdownChart() {
             </div>
             <div className="flex items-center gap-3">
               <span className="text-slate-400">{c.percentage}</span>
-              <span className="font-bold text-white min-w-[50px] text-right">{c.amount}</span>
+              <span className="font-bold text-slate-900 dark:text-white min-w-[50px] text-right">{c.amount}</span>
             </div>
           </div>
         ))}

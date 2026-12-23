@@ -75,7 +75,7 @@ export default function MessagesPage() {
 
         {/* Right Active Chat Window Card (~8 cols) - Full width on mobile when active */}
         <div
-          className={`lg:col-span-8 bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-xs flex flex-col h-[640px] sm:h-[700px] justify-between overflow-hidden ${
+          className={`lg:col-span-8 bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-xs flex flex-col h-[640px] sm:h-[700px] justify-between overflow-hidden ${
             showMobileChat ? "block" : "hidden lg:flex"
           }`}
         >
@@ -90,7 +90,7 @@ export default function MessagesPage() {
             </>
           ) : (
             <div className="flex items-center justify-center h-full p-12 text-center">
-              <p className="text-sm font-bold text-white">Select a conversation to start messaging</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">Select a conversation to start messaging</p>
             </div>
           )}
         </div>

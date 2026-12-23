@@ -36,12 +36,12 @@ export function ChatSidebarList({
             placeholder={t("messages.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] outline-none focus:ring-2 focus:ring-[#38bdf8] text-white font-medium placeholder:text-slate-400 shadow-2xs"
+            className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a] outline-none focus:ring-2 focus:ring-[#38bdf8] text-slate-900 dark:text-white font-medium placeholder:text-slate-500 dark:placeholder:text-slate-400 shadow-2xs"
           />
         </div>
 
         <button
-          className="p-2.5 rounded-xl border border-[#3a3a3a] bg-[#2a2a2a] text-slate-300 hover:text-white hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
+          className="p-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
           title="Filter"
         >
           <SlidersHorizontal className="w-4 h-4" />
@@ -71,8 +71,8 @@ export function ChatSidebarList({
                   onClick={() => onSelectThread(thread)}
                   className={`w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all cursor-pointer border ${
                     isSelected
-                      ? "bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
-                      : "bg-[#1f1f1f] border-[#333333] hover:bg-[#262626]"
+                      ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
+                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626]"
                   }`}
                 >
                   <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-700">
@@ -90,10 +90,10 @@ export function ChatSidebarList({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-0.5">
-                      <h4 className="text-xs font-bold text-white tracking-tight truncate">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight truncate">
                         {thread.clientName}
                       </h4>
-                      <span className="text-[10px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-slate-400 font-medium">
                         {thread.timestamp}
                       </span>
                     </div>
@@ -103,7 +103,7 @@ export function ChatSidebarList({
                   </div>
 
                   {thread.unreadCount && thread.unreadCount > 0 ? (
-                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
                       {thread.unreadCount}
                     </span>
                   ) : null}
@@ -127,8 +127,8 @@ export function ChatSidebarList({
                   onClick={() => onSelectThread(thread)}
                   className={`w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all cursor-pointer border ${
                     isSelected
-                      ? "bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
-                      : "bg-[#1f1f1f] border-[#333333] hover:bg-[#262626]"
+                      ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
+                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626]"
                   }`}
                 >
                   <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-700">
@@ -146,10 +146,10 @@ export function ChatSidebarList({
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-0.5">
-                      <h4 className="text-xs font-bold text-white tracking-tight truncate">
+                      <h4 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight truncate">
                         {thread.clientName}
                       </h4>
-                      <span className="text-[10px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-slate-400 font-medium">
                         {thread.timestamp}
                       </span>
                     </div>
@@ -159,7 +159,7 @@ export function ChatSidebarList({
                   </div>
 
                   {thread.unreadCount && thread.unreadCount > 0 ? (
-                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
                       {thread.unreadCount}
                     </span>
                   ) : null}

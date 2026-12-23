@@ -23,24 +23,24 @@ export function BookingsDivergingChart() {
   ];
 
   return (
-    <div className="bg-[#1f1f1f] p-6 rounded-2xl border border-[#333333] shadow-sm space-y-4 flex flex-col justify-between">
+    <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4 flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <h3 className="text-lg font-bold text-white tracking-tight">{t("overview.bookingsOverview")}</h3>
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{t("overview.bookingsOverview")}</h3>
           <div className="flex items-center gap-4 text-xs font-semibold">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#ff3366]" />
-              <span className="text-white">{t("bookings.done")}</span>
+              <span className="text-slate-900 dark:text-white">{t("bookings.done")}</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-slate-300" />
-              <span className="text-white">{t("overview.cancelled")}</span>
+              <span className="text-slate-900 dark:text-white">{t("overview.cancelled")}</span>
             </div>
           </div>
         </div>
 
         <button
-          className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-[#3a3a3a] bg-[#2a2a2a] text-slate-200 transition-all shadow-2xs hover:bg-[#333333] cursor-pointer"
+          className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-200 transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
         >
           <span>{t("overview.last8Month")}</span>
           <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
@@ -61,13 +61,13 @@ export function BookingsDivergingChart() {
         {/* Chart Baseline & Bars Container */}
         <div className="ml-10 h-[170px] flex items-center justify-between px-2 gap-2 relative">
           {/* Zero Axis Line */}
-          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 border-b border-[#333333] z-0" />
+          <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 border-b border-slate-200 dark:border-[#333333] z-0" />
 
           {monthsData.map((item) => (
             <div key={item.month} className="flex flex-col items-center flex-1 h-full justify-center relative z-10">
               {item.isPeak && (
-                <div className="absolute top-1 bg-slate-900 text-white rounded-lg px-2.5 py-1 text-center shadow-lg z-20 animate-bounce border border-slate-700">
-                  <p className="text-[9px] text-slate-400 font-medium leading-none">{t("bookings.doneBookings")}</p>
+                <div className="absolute top-1 bg-slate-900 text-white rounded-lg px-2.5 py-1 text-center shadow-lg z-20 border border-slate-700">
+                  <p className="text-[11px] text-slate-400 font-medium leading-none">{t("bookings.doneBookings")}</p>
                   <p className="text-xs font-extrabold leading-tight">{item.value}</p>
                 </div>
               )}
@@ -86,7 +86,7 @@ export function BookingsDivergingChart() {
                 className="w-full max-w-[20px] rounded-b-sm bg-slate-400 transition-all duration-300"
               />
 
-              <span className="text-[10px] text-slate-400 font-semibold mt-2 absolute -bottom-5">
+              <span className="text-[11px] text-slate-400 font-semibold mt-2 absolute -bottom-5">
                 {item.month}
               </span>
             </div>

@@ -34,7 +34,7 @@ export function UnitActivityChart() {
       {/* SVG Interactive Smooth Red Line Chart */}
       <div className="relative w-full h-[180px] pt-4">
         {/* Y Axis Labels */}
-        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[10px] theme-muted font-medium">
+        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] theme-muted font-medium">
           <span>120</span>
           <span>90</span>
           <span>60</span>
@@ -83,12 +83,12 @@ export function UnitActivityChart() {
 
           {/* Active Tooltip Callout matching mockup */}
           <div className="absolute left-[42%] top-[30px] -translate-x-1/2 bg-slate-900/90 text-white rounded-xl px-2.5 py-1 text-center shadow-lg z-20 border border-slate-700 pointer-events-none">
-            <p className="text-[9px] text-slate-300 font-medium">Traveled on March 2028</p>
-            <p className="text-xs font-extrabold text-white">65 Km</p>
+            <p className="text-[11px] text-slate-300 font-medium">Traveled on March 2028</p>
+            <p className="text-xs font-extrabold text-slate-900 dark:text-white">65 Km</p>
           </div>
 
           {/* Month Labels */}
-          <div className="flex justify-between text-[10px] theme-muted font-medium pt-1">
+          <div className="flex justify-between text-[11px] theme-muted font-medium pt-1">
             <span>Jan</span>
             <span>Feb</span>
             <span>Mar</span>

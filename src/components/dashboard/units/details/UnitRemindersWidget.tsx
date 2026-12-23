@@ -63,7 +63,7 @@ export function UnitRemindersWidget() {
               <p className="text-[11px] font-semibold theme-text leading-snug line-clamp-2">
                 {item.title}
               </p>
-              <div className="text-[10px] theme-muted font-medium pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
+              <div className="text-[11px] theme-muted font-medium pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
                 <p>{item.date}</p>
                 <p>{item.time}</p>
               </div>

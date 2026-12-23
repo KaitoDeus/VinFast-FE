@@ -21,20 +21,20 @@ export function DriversTable({
 
   if (drivers.length === 0) {
     return (
-      <div className="bg-[#1f1f1f] p-12 rounded-2xl border border-[#333333] text-center space-y-2">
-        <p className="text-sm font-bold text-white">No drivers found</p>
+      <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
+        <p className="text-sm font-bold text-slate-900 dark:text-white">No drivers found</p>
         <p className="text-xs text-slate-400">Try adjusting your search query or filter.</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-[#1f1f1f] rounded-2xl border border-[#333333] shadow-sm overflow-hidden">
+    <div className="bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs border-collapse min-w-[700px]">
           <thead>
             <tr
-              className="border-b border-[#333333] bg-[#262626] text-white font-black uppercase tracking-wider text-[11px]"
+              className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-900 dark:text-white font-black uppercase tracking-wider text-[11px]"
             >
               <th className="py-3.5 px-4 pl-6">
                 <div className="flex items-center gap-1.5 cursor-pointer">
@@ -63,7 +63,7 @@ export function DriversTable({
               <th className="py-3.5 px-4 text-center">{t("common.status")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#2a2a2a] font-medium text-slate-200">
+          <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
             {drivers.map((driver) => {
               const isSelected = driver.id === selectedDriverId;
 
@@ -71,13 +71,13 @@ export function DriversTable({
                 <tr
                   key={driver.id}
                   onClick={() => onSelectDriver(driver)}
-                  className={`hover:bg-[#262626] transition-colors cursor-pointer ${
-                    isSelected ? "bg-[#262626]/80 ring-1 ring-[#38bdf8]/40" : ""
+                  className={`hover:bg-slate-50 dark:bg-[#262626] transition-colors cursor-pointer ${
+                    isSelected ? "bg-slate-50 dark:bg-[#262626]/80 ring-1 ring-[#38bdf8]/40" : ""
                   }`}
                 >
                   <td className="py-3.5 px-4 pl-6 whitespace-nowrap">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full overflow-hidden relative border border-[#3a3a3a]">
+                      <div className="w-8 h-8 rounded-full overflow-hidden relative border border-slate-300 dark:border-[#3a3a3a]">
                         <Image
                           src={driver.avatar}
                           alt={driver.name}
@@ -87,8 +87,8 @@ export function DriversTable({
                         />
                       </div>
                       <div>
-                        <p className="font-bold text-white leading-tight">{driver.name}</p>
-                        <p className="text-[10px] text-slate-400">{driver.id}</p>
+                        <p className="font-bold text-slate-900 dark:text-white leading-tight">{driver.name}</p>
+                        <p className="text-[11px] text-slate-400">{driver.id}</p>
                       </div>
                     </div>
                   </td>
@@ -98,12 +98,12 @@ export function DriversTable({
                   <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
                     {driver.phone}
                   </td>
-                  <td className="py-3.5 px-4 text-white font-bold whitespace-nowrap">
+                  <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold whitespace-nowrap">
                     {driver.workHours} {lang === "vi" ? "Giờ" : "Hours"}
                   </td>
                   <td className="py-3.5 px-4 text-center whitespace-nowrap">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         driver.status === "On Duty"
                           ? "bg-emerald-950 text-emerald-300 border border-emerald-800/40"
                           : driver.status === "Sick Leave"
