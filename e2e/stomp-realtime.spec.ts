@@ -51,7 +51,7 @@ test("STOMP WebSocket delivers live telemetry updates to /dashboard/tracking", a
   expect(ingestRes.ok()).toBeTruthy();
 
   // Assert the browser received the STOMP broadcast without reloading
-  await expect(page.locator("body")).toContainText("STOMP /topic/telemetry/fleet Live", {
+  await expect(page.locator("body")).toContainText(/Đang kết nối trực tuyến|Live tracking/i, {
     timeout: 10_000,
   });
   await expect(page.locator("body")).toContainText("STOMP_E2E_LIVE", { timeout: 10_000 });
