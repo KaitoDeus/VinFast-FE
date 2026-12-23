@@ -61,26 +61,43 @@ export function Sidebar() {
     "SC_TECHNICIAN",
     "FLEET_MANAGER"
   );
+  const canViewInventory = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "SC_STAFF", "FLEET_MANAGER");
   const canViewAdmin = hasRole("ADMIN", "SUPER_ADMIN");
+  const canViewStaffOps = hasRole("ADMIN", "SUPER_ADMIN", "DISPATCHER", "FLEET_MANAGER", "SC_STAFF");
+  const canViewFinance = hasRole("ADMIN", "SUPER_ADMIN", "FINANCE_OFFICER", "DISPATCHER");
+  const canViewReports = hasRole("ADMIN", "SUPER_ADMIN", "FLEET_MANAGER", "EVM_STAFF", "SC_STAFF", "DISPATCHER");
+  const isClientOnly = !canViewWarranty && !canViewStaffOps && !canViewFinance;
 
   const navItems = [
     { name: t("sidebar.dashboard"), icon: LayoutGrid, href: "/dashboard" },
     { name: t("sidebar.bookings"), icon: CheckSquare, href: "/dashboard/bookings" },
-    { name: lang === "vi" ? "Đặt cọc B2C" : "Pre-Orders", icon: ShoppingBag, href: "/dashboard/preorders" },
+    ...(canViewStaffOps
+      ? [{ name: lang === "vi" ? "Đặt cọc B2C" : "Pre-Orders", icon: ShoppingBag, href: "/dashboard/preorders" }]
+      : []),
     { name: t("sidebar.units"), icon: Car, href: "/dashboard/units" },
     { name: t("sidebar.calendar"), icon: CalendarDays, href: "/dashboard/calendar" },
-    { name: t("sidebar.clients"), icon: UserCircle, href: "/dashboard/clients" },
-    { name: t("sidebar.drivers"), icon: IdCard, href: "/dashboard/drivers" },
-    {
-      name: t("sidebar.financials"),
-      icon: PieChart,
-      href: "/dashboard/financials/payments",
-      key: "financials",
-      subItems: [
-        { name: t("sidebar.payments"), href: "/dashboard/financials/payments" },
-        { name: t("sidebar.expenses"), href: "/dashboard/financials/expenses" },
-      ],
-    },
+    ...(canViewStaffOps
+      ? [
+          { name: t("sidebar.clients"), icon: UserCircle, href: "/dashboard/clients" },
+          { name: t("sidebar.drivers"), icon: IdCard, href: "/dashboard/drivers" },
+        ]
+      : []),
+    ...(canViewFinance
+      ? [
+          {
+            name: t("sidebar.financials"),
+            icon: PieChart,
+            href: "/dashboard/financials/payments",
+            key: "financials",
+            subItems: [
+              { name: t("sidebar.payments"), href: "/dashboard/financials/payments" },
+              ...(hasRole("ADMIN", "SUPER_ADMIN", "FINANCE_OFFICER")
+                ? [{ name: t("sidebar.expenses"), href: "/dashboard/financials/expenses" }]
+                : []),
+            ],
+          },
+        ]
+      : []),
     ...(canViewWarranty
       ? [
           {
@@ -99,11 +116,15 @@ export function Sidebar() {
                 href: "/dashboard/warranty/campaigns",
                 icon: Megaphone,
               },
-              {
-                name: lang === "vi" ? "Kho linh kiện" : "Inventory",
-                href: "/dashboard/warranty/inventory",
-                icon: Boxes,
-              },
+              ...(canViewInventory
+                ? [
+                    {
+                      name: lang === "vi" ? "Kho linh kiện" : "Inventory",
+                      href: "/dashboard/warranty/inventory",
+                      icon: Boxes,
+                    },
+                  ]
+                : []),
               {
                 name: lang === "vi" ? "Chính sách" : "Policies",
                 href: "/dashboard/warranty/policies",
@@ -140,9 +161,14 @@ export function Sidebar() {
           },
         ]
       : []),
-    { name: lang === "vi" ? "Báo cáo & Xuất file" : "Reports", icon: BarChart3, href: "/dashboard/reports" },
+    ...(canViewReports
+      ? [{ name: lang === "vi" ? "Báo cáo & Xuất file" : "Reports", icon: BarChart3, href: "/dashboard/reports" }]
+      : []),
     { name: t("sidebar.tracking"), icon: Activity, href: "/dashboard/tracking" },
     { name: t("sidebar.messages"), icon: MessageCircle, href: "/dashboard/messages" },
+    ...(isClientOnly
+      ? [{ name: lang === "vi" ? "Tra cứu bảo hành" : "Warranty Portal", icon: ShieldCheck, href: "/portal" }]
+      : []),
     { name: lang === "vi" ? "Hồ sơ & Cài đặt" : "Settings", icon: UserCog, href: "/dashboard/settings" },
   ];
 

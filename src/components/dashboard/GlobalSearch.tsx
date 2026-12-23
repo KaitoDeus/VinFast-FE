@@ -8,6 +8,7 @@ import { BookingDto, ClientDto, VehicleDto, WarrantyClaimDto } from "@/lib/api/t
 import { extractArray } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
 import { useTheme } from "@/components/theme-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 
 interface SearchHit {
   id: string;
@@ -44,8 +45,12 @@ const ROUTES: Array<{ href: string; vi: string; en: string; keywords: string }> 
 export function GlobalSearch() {
   const { lang, t } = useLanguage();
   const { theme } = useTheme();
+  const { hasRole } = useAuth();
   const router = useRouter();
   const isDark = theme === "dark";
+  const canEvmClaims = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "FLEET_MANAGER");
+  const canScClaims = !canEvmClaims && hasRole("SC_STAFF", "SC_TECHNICIAN");
+  const canClients = hasRole("ADMIN", "SUPER_ADMIN", "DISPATCHER", "FLEET_MANAGER", "SC_STAFF");
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -88,9 +93,15 @@ export function GlobalSearch() {
       try {
         const [vRes, cRes, bRes, clRes] = await Promise.allSettled([
           api.get<unknown>(`/vehicles?page=0&size=4&search=${encodeURIComponent(q)}`),
-          api.get<unknown>(`/evm/claims?page=0&size=4`),
+          canEvmClaims
+            ? api.get<unknown>(`/evm/claims?page=0&size=4`)
+            : canScClaims
+            ? api.get<unknown>(`/sc/claims?page=0&size=4`)
+            : Promise.resolve([]),
           api.get<unknown>(`/bookings?page=0&size=4`),
-          api.get<unknown>(`/clients?page=0&size=4&search=${encodeURIComponent(q)}`),
+          canClients
+            ? api.get<unknown>(`/clients?page=0&size=4&search=${encodeURIComponent(q)}`)
+            : Promise.resolve([]),
         ]);
         if (cancelled) return;
         const ql = q.toLowerCase();
@@ -162,7 +173,7 @@ export function GlobalSearch() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [open, query]);
+  }, [open, query, canEvmClaims, canScClaims, canClients]);
 
   const routeHits = useMemo<SearchHit[]>(() => {
     const q = query.trim().toLowerCase();

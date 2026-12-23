@@ -60,6 +60,8 @@ export default function WarrantyClaimsPage() {
   const { lang } = useLanguage();
   const { hasRole } = useAuth();
   const canReview = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF");
+  const isEvmView = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "FLEET_MANAGER");
+  const canCreateOrAssign = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "SC_STAFF", "FLEET_MANAGER");
 
   const [claims, setClaims] = useState<WarrantyClaimDto[]>([]);
   const [vehicles, setVehicles] = useState<VehicleDto[]>([]);
@@ -93,21 +95,29 @@ export default function WarrantyClaimsPage() {
     setError(null);
     try {
       const qs = statusFilter === "ALL" ? "" : `&status=${statusFilter}`;
+      const claimsEndpoint = isEvmView
+        ? `/evm/claims?page=0&size=50${qs}`
+        : `/sc/claims?page=0&size=50`;
       const [cRes, vRes] = await Promise.all([
-        api.get<unknown>(`/evm/claims?page=0&size=50${qs}`),
+        api.get<unknown>(claimsEndpoint),
         api.get<unknown>("/vehicles?page=0&size=50"),
       ]);
-      setClaims(extractArray<WarrantyClaimDto>(cRes));
+      const loaded = extractArray<WarrantyClaimDto>(cRes);
+      setClaims(
+        !isEvmView && statusFilter !== "ALL"
+          ? loaded.filter((c) => c.status === statusFilter)
+          : loaded
+      );
       setVehicles(extractArray<VehicleDto>(vRes, ["vehicles"]));
-      if (canReview) {
-        api.get<unknown>("/admin/users?page=0&size=50").then((uRes) => setUsers(extractArray<AdminUserDto>(uRes))).catch(() => {});
+      if (canCreateOrAssign) {
+        api.get<unknown>("/sc/claims/technicians").then((uRes) => setUsers(extractArray<AdminUserDto>(uRes))).catch(() => {});
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải danh sách yêu cầu bảo hành.");
     } finally {
       setLoading(false);
     }
-  }, [statusFilter, canReview]);
+  }, [statusFilter, isEvmView, canCreateOrAssign]);
 
   useEffect(() => {
     const t = setTimeout(() => { void loadClaims(); }, 0);
@@ -251,9 +261,11 @@ export default function WarrantyClaimsPage() {
           <button type="button" onClick={() => void loadClaims()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} /> {lang === "vi" ? "Làm mới" : "Refresh"}
           </button>
-          <button type="button" onClick={() => setCreateOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer">
-            <Plus className="w-4 h-4" /> {lang === "vi" ? "Tạo claim" : "New Claim"}
-          </button>
+          {canCreateOrAssign && (
+            <button type="button" onClick={() => setCreateOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer">
+              <Plus className="w-4 h-4" /> {lang === "vi" ? "Tạo claim" : "New Claim"}
+            </button>
+          )}
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { api } from "@/lib/api/client";
 import { AllocationDto, InventoryItemDto, InventoryListPayload, PartDto } from "@/lib/api/types";
 import { extractArray, formatVND } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
@@ -13,6 +14,9 @@ const PART_CATEGORIES = ["BATTERY", "MOTOR", "POWERTRAIN", "CONTROLLER", "CHARGE
 
 export default function WarrantyInventoryPage() {
   const { lang } = useLanguage();
+  const { hasRole } = useAuth();
+  const canManageParts = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF");
+  const canAdjustStock = hasRole("ADMIN", "SUPER_ADMIN", "SC_STAFF", "FLEET_MANAGER");
   const [tab, setTab] = useState<"stock" | "parts" | "allocations">("stock");
   const [items, setItems] = useState<InventoryItemDto[]>([]);
   const [parts, setParts] = useState<PartDto[]>([]);
@@ -95,7 +99,9 @@ export default function WarrantyInventoryPage() {
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => void loadAll()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"><RefreshCw className="w-3.5 h-3.5" /></button>
-          <button type="button" onClick={() => setPartModalOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer"><Plus className="w-4 h-4" /> {lang === "vi" ? "Thêm linh kiện" : "New Part"}</button>
+          {canManageParts && (
+            <button type="button" onClick={() => setPartModalOpen(true)} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer"><Plus className="w-4 h-4" /> {lang === "vi" ? "Thêm linh kiện" : "New Part"}</button>
+          )}
         </div>
       </div>
 
@@ -142,8 +148,14 @@ export default function WarrantyInventoryPage() {
                   <td className="py-3 px-4 text-slate-600 dark:text-slate-400">{i.serviceCenter}</td>
                   <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{i.quantityOnHand ?? i.quantity ?? 0}</td>
                   <td className="py-3 px-4 text-right space-x-1">
-                    <button type="button" onClick={() => void handleAdjust(i.id, -1)} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-[#2a2a2a] text-slate-900 dark:text-white font-bold cursor-pointer">-1</button>
-                    <button type="button" onClick={() => void handleAdjust(i.id, 1)} className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">+1</button>
+                    {canAdjustStock ? (
+                      <>
+                        <button type="button" onClick={() => void handleAdjust(i.id, -1)} className="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-[#2a2a2a] text-slate-900 dark:text-white font-bold cursor-pointer">-1</button>
+                        <button type="button" onClick={() => void handleAdjust(i.id, 1)} className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-bold cursor-pointer">+1</button>
+                      </>
+                    ) : (
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400">{lang === "vi" ? "Chỉ xem" : "View"}</span>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -197,8 +209,8 @@ export default function WarrantyInventoryPage() {
                   <td className="py-3 px-4 font-mono text-slate-600 dark:text-slate-400">{a.trackingNumber || "—"}</td>
                   <td className="py-3 px-4 font-bold text-sky-700 dark:text-[#38bdf8]">{a.status}</td>
                   <td className="py-3 px-4 text-right space-x-1">
-                    {a.status === "PENDING" && <button type="button" onClick={() => void handleShip(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1464f4] text-white font-semibold cursor-pointer"><Truck className="w-3 h-3" /> {lang === "vi" ? "Xuất kho" : "Ship"}</button>}
-                    {a.status === "SHIPPED" && <button type="button" onClick={() => void handleReceive(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer"><CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Đã nhận" : "Receive"}</button>}
+                    {canManageParts && a.status === "PENDING" && <button type="button" onClick={() => void handleShip(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1464f4] text-white font-semibold cursor-pointer"><Truck className="w-3 h-3" /> {lang === "vi" ? "Xuất kho" : "Ship"}</button>}
+                    {canAdjustStock && a.status === "SHIPPED" && <button type="button" onClick={() => void handleReceive(a.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-semibold cursor-pointer"><CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Đã nhận" : "Receive"}</button>}
                   </td>
                 </tr>
               ))}

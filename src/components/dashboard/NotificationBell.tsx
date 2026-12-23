@@ -49,7 +49,10 @@ export function NotificationBell() {
   const { theme } = useTheme();
   const { hasRole } = useAuth();
   const isDark = theme === "dark";
-  const canViewAudit = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF");
+  const canViewAudit = hasRole("ADMIN", "SUPER_ADMIN");
+  const canViewInventory = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "SC_STAFF", "FLEET_MANAGER", "DISPATCHER");
+  const canViewEvmClaims = hasRole("ADMIN", "SUPER_ADMIN", "EVM_STAFF", "FLEET_MANAGER");
+  const canViewScClaims = !canViewEvmClaims && hasRole("SC_STAFF", "SC_TECHNICIAN");
 
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -58,11 +61,21 @@ export function NotificationBell() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const fetchNotifications = useCallback(async () => {
+    if (!canViewInventory && !canViewEvmClaims && !canViewScClaims && !canViewAudit) {
+      setItems([]);
+      return;
+    }
     setLoading(true);
     try {
       const [invRes, claimRes, auditRes] = await Promise.allSettled([
-        api.get<InventoryListPayload>("/sc/inventory"),
-        api.get<unknown>("/evm/claims?page=0&size=10&status=SUBMITTED"),
+        canViewInventory
+          ? api.get<InventoryListPayload>("/sc/inventory")
+          : Promise.resolve(null),
+        canViewEvmClaims
+          ? api.get<unknown>("/evm/claims?page=0&size=10&status=SUBMITTED")
+          : canViewScClaims
+          ? api.get<unknown>("/sc/claims?page=0&size=10")
+          : Promise.resolve([]),
         canViewAudit
           ? api.get<unknown>("/audit/logs?page=0&size=5")
           : Promise.resolve([]),
@@ -70,7 +83,7 @@ export function NotificationBell() {
 
       const next: NotificationItem[] = [];
 
-      if (invRes.status === "fulfilled") {
+      if (invRes.status === "fulfilled" && invRes.value) {
         const low = invRes.value?.lowStockItems || [];
         for (const item of low.slice(0, 5)) {
           next.push({
@@ -121,7 +134,7 @@ export function NotificationBell() {
     } finally {
       setLoading(false);
     }
-  }, [lang, canViewAudit]);
+  }, [lang, canViewAudit, canViewInventory, canViewEvmClaims, canViewScClaims]);
 
   useEffect(() => {
     const t = setTimeout(() => {

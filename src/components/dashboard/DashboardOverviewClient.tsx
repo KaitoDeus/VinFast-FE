@@ -20,6 +20,7 @@ import {
 } from "@/lib/api/types";
 import { extractArray, formatShortVND, formatVND } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 import { ApiErrorBanner } from "./common/ApiErrorBanner";
 import { LoadingSkeleton } from "./common/LoadingSkeleton";
 
@@ -32,6 +33,8 @@ interface DashboardStatsPayload {
 
 export function DashboardOverviewClient() {
   const { lang } = useLanguage();
+  const { hasRole } = useAuth();
+  const canViewFinance = hasRole("ADMIN", "SUPER_ADMIN", "FINANCE_OFFICER");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [dashStats, setDashStats] = useState<DashboardStatsPayload | null>(null);
@@ -46,7 +49,7 @@ export function DashboardOverviewClient() {
     try {
       const [dRes, fRes, bRes, vRes, eRes] = await Promise.allSettled([
         api.get<DashboardStatsPayload>("/dashboard"),
-        api.get<FinancialOverviewDto>("/financials/overview"),
+        canViewFinance ? api.get<FinancialOverviewDto>("/financials/overview") : Promise.resolve(null),
         api.get<unknown>("/bookings?page=0&size=8"),
         api.get<unknown>("/vehicles?page=0&size=20"),
         api.get<CalendarEventDto[]>("/calendar/events"),
@@ -56,8 +59,7 @@ export function DashboardOverviewClient() {
       if (dRes.status === "fulfilled") setDashStats(dRes.value);
       else failures.push("Dashboard");
 
-      if (fRes.status === "fulfilled") setFinancial(fRes.value);
-      // financial overview requires ADMIN/FINANCE_OFFICER; ignore 403 silently for lower roles
+      if (fRes.status === "fulfilled" && fRes.value) setFinancial(fRes.value);
 
       if (bRes.status === "fulfilled") setBookings(extractArray<BookingDto>(bRes.value, ["bookings"]));
       else failures.push("Bookings");
@@ -79,7 +81,7 @@ export function DashboardOverviewClient() {
     } finally {
       setLoading(false);
     }
-  }, [lang]);
+  }, [lang, canViewFinance]);
 
   useEffect(() => {
     const t = setTimeout(() => { void loadAll(); }, 0);
@@ -111,13 +113,25 @@ export function DashboardOverviewClient() {
   }, {});
 
   const cards = [
-    {
-      title: lang === "vi" ? "Tổng doanh thu" : "Total Revenue",
-      value: financial ? formatShortVND(financial.totalRevenueValue, lang) : formatShortVND(0, lang),
-      sub: financial ? formatVND(financial.netProfitValue, lang) + (lang === "vi" ? " lợi nhuận" : " net") : "—",
-      icon: CircleDollarSign,
-      tone: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/40",
-    },
+    ...(canViewFinance
+      ? [
+          {
+            title: lang === "vi" ? "Tổng doanh thu" : "Total Revenue",
+            value: financial ? formatShortVND(financial.totalRevenueValue, lang) : formatShortVND(0, lang),
+            sub: financial ? formatVND(financial.netProfitValue, lang) + (lang === "vi" ? " lợi nhuận" : " net") : "—",
+            icon: CircleDollarSign,
+            tone: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/40",
+          },
+        ]
+      : [
+          {
+            title: lang === "vi" ? "Sự kiện lịch" : "Scheduled Events",
+            value: String(events.length),
+            sub: lang === "vi" ? "Lịch biểu & bảo dưỡng" : "Calendar & maintenance",
+            icon: CircleDollarSign,
+            tone: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-400 dark:border-emerald-800/40",
+          },
+        ]),
     {
       title: lang === "vi" ? "Đơn đặt xe" : "Bookings",
       value: String(bookings.length),
