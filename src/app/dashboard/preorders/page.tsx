@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { ShoppingBag, RefreshCw, Search, CreditCard } from "lucide-react";
+import { ShoppingBag, RefreshCw, Search, CreditCard, ArrowRightCircle, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api/client";
 import { PreOrderResponse } from "@/lib/api/types";
@@ -21,6 +21,8 @@ export default function PreOrdersAdminPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [payingId, setPayingId] = useState<number | null>(null);
+  const [convertingId, setConvertingId] = useState<number | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -50,6 +52,25 @@ export default function PreOrdersAdminPage() {
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Cập nhật trạng thái thất bại.");
+    }
+  };
+
+  const handleConvert = async (numericId: number) => {
+    setConvertingId(numericId);
+    setError(null);
+    setToast(null);
+    try {
+      const res = await api.post<{ bookingCode: string }>(`/preorders/${numericId}/convert`);
+      setToast(
+        lang === "vi"
+          ? `Đã chuyển đổi sang Booking ${res?.bookingCode || ""}!`
+          : `Converted to Booking ${res?.bookingCode || ""}!`
+      );
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Chuyển đổi sang Booking thất bại.");
+    } finally {
+      setConvertingId(null);
     }
   };
 
@@ -130,6 +151,12 @@ export default function PreOrdersAdminPage() {
       </div>
 
       {error && <ApiErrorBanner message={error} onRetry={() => void loadData()} />}
+      {toast && (
+        <div className="rounded-xl border border-emerald-300 dark:border-emerald-700/60 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200">
+          <CheckCircle2 className="w-4 h-4" />
+          <span>{toast}</span>
+        </div>
+      )}
 
       {loading ? (
         <LoadingSkeleton rows={5} />
@@ -186,6 +213,17 @@ export default function PreOrdersAdminPage() {
                             >
                               {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                             </select>
+                            {normalizedStatus !== "CANCELED" && numId > 0 && (
+                              <button
+                                type="button"
+                                disabled={convertingId === numId}
+                                onClick={() => void handleConvert(numId)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold cursor-pointer disabled:opacity-60"
+                              >
+                                <ArrowRightCircle className="w-3 h-3" />
+                                {lang === "vi" ? "→ Booking" : "→ Booking"}
+                              </button>
+                            )}
                             {normalizedStatus !== "DEPOSIT_PAID" && normalizedStatus !== "CANCELED" && numId > 0 && (
                               <button
                                 type="button"

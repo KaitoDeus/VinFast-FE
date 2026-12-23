@@ -71,7 +71,7 @@ export default function UnitDetailsPage({ params }: { params: Promise<{ id: stri
       {unit && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-5">
-            <div className="h-64 bg-slate-100 dark:bg-[#262626] rounded-xl overflow-hidden">
+            <div className="w-full aspect-[16/9] max-h-[420px] bg-slate-100 dark:bg-[#262626] rounded-xl overflow-hidden">
               <img
                 src={resolveCarImage(unit.image || unit.heroImageUrl, unit.brand || unit.make, unit.modelName || unit.model)}
                 alt={unit.modelName || unit.model || unit.vin}

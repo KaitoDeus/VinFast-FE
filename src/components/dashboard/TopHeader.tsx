@@ -112,6 +112,12 @@ export function TopHeader() {
     return t("header.dashboard");
   };
 
+  const pageTitle = renderPageTitle();
+
+  useEffect(() => {
+    document.title = `${pageTitle} — VinFast`;
+  }, [pageTitle]);
+
   const btnSurface = isDark
     ? "border-[#333333] bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:text-white hover:bg-[#333333]"
     : "border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100";
@@ -138,7 +144,7 @@ export function TopHeader() {
             isDark ? "text-white" : "text-slate-900"
           }`}
         >
-          {renderPageTitle()}
+          {pageTitle}
         </h1>
       </div>
 

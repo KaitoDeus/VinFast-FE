@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { RefreshCw, Search, Activity, Zap, Wifi, WifiOff } from "lucide-react";
+
+const LiveFleetMap = dynamic(() => import("@/components/dashboard/LiveFleetMap"), {
+  ssr: false,
+  loading: () => <div className="w-full h-full flex items-center justify-center text-xs text-slate-600 dark:text-slate-400">Đang tải bản đồ Leaflet...</div>,
+});
 import { api } from "@/lib/api/client";
 import { subscribeTopic } from "@/lib/api/stomp";
 import { ChargingStationDto, TelemetryVehicleDto } from "@/lib/api/types";
@@ -68,9 +74,6 @@ export default function TrackingPage() {
   );
 
   const selected = filtered.find((v) => v.id === selectedId) || filtered[0] || null;
-  const lat = selected?.coordinates?.[0] ?? 10.7951;
-  const lng = selected?.coordinates?.[1] ?? 106.7218;
-  const mapUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.03}%2C${lat - 0.02}%2C${lng + 0.03}%2C${lat + 0.02}&layer=mapnik&marker=${lat}%2C${lng}`;
 
   return (
     <div className="space-y-6">
@@ -147,8 +150,13 @@ export default function TrackingPage() {
                 <div><span className="text-slate-600 dark:text-slate-400 block">{lang === "vi" ? "Động cơ" : "Engine"}</span><strong className="text-slate-900 dark:text-white">{selected.engine || "ON"}</strong></div>
               </div>
             )}
-            <div className="w-full h-[460px] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#333333] bg-white dark:bg-[#1f1f1f]">
-              <iframe src={mapUrl} title="Live Vehicle Tracking Map" className="w-full h-full border-0" loading="lazy" />
+            <div className="w-full h-[460px] rounded-2xl overflow-hidden border border-slate-200 dark:border-[#333333] bg-white dark:bg-[#1f1f1f] relative z-0">
+              <LiveFleetMap
+                vehicles={filtered}
+                stations={stations}
+                selectedId={selected?.id || ""}
+                onSelectVehicle={setSelectedId}
+              />
             </div>
           </div>
         </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Plus, RefreshCw, Search, X, CheckCircle2, XCircle } from "lucide-react";
+import { Plus, RefreshCw, Search, X, CheckCircle2, XCircle, Pencil, Trash2 } from "lucide-react";
+import { ConfirmModal } from "@/components/dashboard/common/ConfirmModal";
 import { api } from "@/lib/api/client";
 import { BookingDto, BookingKpiDto, VehicleDto } from "@/lib/api/types";
 import { extractArray, formatVND } from "@/lib/format";
@@ -25,6 +26,9 @@ export default function BookingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState(() => ({
     vehicleId: "",
@@ -67,26 +71,72 @@ export default function BookingsPage() {
       b.carModel?.toLowerCase().includes(search.toLowerCase())
   );
 
+  const openCreate = () => {
+    setEditingId(null);
+    setForm({
+      vehicleId: vehicles[0] ? String(vehicles[0].id) : "",
+      rentalPlan: "DAILY",
+      startDate: new Date().toISOString().slice(0, 10),
+      endDate: new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),
+      totalAmount: "2500000",
+      notes: "",
+    });
+    setModalOpen(true);
+  };
+
+  const openEdit = (b: BookingDto) => {
+    setEditingId(b.numericId);
+    setForm({
+      vehicleId: b.vehicleId ? String(b.vehicleId) : (vehicles[0] ? String(vehicles[0].id) : ""),
+      rentalPlan: b.rentalPlan?.toUpperCase() || "DAILY",
+      startDate: b.startDate || new Date().toISOString().slice(0, 10),
+      endDate: b.endDate || new Date(Date.now() + 86400000 * 3).toISOString().slice(0, 10),
+      totalAmount: String(Math.round(b.totalAmount || 0)),
+      notes: b.notes || "",
+    });
+    setModalOpen(true);
+  };
+
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.vehicleId) return;
     setSaving(true);
     setError(null);
     try {
-      await api.post("/bookings", {
+      const payload = {
         vehicleId: Number(form.vehicleId),
         rentalPlan: form.rentalPlan,
         startDate: form.startDate,
         endDate: form.endDate,
         totalAmount: Number(form.totalAmount || 0),
         notes: form.notes,
-      });
+      };
+      if (editingId !== null) {
+        await api.put(`/bookings/${editingId}`, payload);
+      } else {
+        await api.post("/bookings", payload);
+      }
       setModalOpen(false);
+      setEditingId(null);
       await loadData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể tạo đơn đặt xe.");
+      setError(err instanceof Error ? err.message : "Không thể lưu đơn đặt xe.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    setDeleting(true);
+    setError(null);
+    try {
+      await api.delete(`/bookings/${id}`);
+      setDeleteId(null);
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể xóa đơn đặt xe.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -151,7 +201,7 @@ export default function BookingsPage() {
           </button>
           <button
             type="button"
-            onClick={() => setModalOpen(true)}
+            onClick={openCreate}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" /> {lang === "vi" ? "Tạo đơn đặt xe" : "New Booking"}
@@ -213,6 +263,22 @@ export default function BookingsPage() {
                         >
                           <XCircle className="w-3 h-3" /> {lang === "vi" ? "Hủy" : "Cancel"}
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => openEdit(b)}
+                          aria-label="Edit booking"
+                          className="p-1.5 rounded-lg text-sky-700 dark:text-[#38bdf8] hover:bg-sky-50 dark:hover:bg-sky-950/50 cursor-pointer"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteId(b.numericId)}
+                          aria-label="Delete booking"
+                          className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
                       </td>
                     </tr>
                   ))
@@ -228,7 +294,9 @@ export default function BookingsPage() {
           <form onSubmit={handleCreate} className="w-full max-w-md bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                {lang === "vi" ? "Tạo đơn đặt xe mới" : "Create New Booking"}
+                {editingId !== null
+                  ? lang === "vi" ? "Chỉnh sửa đơn đặt xe" : "Edit Booking"
+                  : lang === "vi" ? "Tạo đơn đặt xe mới" : "Create New Booking"}
               </h3>
               <button type="button" onClick={() => setModalOpen(false)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
             </div>
@@ -273,6 +341,16 @@ export default function BookingsPage() {
           </form>
         </div>
       )}
+      <ConfirmModal
+        open={deleteId !== null}
+        title={lang === "vi" ? "Xóa đơn đặt xe?" : "Delete booking?"}
+        description={lang === "vi" ? "Đơn đặt xe đã chọn sẽ bị xóa khỏi hệ thống." : "This booking will be permanently removed."}
+        confirmLabel={lang === "vi" ? "Xóa đơn" : "Delete"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        loading={deleting}
+        onCancel={() => setDeleteId(null)}
+        onConfirm={() => { if (deleteId !== null) void handleDelete(deleteId); }}
+      />
     </div>
   );
 }
