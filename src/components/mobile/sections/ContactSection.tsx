@@ -5,23 +5,44 @@ import Image from "next/image";
 import { useLanguage } from "@/components/language-provider";
 import { AnalyticsManager } from "@/infrastructure/analytics";
 import { PreorderSuccessModal } from "@/components/common/PreorderSuccessModal";
+import { api } from "@/lib/api/client";
+import { PreOrderResponse } from "@/lib/api/types";
 
 export function ContactSection() {
   const { t } = useLanguage();
   const [formData, setFormData] = useState({ phone: "", name: "", email: "", content: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     setIsSubmitting(true);
 
-    // Simulate API call to POST /api/v1/preorders
-    setTimeout(() => {
+    try {
+      await api.post<PreOrderResponse>(
+        "/preorders",
+        {
+          fullName: formData.name.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          content: formData.content.trim(),
+          scooterModel: "VinFast Klara",
+        },
+        { skipAuth: true }
+      );
       AnalyticsManager.getInstance().trackContactSubmit(formData);
-      setIsSubmitting(false);
       setIsSuccessModalOpen(true);
-    }, 600);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Không thể gửi yêu cầu đặt cọc lúc này. Vui lòng thử lại."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCloseModal = () => {
@@ -55,6 +76,11 @@ export function ContactSection() {
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {errorMsg && (
+                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-sm font-medium text-rose-500">
+                  {errorMsg}
+                </div>
+              )}
               <div>
                 <input
                   type="tel"

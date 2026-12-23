@@ -3,26 +3,39 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 
 export function SignInForm() {
   const { t } = useLanguage();
+  const { login } = useAuth();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState(() => searchParams.get("email") || "");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     setIsLoading(true);
-    setTimeout(() => {
+    try {
+      await login(email.trim(), password, rememberMe);
+      router.push("/dashboard");
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : "Đăng nhập thất bại. Vui lòng kiểm tra tài khoản hoặc mật khẩu."
+      );
+    } finally {
       setIsLoading(false);
-      window.location.href = "/dashboard";
-    }, 800);
+    }
   };
 
   return (
@@ -50,7 +63,12 @@ export function SignInForm() {
 
       {/* Sign In Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Email Address Input */}
+        {errorMsg && (
+          <div className="rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-2.5 text-xs font-medium text-rose-200">
+            {errorMsg}
+          </div>
+        )}
+        {/* Email Address / Username Input */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-300 block">
             {t("auth.email")}
@@ -60,11 +78,11 @@ export function SignInForm() {
               <Mail className="w-4 h-4" />
             </div>
             <input
-              type="email"
+              type="text"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("auth.emailPlaceholder")}
+              placeholder="admin hoặc email@vinfast.vn"
               className="w-full pl-10 pr-4 py-3 rounded-2xl bg-[#262626] border border-[#3a3a3a] text-white text-xs font-medium placeholder:text-slate-500 outline-none focus:border-[#00a8ff] focus:ring-2 focus:ring-[#00a8ff]/20 transition-all"
             />
           </div>

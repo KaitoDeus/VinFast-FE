@@ -1,0 +1,9 @@
+.git
+.github
+.agents
+docs
+node_modules
+.next
+out
+*.md
+.env.local

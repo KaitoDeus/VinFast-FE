@@ -3,17 +3,22 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { User, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 
 export function SignUpForm() {
   const { lang, t } = useLanguage();
+  const { register, login } = useAuth();
+  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Calculate password strength score (0 to 4)
   const calculateStrength = (pwd: string): number => {
@@ -28,13 +33,25 @@ export function SignUpForm() {
 
   const strengthScore = calculateStrength(password);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     setIsLoading(true);
-    setTimeout(() => {
+    try {
+      await register(fullName.trim(), email.trim(), password);
+      await login(email.trim(), password, true);
+      router.push("/dashboard");
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : lang === "vi"
+          ? "Đăng ký thất bại. Vui lòng thử lại."
+          : "Registration failed. Please try again."
+      );
+    } finally {
       setIsLoading(false);
-      window.location.href = "/dashboard";
-    }, 800);
+    }
   };
 
   return (
@@ -62,6 +79,11 @@ export function SignUpForm() {
 
       {/* Sign Up Form */}
       <form onSubmit={handleSubmit} className="space-y-4">
+        {errorMsg && (
+          <div className="rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-2.5 text-xs font-medium text-rose-200">
+            {errorMsg}
+          </div>
+        )}
         {/* Full Name Input */}
         <div className="space-y-1.5">
           <label className="text-xs font-bold text-slate-300 block">

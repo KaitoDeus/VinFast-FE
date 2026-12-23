@@ -3,20 +3,24 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Lock, Eye, EyeOff, ChevronLeft, CheckCircle2, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Mail, Lock, Eye, EyeOff, ChevronLeft, CheckCircle2 } from "lucide-react";
 import { OtpInput } from "./OtpInput";
 import { PasswordStrengthMeter } from "./PasswordStrengthMeter";
 import { useLanguage } from "@/components/language-provider";
+import { api } from "@/lib/api/client";
 
 export function ResetPasswordForm() {
   const { lang, t } = useLanguage();
+  const router = useRouter();
   const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Email Request, 2: OTP Verification & New Password, 3: Success
-  const [email, setEmail] = useState("elementary221b@gmail.com");
+  const [email, setEmail] = useState("");
   const [otp, setOtp] = useState<string[]>(["", "", "", "", "", ""]);
   const [newPassword, setNewPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [resendSeconds, setResendSeconds] = useState(23);
+  const [resendSeconds, setResendSeconds] = useState(30);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Timer countdown for resending OTP
   useEffect(() => {
@@ -39,42 +43,86 @@ export function ResetPasswordForm() {
 
   const strengthScore = calculateStrength(newPassword);
 
-  const handleSendEmail = (e: React.FormEvent) => {
+  const handleSendEmail = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
+    setErrorMsg(null);
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      const res = await api.post<{ resendAvailableInSeconds?: number }>(
+        "/auth/forgot-password",
+        { email: email.trim() },
+        { skipAuth: true }
+      );
       setStep(2);
-      setResendSeconds(23);
-    }, 600);
+      setResendSeconds(res?.resendAvailableInSeconds || 30);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : lang === "vi"
+          ? "Không thể gửi mã OTP. Vui lòng kiểm tra email."
+          : "Could not send OTP. Please check your email."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleVerifyOtpAndReset = (e: React.FormEvent) => {
+  const handleVerifyOtpAndReset = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     const otpCode = otp.join("");
     if (otpCode.length < 6) {
-      alert(lang === "vi" ? "Vui lòng nhập đủ 6 chữ số mã OTP!" : "Please enter the full 6-digit OTP code!");
+      setErrorMsg(
+        lang === "vi"
+          ? "Vui lòng nhập đủ 6 chữ số mã OTP!"
+          : "Please enter the full 6-digit OTP code!"
+      );
       return;
     }
-    if (!newPassword) {
-      alert(lang === "vi" ? "Vui lòng nhập mật khẩu mới!" : "Please enter a new password!");
+    if (!newPassword || newPassword.length < 6) {
+      setErrorMsg(
+        lang === "vi"
+          ? "Mật khẩu mới cần tối thiểu 6 ký tự!"
+          : "New password must be at least 6 characters!"
+      );
       return;
     }
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      await api.post(
+        "/auth/reset-password",
+        { email: email.trim(), otpCode, newPassword },
+        { skipAuth: true }
+      );
       setStep(3);
       setTimeout(() => {
-        window.location.href = "/login";
-      }, 2000);
-    }, 800);
+        router.push("/login");
+      }, 1800);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : lang === "vi"
+          ? "Xác thực OTP thất bại."
+          : "OTP verification failed."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleResendOtp = () => {
+  const handleResendOtp = async () => {
     if (resendSeconds > 0) return;
-    setResendSeconds(30);
-    setOtp(["", "", "", "", "", ""]);
+    setErrorMsg(null);
+    try {
+      await api.post("/auth/forgot-password", { email: email.trim() }, { skipAuth: true });
+      setResendSeconds(30);
+      setOtp(["", "", "", "", "", ""]);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not resend OTP");
+    }
   };
 
   return (
@@ -94,7 +142,13 @@ export function ResetPasswordForm() {
           </div>
         </Link>
 
-        {/* Step 1 & 2 Title and Subtitle */}
+      {errorMsg && (
+        <div className="rounded-2xl border border-rose-500/40 bg-rose-950/40 px-4 py-2.5 text-xs font-medium text-rose-200">
+          {errorMsg}
+        </div>
+      )}
+
+      {/* Step 1 & 2 Title and Subtitle */}
         {step === 1 && (
           <div className="space-y-1.5 pt-1">
             <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">

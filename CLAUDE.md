@@ -15,10 +15,9 @@ This document provides mandatory project context, coding standards, and operatio
 
 ## 🎯 Key Architectural Directives
 
-1. **Dashboard Dark Mode Lock**:
-   - The entire dashboard under `/dashboard/*` is permanently locked to **Dark Mode (`#1f1f1f`)**.
-   - No light mode switcher is rendered in `TopHeader.tsx`.
-   - Card backgrounds must use `#1f1f1f` / `#262626` / `#2a2a2a` with borders `#333333`.
+1. **Dashboard Dual-Theme (`#1f1f1f` Dark + Light)**:
+   - `/dashboard/*` supports **Dark Mode (`#1f1f1f`, default)** and **Light Mode (`#f4f6f9`)** via `ThemeProvider` toggle in `TopHeader.tsx`.
+   - In Dark Mode, card backgrounds use `#1f1f1f` / `#262626` / `#2a2a2a` with borders `#333333`.
 2. **Landing Page Dual-Theme**:
    - The root landing page (`/`) supports Light and Dark mode via `ThemeProvider` and bilingual VI/EN via `LanguageProvider`.
 3. **Lean Next.js Pattern**:

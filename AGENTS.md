@@ -9,7 +9,7 @@ Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-fe`)
 - **Lucide React** Icons
 
 ## Mandatory Rules
-- **Dashboard Theme**: The dashboard (`/dashboard/*`) is strictly locked to Dark Mode (`#1f1f1f`, cards `#1f1f1f`/`#262626`/`#2a2a2a`, borders `#333333`, no theme toggle in `TopHeader.tsx`).
+- **Dashboard Theme**: `/dashboard/*` supports both **Dark Mode (`#1f1f1f`, default)** and **Light Mode (`#f4f6f9`)** via `ThemeProvider` toggle in `TopHeader.tsx`.
 - **Landing Page**: `/` supports Light/Dark (`ThemeProvider`) and VI/EN (`LanguageProvider`).
 - **Data Flow**: Import types from `@/types` and mock data from `@/data` (or typed `@/lib/api` client when integrating `VinFast-BE`). Avoid adding new `src/domain/` OOP/DI boilerplate.
 - **Quality**: Always verify TypeScript compilation (`npx tsc --noEmit`) and linting (`npm run lint`) before completing tasks.
@@ -44,3 +44,13 @@ Instructions and guidelines for AI agents working in `VinFast-FE` (`vinfast-fe`)
 - **Reads:** Use parallel `read_file` for `<=800`-line files; use `quick_outline` / `read_slices` for large files.
 - **Search:** Batch `>=2` `text`/`regex`/`symbol`/`glob`/`git` queries into `batch_search`.
 - **Edits & Checks:** Batch multi-file edits into `apply_edits` and parallel shell checks into `run_checks` (subagents without MCP can use `agy-fast-mcp --cli`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

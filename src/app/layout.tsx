@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mulish } from "next/font/google";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
+import { AuthProvider } from "@/components/providers/auth-provider";
 import "./globals.css";
 
 const mulish = Mulish({
@@ -73,7 +74,7 @@ const jsonLdSchema = {
     {
       "@type": "AutoDealer",
       "@id": "https://vinfast-ev.vn/#organization",
-      name: "VinFast Official VinFast",
+      name: "VinFast Official",
       url: "https://vinfast-ev.vn",
       logo: "https://vinfast-ev.vn/VinFast-logo-2026.webp",
       image: "https://vinfast-ev.vn/section/Banner.png",
@@ -125,7 +126,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AnalyticsScripts />
-        {children}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
