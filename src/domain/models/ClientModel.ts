@@ -32,7 +32,7 @@ export class ClientModel implements ClientSpec {
     this.residenceCard = data.residenceCard || `${data.name.split(" ")[0]}'s Residence Card`;
     this.driverLicense = data.driverLicense || `${data.name.split(" ")[0]}'s License`;
     this.points = data.points;
-    this.avatar = data.avatar || "/team/avatar-1.png";
+    this.avatar = data.avatar || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80";
     this.selected = data.selected || false;
   }
 

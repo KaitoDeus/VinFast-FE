@@ -11,7 +11,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Alice's Residence Card",
     driverLicense: "Alice's License",
     points: 120,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-002",
@@ -22,7 +22,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Bob's Residence Card",
     driverLicense: "Bob's License",
     points: 150,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-003",
@@ -33,7 +33,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Charlie's Residence Card",
     driverLicense: "Charlie's License",
     points: 200,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=250&q=80",
     selected: true,
   },
   {
@@ -45,7 +45,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Diana's Residence Card",
     driverLicense: "Diana's License",
     points: 180,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=80",
     selected: true,
   },
   {
@@ -57,7 +57,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Edward's Residence Card",
     driverLicense: "Edward's License",
     points: 140,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-006",
@@ -68,7 +68,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Fiona's Residence Card",
     driverLicense: "Fiona's License",
     points: 160,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-007",
@@ -79,7 +79,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "George's Residence Card",
     driverLicense: "George's License",
     points: 110,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-008",
@@ -90,7 +90,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Helen's Residence Card",
     driverLicense: "Helen's License",
     points: 170,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-009",
@@ -101,7 +101,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Ivan's Residence Card",
     driverLicense: "Ivan's License",
     points: 130,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-010",
@@ -112,7 +112,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Jane's Residence Card",
     driverLicense: "Jane's License",
     points: 190,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-011",
@@ -123,7 +123,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Kyle's Residence Card",
     driverLicense: "Kyle's License",
     points: 175,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=250&q=80",
   },
   {
     id: "CLT-012",
@@ -134,7 +134,7 @@ const RAW_CLIENTS: ClientSpec[] = [
     residenceCard: "Laura's Residence Card",
     driverLicense: "Laura's License",
     points: 155,
-    avatar: "/team/avatar-1.png",
+    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=250&q=80",
   },
 ];
 

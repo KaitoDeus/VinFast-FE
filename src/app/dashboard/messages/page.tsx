@@ -56,7 +56,7 @@ export default function MessagesPage() {
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch h-[calc(100vh-160px)] min-h-[520px] max-h-[820px]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch h-[calc(100vh-120px)] min-h-[560px]">
         {/* Left Conversations Sidebar */}
         <div
           className={`lg:col-span-4 min-h-0 flex flex-col overflow-hidden ${

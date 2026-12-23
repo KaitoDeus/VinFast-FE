@@ -45,7 +45,7 @@ export class DriverModel implements DriverSpec {
     this.workHours = data.workHours || 248;
     this.rating = data.rating || 4.5;
     this.performanceBadge = data.performanceBadge || "Excellent";
-    this.avatar = data.avatar || "/team/avatar-1.png";
+    this.avatar = data.avatar || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=250&q=80";
     this.scheduleItems = data.scheduleItems || [
       {
         id: "SCH-1",

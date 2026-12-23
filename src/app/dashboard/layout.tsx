@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LanguageProvider, ThemeProvider, useAuth, useTheme } from "@/components/providers";
-import { SidebarProvider, Sidebar, TopHeader, DashboardFooter } from "@/components/dashboard";
+import { SidebarProvider, Sidebar, TopHeader } from "@/components/dashboard";
 
 function DashboardShell({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme();
@@ -30,7 +30,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     return (
       <div
         className={`min-h-screen flex items-center justify-center ${
-          isDark ? "bg-[#1f1f1f] text-slate-700 dark:text-slate-300" : "bg-[#f4f6f9] text-slate-600"
+          isDark ? "bg-[#1f1f1f] text-slate-300" : "bg-[#f4f6f9] text-slate-600"
         }`}
       >
         <div className="flex items-center gap-3 text-sm font-medium">
@@ -61,12 +61,11 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
       >
         <TopHeader />
         <main
-          className={`flex-1 p-4 sm:p-6 lg:p-8 space-y-6 overflow-y-auto flex flex-col justify-between ${
+          className={`flex-1 p-4 sm:p-5 lg:p-6 overflow-y-auto ${
             isDark ? "bg-[#1f1f1f]" : "bg-[#f4f6f9]"
           }`}
         >
           <div className="space-y-6">{children}</div>
-          <DashboardFooter />
         </main>
       </div>
     </div>
