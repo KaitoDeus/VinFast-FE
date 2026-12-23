@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { RefreshCw, Search, Activity, Zap, Wifi, WifiOff } from "lucide-react";
+import { RefreshCw, Search, Activity, Zap, Wifi, WifiOff, Play, Square } from "lucide-react";
 
 const LiveFleetMap = dynamic(() => import("@/components/dashboard/LiveFleetMap"), {
   ssr: false,
@@ -21,10 +21,24 @@ export default function TrackingPage() {
   const [vehicles, setVehicles] = useState<TelemetryVehicleDto[]>([]);
   const [stations, setStations] = useState<ChargingStationDto[]>([]);
   const [selectedId, setSelectedId] = useState<string>("");
+  const [trails, setTrails] = useState<Record<string, Array<[number, number]>>>({});
+  const [simulating, setSimulating] = useState(false);
+  const simStepRef = useRef(0);
   const [search, setSearch] = useState("");
   const [wsLive, setWsLive] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const appendTrail = useCallback((id: string, coords?: number[]) => {
+    if (!coords || coords.length < 2) return;
+    const pt: [number, number] = [coords[0], coords[1]];
+    setTrails((prev) => {
+      const existing = prev[id] || [];
+      const last = existing[existing.length - 1];
+      if (last && last[0] === pt[0] && last[1] === pt[1]) return prev;
+      return { ...prev, [id]: [...existing.slice(-29), pt] };
+    });
+  }, []);
 
   const loadSnapshot = useCallback(async () => {
     setLoading(true);
@@ -37,6 +51,13 @@ export default function TrackingPage() {
       const vList = extractArray<TelemetryVehicleDto>(vRes);
       setVehicles(vList);
       setStations(extractArray<ChargingStationDto>(sRes));
+      const initialTrails: Record<string, Array<[number, number]>> = {};
+      for (const v of vList) {
+        if (v.coordinates?.length === 2) {
+          initialTrails[v.id] = [[v.coordinates[0], v.coordinates[1]]];
+        }
+      }
+      setTrails((prev) => (Object.keys(prev).length === 0 ? initialTrails : prev));
       setSelectedId((prev) => prev || vList[0]?.id || "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải dữ liệu GPS.");
@@ -51,6 +72,7 @@ export default function TrackingPage() {
       setWsLive(true);
       try {
         const update = JSON.parse(msg.body) as TelemetryVehicleDto;
+        appendTrail(update.id, update.coordinates);
         setVehicles((prev) => {
           const exists = prev.some((v) => v.id === update.id);
           return exists ? prev.map((v) => (v.id === update.id ? update : v)) : [update, ...prev];
@@ -63,7 +85,36 @@ export default function TrackingPage() {
       clearTimeout(t);
       unsub();
     };
-  }, [loadSnapshot]);
+  }, [loadSnapshot, appendTrail]);
+
+  useEffect(() => {
+    if (!simulating || !selectedId) return;
+    const interval = setInterval(() => {
+      simStepRef.current += 1;
+      const angle = simStepRef.current * 0.45;
+      const dLat = Math.sin(angle) * 0.0022;
+      const dLng = Math.cos(angle) * 0.0026;
+      setVehicles((prev) =>
+        prev.map((v) => {
+          if (v.id !== selectedId || !v.coordinates || v.coordinates.length < 2) return v;
+          const nextCoords: [number, number] = [
+            Number((v.coordinates[0] + dLat).toFixed(6)),
+            Number((v.coordinates[1] + dLng).toFixed(6)),
+          ];
+          appendTrail(v.id, nextCoords);
+          const nextSpeed = 38 + Math.round(Math.abs(Math.sin(angle)) * 27);
+          return {
+            ...v,
+            coordinates: nextCoords,
+            speed: `${nextSpeed} km/h`,
+            speedKmh: nextSpeed,
+            status: "Moving (Demo)",
+          };
+        })
+      );
+    }, 1200);
+    return () => clearInterval(interval);
+  }, [simulating, selectedId, appendTrail]);
 
   const filtered = vehicles.filter(
     (v) =>
@@ -89,9 +140,30 @@ export default function TrackingPage() {
             </p>
           </div>
         </div>
-        <button type="button" onClick={() => void loadSnapshot()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
-          <RefreshCw className="w-3.5 h-3.5" /> {lang === "vi" ? "Làm mới" : "Refresh"}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSimulating((s) => !s)}
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ${
+              simulating
+                ? "bg-[#be123c] hover:bg-[#9f1239] text-white"
+                : "bg-[#1464f4] hover:bg-[#0f52cc] text-white"
+            }`}
+          >
+            {simulating ? (
+              <>
+                <Square className="w-3.5 h-3.5" /> {lang === "vi" ? "Dừng giả lập" : "Stop Sim"}
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5" /> {lang === "vi" ? "Giả lập xe chạy" : "Simulate Route"}
+              </>
+            )}
+          </button>
+          <button type="button" onClick={() => void loadSnapshot()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer">
+            <RefreshCw className="w-3.5 h-3.5" /> {lang === "vi" ? "Làm mới" : "Refresh"}
+          </button>
+        </div>
       </div>
 
       {error && <ApiErrorBanner message={error} onRetry={() => void loadSnapshot()} />}
@@ -155,6 +227,7 @@ export default function TrackingPage() {
                 vehicles={filtered}
                 stations={stations}
                 selectedId={selected?.id || ""}
+                trails={trails}
                 onSelectVehicle={setSelectedId}
               />
             </div>
