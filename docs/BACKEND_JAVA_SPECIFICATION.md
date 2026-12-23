@@ -1,11 +1,10 @@
 # TÀI LIỆU ĐẶC TẢ KỸ THUẬT BACKEND JAVA (SPRING BOOT)
-# DỰ ÁN: HỆ THỐNG QUẢN TRỊ & VẬN HÀNH ĐỘI XE ĐIỆN VINFAST (VINFAST EV PLATFORM)
+# DỰ ÁN: HỆ THỐNG QUẢN TRỊ & VẬN HÀNH ĐỘI XE VINFAST
 
-> **Dành cho:** Đội ngũ Kỹ sư Backend Java (Backend Development Team)  
+> **Ghi chú trạng thái (2026-12-24):** Bản đặc tả gốc bên dưới là thiết kế ban đầu. Phiên bản triển khai thực tế tại `VinFast-BE` đã hoàn tất MVP v1.0 trên **Java 25 LTS**, **Spring Boot 3.5.5**, **PostgreSQL 16 + Flyway `V1`–`V11`**, **Mailpit SMTP**, **VNPay/MoMo/Stripe HMAC + Sandbox**. Xem tài liệu live mới nhất tại repo [`VinFast-BE`](https://github.com/KaitoDeus/VinFast-BE).
 > **Phiên bản tài liệu:** v1.0.0  
-> **Đồng bộ với Frontend:** Next.js 16 (App Router), Tailwind CSS v4, TypeScript 5  
-> **Repository:** `https://github.com/KaitoDeus/VinFast-FE`  
-> **Ngày phát hành:** 15/08/2026
+> **Đồng bộ với Frontend:** Next.js 16.5.3 (App Router), Tailwind CSS v4, TypeScript 5  
+> **Ngày cập nhật:** 24/12/2026
 
 ---
 

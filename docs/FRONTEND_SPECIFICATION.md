@@ -1,11 +1,11 @@
 # TÀI LIỆU ĐẶC TẢ KỸ THUẬT FRONTEND (NEXT.JS 16 & TYPESCRIPT)
-# DỰ ÁN: NỀN TẢNG ĐẶT CỌC & QUẢN TRỊ ĐỘI XE ĐIỆN VINFAST (VINFAST EV PLATFORM)
+# DỰ ÁN: NỀN TẢNG ĐẶT CỌC & QUẢN TRỊ ĐỘI XE VINFAST
 
-> **Dành cho:** Đội ngũ Kỹ sư Frontend (Frontend Development Team) & Fullstack Engineers  
-> **Phiên bản tài liệu:** v1.1.0  
-> **Ngăn xếp công nghệ:** Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, Turbopack  
+> **Ghi chú trạng thái (2026-12-24):** Bản đặc tả gốc bên dưới là thiết kế ban đầu. Phiên bản triển khai thực tế (`VinFast-FE` v1.0.0) chạy **Next.js 16.5.3 (Turbopack, 34 routes)**, **Dual Light/Dark Theme** trên cả `/` và `/dashboard/*`, kết nối trực tiếp `VinFast-BE` qua REST/JWT + STOMP, tích hợp **Leaflet**, **`/portal`**, **`/payments/sandbox-checkout`**, **`/dashboard/{preorders,reports,settings}`**, **`ConfirmModal`/`PromptModal`**, **`0` lỗ hổng `npm audit`**. Xem tài liệu live tại [`README.md`](../README.md), [`docs/SRS.md`](SRS.md) và [`docs/DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md).
+> **Phiên bản tài liệu:** v1.2.0  
+> **Ngăn xếp công nghệ:** Next.js 16.5.3 (App Router), React 19.2.8, TypeScript 5, Tailwind CSS v4, Turbopack  
 > **Repository:** `https://github.com/KaitoDeus/VinFast-FE`  
-> **Ngày phát hành:** 15/08/2026
+> **Ngày cập nhật:** 24/12/2026
 
 ---
 
