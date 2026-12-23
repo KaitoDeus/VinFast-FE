@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { X, Check } from "lucide-react";
+import { CAR_BRAND_CATALOG, CAR_CATEGORIES } from "@/data/carCatalog";
 
 interface AddUnitModalProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface AddUnitModalProps {
 }
 
 export function AddUnitModal({ isOpen, onClose, onSuccess }: AddUnitModalProps) {
+  const [selectedBrand, setSelectedBrand] = useState("VinFast");
   const [formData, setFormData] = useState({
     modelName: "VinFast VF 8",
     carType: "SUV",
@@ -17,8 +19,11 @@ export function AddUnitModal({ isOpen, onClose, onSuccess }: AddUnitModalProps) 
     unitsCount: 5,
     transmission: "Automatic",
     capacity: "5 seats",
-    dailyPrice: "$120",
+    dailyPrice: "1.500.000 ₫",
   });
+
+  const brandModels =
+    CAR_BRAND_CATALOG.find((b) => b.brand === selectedBrand)?.models || [];
 
   if (!isOpen) return null;
 
@@ -43,36 +48,54 @@ export function AddUnitModal({ isOpen, onClose, onSuccess }: AddUnitModalProps) 
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="text-xs font-semibold theme-text block mb-1">Model Name</label>
+              <label className="text-xs font-semibold theme-text block mb-1">Hãng xe (Brand)</label>
+              <select
+                value={selectedBrand}
+                onChange={(e) => {
+                  const nextBrand = e.target.value;
+                  setSelectedBrand(nextBrand);
+                  const firstModel = CAR_BRAND_CATALOG.find((b) => b.brand === nextBrand)?.models[0] || "";
+                  setFormData({ ...formData, modelName: `${nextBrand} ${firstModel}`.trim() });
+                }}
+                className="w-full contact-input px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 outline-none focus:ring-2 focus:ring-[#00a8ff]"
+              >
+                {CAR_BRAND_CATALOG.map((item) => (
+                  <option key={item.brand} value={item.brand}>
+                    {item.brand}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-xs font-semibold theme-text block mb-1">Dòng xe (Model)</label>
               <select
                 value={formData.modelName}
                 onChange={(e) => setFormData({ ...formData, modelName: e.target.value })}
                 className="w-full contact-input px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 outline-none focus:ring-2 focus:ring-[#00a8ff]"
               >
-                <option value="VinFast VF 9">VinFast VF 9</option>
-                <option value="VinFast VF 8">VinFast VF 8</option>
-                <option value="VinFast VF 7">VinFast VF 7</option>
-                <option value="VinFast VF 6">VinFast VF 6</option>
-                <option value="VinFast VF 5">VinFast VF 5</option>
-                <option value="VinFast VF e34">VinFast VF e34</option>
-                <option value="VinFast Klara S">VinFast Klara S</option>
-                <option value="VinFast Feliz S">VinFast Feliz S</option>
+                {brandModels.map((model) => (
+                  <option key={model} value={`${selectedBrand} ${model}`}>
+                    {selectedBrand} {model}
+                  </option>
+                ))}
               </select>
             </div>
 
             <div>
-              <label className="text-xs font-semibold theme-text block mb-1">Car Category</label>
+              <label className="text-xs font-semibold theme-text block mb-1">Hạng xe (Category)</label>
               <select
                 value={formData.carType}
                 onChange={(e) => setFormData({ ...formData, carType: e.target.value })}
                 className="w-full contact-input px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 outline-none focus:ring-2 focus:ring-[#00a8ff]"
               >
-                <option value="SUV">SUV</option>
-                <option value="Crossover">Crossover</option>
-                <option value="Compact">Compact</option>
-                <option value="E-Scooter">E-Scooter</option>
+                {CAR_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
               </select>
             </div>
           </div>

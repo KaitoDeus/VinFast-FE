@@ -3,10 +3,11 @@
 import React, { useState } from "react";
 import { MoreHorizontal, Car, Calendar, Clock } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
+import { CAR_BRAND_CATALOG } from "@/data/carCatalog";
 
 export function CarAvailabilityWidget() {
   const { t } = useLanguage();
-  const [selectedType, setSelectedType] = useState("VinFast VF 8 (SUV)");
+  const [selectedType, setSelectedType] = useState("VinFast VF 8");
 
   return (
     <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
@@ -26,12 +27,15 @@ export function CarAvailabilityWidget() {
             onChange={(e) => setSelectedType(e.target.value)}
             className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none font-medium transition-all cursor-pointer"
           >
-            <option value="VinFast VF 8 (SUV)">VinFast VF 8 (SUV)</option>
-            <option value="VinFast VF 9 (Full-Size)">VinFast VF 9 (Full-Size)</option>
-            <option value="VinFast VF 7 (Sport)">VinFast VF 7 (Sport)</option>
-            <option value="VinFast VF 6 (Crossover)">VinFast VF 6 (Crossover)</option>
-            <option value="VinFast VF 5 (Compact)">VinFast VF 5 (Compact)</option>
-            <option value="VinFast Klara (E-Scooter)">VinFast Klara (E-Scooter)</option>
+            {CAR_BRAND_CATALOG.map((group) => (
+              <optgroup key={group.brand} label={`${group.brand} (${group.country})`}>
+                {group.models.map((model) => (
+                  <option key={`${group.brand}-${model}`} value={`${group.brand} ${model}`}>
+                    {group.brand} {model}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </select>
         </div>
 
