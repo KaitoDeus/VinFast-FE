@@ -26,6 +26,21 @@ export function getAccessToken(): string | null {
   return window.localStorage.getItem(TOKEN_STORAGE_KEY);
 }
 
+export function isJwtExpired(token: string | null | undefined, skewSeconds = 30): boolean {
+  if (!token) return true;
+  const parts = token.split(".");
+  if (parts.length !== 3) return true;
+  try {
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+    const json = JSON.parse(atob(padded)) as { exp?: number };
+    if (typeof json.exp !== "number") return false;
+    return json.exp <= Math.floor(Date.now() / 1000) + skewSeconds;
+  } catch {
+    return true;
+  }
+}
+
 export function getRefreshToken(): string | null {
   if (typeof window === "undefined") return null;
   return window.localStorage.getItem(REFRESH_STORAGE_KEY);
