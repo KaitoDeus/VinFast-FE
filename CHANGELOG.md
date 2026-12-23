@@ -1,7 +1,13 @@
 # Changelog — VinFast-FE
 
-## [1.0.0] — 2026-12-24 (MVP Complete)
+## [1.0.0] — 2026-12-24 (Production-Ready Release)
 ### Added
+- **Zero ESLint Warnings (`next/image`):** Migrated all 9 `<img>` tags to `next/image` (`0 errors, 0 warnings`).
+- **Route Boundaries & PWA:** Added `/dashboard/{error,loading,not-found}.tsx`, `src/app/manifest.ts` (`/manifest.webmanifest`, **35 routes**), `public/sw.js` static-only service worker, and `PwaRegister.tsx`.
+- **Keyboard Shortcuts & Focus Trap:** Added `useFocusTrap.ts` on `ConfirmModal`/`PromptModal`, `ShortcutsModal.tsx` (`?` hotkey), and `aria-label`/`aria-pressed` on auth password toggles.
+- **Testing & CD:** Added **Vitest `5.1.2`** (`format.test.ts`, `client.test.ts` — **`8/8` pass**, **`0` `npm audit` vulnerabilities**), `mobile-responsive.spec.ts` (`375×812`), `a11y-audit.spec.ts` (`@axe-core/playwright` — **0 critical violations**), standalone `Dockerfile` (`start:standalone`), and `.github/workflows/cd.yml` (GHCR publish + gated SSH deploy).
+- **Server-side PDF & Branch Analytics UI:** Added `downloadProtectedPdf` helper, VAT Invoice PDF download button on `/dashboard/financials/payments`, Warranty Claim PDF button on `/dashboard/warranty/claims`, and Service Center & Monthly comparison tables on `/dashboard/reports`.
+- **Clean User-Facing Copy:** Removed exposed API paths and internal backend/DB jargon from visible UI text.
 - **Customer Portal (`/portal`):** Public VIN warranty lookup, preorder status lookup, and self-service appointment booking.
 - **Online Payments & Sandbox Checkout (`/payments/sandbox-checkout`):** VNPay / MoMo / Stripe buttons on pending invoices, transactions table, and local sandbox confirmation screen.
 - **PreOrders Management (`/dashboard/preorders`):** Approve/filter B2C deposits and one-click `→ Booking` conversion.

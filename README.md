@@ -6,7 +6,7 @@ Frontend **Next.js `16.5.3` (App Router + Turbopack)** kết nối trực tiếp
 - **Framework:** Next.js `16.5.3` (App Router, Turbopack), React `19.2.8`
 - **Ngôn ngữ & Style:** TypeScript `5` (`strict: true`), Tailwind CSS `v4`, `lucide-react` `1.31.0`
 - **Realtime & Maps:** `@stomp/stompjs` `7.5.0` (GPS telemetry & chat), `leaflet` `1.9.4` (đa marker đội xe + trạm sạc V-GREEN + polyline trail + Demo Simulator)
-- **QA & Security:** Playwright `1.66.1` E2E (`7` test specs), GitHub Actions CI (`.github/workflows/ci.yml`), **`0` `npm audit` vulnerabilities**
+- **QA & Security:** Playwright `1.66.1` E2E (`9` test specs incl. Mobile `375×812` & `@axe-core/playwright`), **Vitest `5.1.2`** unit tests, **PWA (`manifest.webmanifest` + `sw.js`)**, standalone `Dockerfile`, GitHub Actions CI/CD (`.github/workflows/{ci,cd}.yml`), **`0` ESLint warnings**, **`0` `npm audit` vulnerabilities**
 - **Theme & i18n:** **Dual Light/Dark Theme** trên toàn bộ `/` và `/dashboard/*` (WCAG AA `>=4.5:1`, font floor `11px`, CTA `#be123c`), song ngữ **VI / EN** (`LanguageProvider`)
 
 ## Tính năng Nổi bật
@@ -39,8 +39,10 @@ npm run dev          # http://localhost:3000
 # Kiểm tra TypeScript, Lint, Production Build & Playwright E2E
 npx tsc --noEmit
 npm run lint
+npm test
 npm run build
 npx playwright test --workers=1
+npm run start:standalone   # Chạy bản standalone sau khi build (Dockerfile dùng mặc định)
 ```
 
 ## Tài liệu Tham khảo
