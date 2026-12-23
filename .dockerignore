@@ -1,9 +1,10 @@
+node_modules
+.next
 .git
 .github
 .agents
-docs
-node_modules
-.next
-out
-*.md
-.env.local
+e2e
+playwright-report
+test-results
+*.log
+.env*.local
