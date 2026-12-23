@@ -38,6 +38,8 @@ export default function ReportsPage() {
   const [forecast, setForecast] = useState<Record<string, number>>({});
   const [rootCauses, setRootCauses] = useState<Record<string, number>>({});
   const [dashboardStats, setDashboardStats] = useState<Record<string, unknown>>({});
+  const [branches, setBranches] = useState<Array<{ serviceCenter: string; claimCount: number; approvedCount: number; completedCount: number; totalCostVnd: number }>>([]);
+  const [monthly, setMonthly] = useState<Array<{ month: string; invoiceCount: number; revenueVnd: number; claimCount: number; warrantyCostVnd: number }>>([]);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,16 +48,19 @@ export default function ReportsPage() {
     setLoading(true);
     setError(null);
     try {
-      const [dRes, cRes, fRes, rRes] = await Promise.all([
+      const [dRes, cRes, fRes, rRes, bRes] = await Promise.all([
         api.get<Record<string, unknown>>("/reports/dashboard"),
         api.get<Record<string, number>>("/reports/claims/status"),
         api.get<Record<string, number>>("/reports/ai/forecast-costs"),
         api.get<Record<string, number>>("/reports/ai/root-causes"),
+        api.get<{ branches?: Array<{ serviceCenter: string; claimCount: number; approvedCount: number; completedCount: number; totalCostVnd: number }>; monthly?: Array<{ month: string; invoiceCount: number; revenueVnd: number; claimCount: number; warrantyCostVnd: number }> }>("/reports/branch-comparison"),
       ]);
       setDashboardStats(dRes || {});
       setClaimStats(cRes || {});
       setForecast(fRes || {});
       setRootCauses(rRes || {});
+      setBranches(bRes?.branches || []);
+      setMonthly(bRes?.monthly || []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải dữ liệu báo cáo.");
     } finally {
@@ -213,6 +218,60 @@ export default function ReportsPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5 space-y-3 overflow-x-auto">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">{lang === "vi" ? "So sánh theo chi nhánh dịch vụ" : "Service Center Comparison"}</h3>
+            <table className="w-full text-left text-xs min-w-[420px]">
+              <thead className="border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+                <tr>
+                  <th className="py-2 pr-3 font-semibold">{lang === "vi" ? "Chi nhánh" : "Center"}</th>
+                  <th className="py-2 px-2 font-semibold text-right">{lang === "vi" ? "Tổng" : "Total"}</th>
+                  <th className="py-2 px-2 font-semibold text-right">{lang === "vi" ? "Hoàn tất" : "Done"}</th>
+                  <th className="py-2 pl-2 font-semibold text-right">{lang === "vi" ? "Chi phí (VNĐ)" : "Cost (VND)"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+                {branches.length === 0 ? (
+                  <tr><td colSpan={4} className="py-4 text-center text-slate-600 dark:text-slate-400">—</td></tr>
+                ) : (
+                  branches.map((b) => (
+                    <tr key={b.serviceCenter}>
+                      <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-white">{b.serviceCenter}</td>
+                      <td className="py-2 px-2 text-right text-slate-700 dark:text-slate-300">{b.claimCount}</td>
+                      <td className="py-2 px-2 text-right text-emerald-700 dark:text-emerald-400 font-semibold">{b.completedCount}</td>
+                      <td className="py-2 pl-2 text-right font-bold text-slate-900 dark:text-white">{formatVND(Number(b.totalCostVnd || 0), lang)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-5 space-y-3 overflow-x-auto">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">{lang === "vi" ? "So sánh doanh thu & bảo hành theo tháng" : "Monthly Revenue vs Warranty Cost"}</h3>
+            <table className="w-full text-left text-xs min-w-[420px]">
+              <thead className="border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400">
+                <tr>
+                  <th className="py-2 pr-3 font-semibold">{lang === "vi" ? "Tháng" : "Month"}</th>
+                  <th className="py-2 px-2 font-semibold text-right">{lang === "vi" ? "Doanh thu" : "Revenue"}</th>
+                  <th className="py-2 pl-2 font-semibold text-right">{lang === "vi" ? "Chi bảo hành" : "Warranty Cost"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+                {monthly.length === 0 ? (
+                  <tr><td colSpan={3} className="py-4 text-center text-slate-600 dark:text-slate-400">—</td></tr>
+                ) : (
+                  monthly.map((m) => (
+                    <tr key={m.month}>
+                      <td className="py-2 pr-3 font-semibold text-slate-900 dark:text-white">{m.month}</td>
+                      <td className="py-2 px-2 text-right font-bold text-emerald-700 dark:text-emerald-400">{formatVND(Number(m.revenueVnd || 0), lang)}</td>
+                      <td className="py-2 pl-2 text-right font-bold text-rose-700 dark:text-rose-400">{formatVND(Number(m.warrantyCostVnd || 0), lang)}</td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
         </div>
       )}

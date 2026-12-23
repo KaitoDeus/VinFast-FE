@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { api, API_BASE_URL, getAccessToken } from "@/lib/api/client";
+import { downloadProtectedPdf } from "@/lib/api/download";
 import {
   AdminUserDto,
   ClaimAttachmentDto,
@@ -407,7 +408,16 @@ export default function WarrantyClaimsPage() {
                 <p className="text-[11px] font-bold text-sky-700 dark:text-[#38bdf8]">{selectedClaim.claimNumber}</p>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">{selectedClaim.vehicle?.model || "VinFast"} — {selectedClaim.vehicle?.vin}</h3>
               </div>
-              <button type="button" onClick={() => setSelectedClaim(null)} className="text-slate-600 dark:text-slate-400 cursor-pointer"><X className="w-5 h-5" /></button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => void downloadProtectedPdf(`/reports/claims/${selectedClaim.id}/pdf`, `${selectedClaim.claimNumber || `claim-${selectedClaim.id}`}.pdf`).catch(() => setError(lang === "vi" ? "Không thể tải biên bản PDF." : "Failed to download claim PDF."))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-[11px] font-bold cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" /> PDF
+                </button>
+                <button type="button" onClick={() => setSelectedClaim(null)} className="text-slate-600 dark:text-slate-400 cursor-pointer" aria-label="Close"><X className="w-5 h-5" /></button>
+              </div>
             </div>
 
             <div className="text-xs space-y-2 p-4 rounded-xl bg-slate-50 dark:bg-[#262626] border border-slate-200 dark:border-[#333333]">

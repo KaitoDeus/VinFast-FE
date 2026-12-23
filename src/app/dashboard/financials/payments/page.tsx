@@ -1,10 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Plus, RefreshCw, CheckCircle2, X, Receipt, CreditCard, Pencil, Trash2 } from "lucide-react";
+import { Plus, RefreshCw, CheckCircle2, X, Receipt, CreditCard, Pencil, Trash2, FileDown } from "lucide-react";
 import { ConfirmModal } from "@/components/dashboard/common/ConfirmModal";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api/client";
+import { downloadProtectedPdf } from "@/lib/api/download";
 import { FinancialOverviewDto, InvoiceDto } from "@/lib/api/types";
 import { extractArray, formatVND } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
@@ -224,6 +225,15 @@ export default function PaymentsPage() {
                               </button>
                             </>
                           )}
+                          <button
+                            type="button"
+                            onClick={() => void downloadProtectedPdf(`/reports/invoices/${inv.numericId}/pdf`, `${inv.id || `invoice-${inv.numericId}`}.pdf`).catch(() => setError(lang === "vi" ? "Không thể tải PDF hóa đơn." : "Failed to download invoice PDF."))}
+                            aria-label="Download invoice PDF"
+                            title={lang === "vi" ? "Tải hóa đơn VAT (PDF)" : "Download VAT Invoice PDF"}
+                            className="p-1.5 rounded-lg text-indigo-700 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 cursor-pointer"
+                          >
+                            <FileDown className="w-3.5 h-3.5" />
+                          </button>
                           <button type="button" onClick={() => openEdit(inv)} aria-label="Edit invoice" className="p-1.5 rounded-lg text-sky-700 dark:text-[#38bdf8] hover:bg-sky-50 dark:hover:bg-sky-950/50 cursor-pointer">
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
