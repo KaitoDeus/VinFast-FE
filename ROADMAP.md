@@ -10,7 +10,7 @@
 
 | Giai đoạn | Thời gian | Trạng thái | Tỷ lệ |
 | :--- | :--- | :--- | :--- |
-| Giai đoạn 1: Chuẩn bị Môi trường & API Spec | Ngày 1 – Ngày 14 (`2026-12-23` → `2027-01-05`) | Đang thực hiện | 1/14 ngày |
+| Giai đoạn 1: Chuẩn bị Môi trường & API Spec | Ngày 1 – Ngày 14 (`2026-12-23` → `2027-01-05`) | Đang thực hiện | 2/14 ngày |
 | Giai đoạn 2: Typed API Client, Auth & Fleet CRUD | Ngày 15 – Ngày 28 (`2027-01-06` → `2027-01-19`) | Chưa bắt đầu | 0/14 ngày |
 | Giai đoạn 3: Financials, Realtime WS & Warranty UI | Ngày 29 – Ngày 42 (`2027-01-20` → `2027-02-02`) | Chưa bắt đầu | 0/14 ngày |
 | Giai đoạn 4: E2E Testing, Performance & MVP Release | Ngày 43 – Ngày 56 (`2027-02-03` → `2027-02-16`) | Chưa bắt đầu | 0/14 ngày |
@@ -40,7 +40,7 @@
 - **Ngày 1 (`2026-12-23`):**
   - [x] Khảo sát codebase FE, lập `docs/SRS.md`, cài skills (`unslop`, `impeccable`, `vercel-react-best-practices`, `tailwind-design-system`, `webapp-testing`), GitHub Actions Bots và xóa tên cũ.
 - **Ngày 2 (`2026-12-24`):**
-  - [ ] Chạy `npm install`, kiểm tra `npx tsc --noEmit`, `npm run lint`, `npm run build` đạt trạng thái xanh 100%.
+  - [x] Chạy `npm install`, kiểm tra `npx tsc --noEmit`, `npm run lint`, `npm run build` đạt trạng thái xanh 100% (đã ignore `.agents/**` trong `eslint.config.mjs` và sửa 2 lỗi lint trong `payments/page.tsx`, `SignInForm.tsx`).
 - **Ngày 3 (`2026-12-25`):**
   - [ ] Tạo `.env.example` và `.env.local` với `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_WS_URL`.
 - **Ngày 4 (`2026-12-26`):**

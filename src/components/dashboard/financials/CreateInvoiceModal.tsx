@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import { X, FilePlus } from "lucide-react";
 import { PaymentModel, PaymentStatus } from "@/domain/models";
+import { PaymentItem } from "@/types";
 import { useTheme } from "@/components/theme-provider";
 
 interface CreateInvoiceModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSuccess: () => void;
-  paymentToEdit?: PaymentModel | null;
+  paymentToEdit?: PaymentItem | PaymentModel | null;
 }
 
 export function CreateInvoiceModal({

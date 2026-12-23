@@ -78,7 +78,7 @@ export default function PaymentsPage() {
         onSuccess={() => {
           alert("Invoice saved successfully!");
         }}
-        paymentToEdit={paymentToEdit as any}
+        paymentToEdit={paymentToEdit}
       />
     </div>
   );
