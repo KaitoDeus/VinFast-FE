@@ -28,6 +28,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+import { PromptModal } from "@/components/dashboard/common/PromptModal";
 
 const STATUS_FILTERS: Array<"ALL" | ClaimStatus> = [
   "ALL",
@@ -70,6 +71,7 @@ export default function WarrantyClaimsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [actionId, setActionId] = useState<number | null>(null);
+  const [rejectTargetId, setRejectTargetId] = useState<number | null>(null);
 
   // Create modal
   const [createOpen, setCreateOpen] = useState(false);
@@ -170,17 +172,31 @@ export default function WarrantyClaimsPage() {
       else if (action === "approve") await api.post(`/evm/claims/${id}/approve`);
       else if (action === "complete") await api.post(`/sc/claims/${id}/complete`);
       else {
-        const reason = window.prompt(lang === "vi" ? "Nhập lý do từ chối:" : "Rejection reason:");
-        if (!reason?.trim()) {
-          setActionId(null);
-          return;
-        }
-        await api.post(`/evm/claims/${id}/reject?rejectionReason=${encodeURIComponent(reason.trim())}`);
+        setRejectTargetId(id);
+        setActionId(null);
+        return;
       }
       await loadClaims();
       if (selectedClaim?.id === id) setSelectedClaim(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Thao tác thất bại.");
+    } finally {
+      setActionId(null);
+    }
+  };
+
+  const confirmReject = async (reason: string) => {
+    if (rejectTargetId == null) return;
+    const id = rejectTargetId;
+    setActionId(id);
+    setError(null);
+    try {
+      await api.post(`/evm/claims/${id}/reject?rejectionReason=${encodeURIComponent(reason)}`);
+      setRejectTargetId(null);
+      await loadClaims();
+      if (selectedClaim?.id === id) setSelectedClaim(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Từ chối yêu cầu thất bại.");
     } finally {
       setActionId(null);
     }
@@ -446,6 +462,21 @@ export default function WarrantyClaimsPage() {
           </div>
         </div>
       )}
+      <PromptModal
+        open={rejectTargetId !== null}
+        title={lang === "vi" ? "Từ chối yêu cầu bảo hành" : "Reject Warranty Claim"}
+        description={lang === "vi" ? "Nhập lý do để lưu vào lịch sử xét duyệt và thông báo cho trung tâm dịch vụ." : "Provide a reason recorded in the review history and sent to the service center."}
+        label={lang === "vi" ? "Lý do từ chối" : "Rejection reason"}
+        placeholder={lang === "vi" ? "Ví dụ: Hết hạn bảo hành hoặc hư hỏng do tác động ngoài..." : "e.g., Out of warranty or external impact..."}
+        confirmLabel={lang === "vi" ? "Từ chối hồ sơ" : "Reject Claim"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        requiredMessage={lang === "vi" ? "Vui lòng nhập lý do từ chối." : "Rejection reason is required."}
+        destructive
+        multiline
+        loading={rejectTargetId !== null && actionId === rejectTargetId}
+        onSubmit={(reason) => void confirmReject(reason)}
+        onCancel={() => setRejectTargetId(null)}
+      />
     </div>
   );
 }
