@@ -8,21 +8,21 @@ export function EarningsChart() {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-[#1f1f1f] p-6 rounded-2xl border border-[#333333] shadow-sm space-y-4">
+    <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-white tracking-tight">{t("overview.earningsSummary")}</h3>
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{t("overview.earningsSummary")}</h3>
         <button
-          className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-[#3a3a3a] bg-[#2a2a2a] text-slate-200 transition-all shadow-2xs hover:bg-[#333333] cursor-pointer"
+          className="flex items-center gap-2 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-200 transition-all shadow-2xs hover:bg-slate-100 dark:hover:bg-[#333333] cursor-pointer"
         >
           <span>{t("overview.last8Month")}</span>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-600 dark:text-[#38bdf8]" />
         </button>
       </div>
 
       {/* SVG Interactive Smooth Line Chart */}
       <div className="relative w-full h-[220px] pt-4">
         {/* Y Axis Labels */}
-        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-400 font-medium">
+        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
           <span>$24K</span>
           <span>$18K</span>
           <span>$12K</span>
@@ -34,11 +34,11 @@ export function EarningsChart() {
         <div className="ml-10 h-full flex flex-col justify-between">
           <svg className="w-full h-[180px] overflow-visible" viewBox="0 0 700 180" preserveAspectRatio="none">
             {/* Horizontal Grid lines */}
-            <line x1="0" y1="0" x2="700" y2="0" stroke="currentColor" className="text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="45" x2="700" y2="45" stroke="currentColor" className="text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="90" x2="700" y2="90" stroke="currentColor" className="text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="135" x2="700" y2="135" stroke="currentColor" className="text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="180" x2="700" y2="180" stroke="currentColor" className="text-[#333333]" />
+            <line x1="0" y1="0" x2="700" y2="0" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="45" x2="700" y2="45" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="90" x2="700" y2="90" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="135" x2="700" y2="135" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="180" x2="700" y2="180" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" />
 
             {/* Gradient Fill under path */}
             <defs>
@@ -73,7 +73,7 @@ export function EarningsChart() {
           </div>
 
           {/* X Axis Month Labels */}
-          <div className="flex justify-between text-[11px] text-slate-400 font-semibold pt-2">
+          <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-semibold pt-2">
             <span>Jan</span>
             <span>Feb</span>
             <span>Mar</span>

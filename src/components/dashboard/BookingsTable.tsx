@@ -15,14 +15,14 @@ export function BookingsTable() {
   const bookings: BookingModel[] = bookingService.searchBookings(searchQuery);
 
   return (
-    <div className="bg-[#1f1f1f] p-4 sm:p-6 rounded-2xl border border-[#333333] shadow-sm space-y-4">
+    <div className="bg-white dark:bg-[#1f1f1f] p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center justify-between w-full sm:w-auto">
-          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">{t("bookings.title")}</h3>
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">{t("bookings.title")}</h3>
 
           {/* Mobile View Mode Switcher (Cards / Table) */}
-          <div className="flex items-center bg-[#2a2a2a] p-1 rounded-xl border border-[#3a3a3a] sm:hidden">
+          <div className="flex items-center bg-slate-100 dark:bg-[#2a2a2a] p-1 rounded-xl border border-slate-200 dark:border-[#3a3a3a] sm:hidden">
             <button
               onClick={() => setViewMode("cards")}
               className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
@@ -49,18 +49,18 @@ export function BookingsTable() {
         <div className="flex items-center gap-2.5 w-full sm:w-auto">
           {/* Search Input */}
           <div className="relative flex-1 sm:w-[240px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder={t("common.search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#38bdf8]"
             />
           </div>
 
           {/* Filter Button */}
-          <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-[#333333] bg-[#2a2a2a] text-slate-200 hover:text-white hover:bg-[#333333] transition-colors shrink-0 cursor-pointer">
+          <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#333333] transition-colors shrink-0 cursor-pointer">
             <Filter className="w-3.5 h-3.5" />
             <span>{t("common.filter")}</span>
           </button>
@@ -164,7 +164,7 @@ export function BookingsTable() {
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left text-xs min-w-[700px] border-collapse">
             <thead>
-              <tr className="border-b border-[#333333] text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-[#333333] text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">{t("bookings.id")}</th>
                 <th className="py-3 px-3">{t("bookings.date")}</th>
                 <th className="py-3 px-3">{t("bookings.client")}</th>
@@ -175,31 +175,31 @@ export function BookingsTable() {
                 <th className="py-3 px-4 text-center">{t("bookings.status")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#2a2a2a] font-medium text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
               {bookings.map((item) => (
-                <tr key={item.id} className="hover:bg-[#262626] transition-colors">
-                  <td className="py-3.5 px-4 text-white font-bold">{item.id}</td>
-                  <td className="py-3.5 px-3 text-slate-400">{item.bookingDate}</td>
-                  <td className="py-3.5 px-3 text-white font-semibold">{item.clientName}</td>
+                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors">
+                  <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold">{item.id}</td>
+                  <td className="py-3.5 px-3 text-slate-500 dark:text-slate-400">{item.bookingDate}</td>
+                  <td className="py-3.5 px-3 text-slate-900 dark:text-white font-semibold">{item.clientName}</td>
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5">
-                      <p className="text-white font-semibold">{item.carModel}</p>
-                      <span className="inline-block px-1.5 py-0.5 text-[11px] rounded bg-[#2a2a2a] text-slate-200 border border-[#3a3a3a] font-mono font-bold">
+                      <p className="text-slate-900 dark:text-white font-semibold">{item.carModel}</p>
+                      <span className="inline-block px-1.5 py-0.5 text-[11px] rounded bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-[#3a3a3a] font-mono font-bold">
                         {item.plateNumber}
                       </span>
                     </div>
                   </td>
-                  <td className="py-3.5 px-3 text-slate-300">{item.planDays}</td>
+                  <td className="py-3.5 px-3 text-slate-700 dark:text-slate-300">{item.planDays}</td>
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5 text-[11px]">
-                      <p className="text-slate-200"><span className="text-slate-400">Start:</span> {item.startDate}</p>
-                      <p className="text-slate-200"><span className="text-slate-400">End:</span> {item.endDate}</p>
+                      <p className="text-slate-700 dark:text-slate-200"><span className="text-slate-500 dark:text-slate-400">Start:</span> {item.startDate}</p>
+                      <p className="text-slate-700 dark:text-slate-200"><span className="text-slate-500 dark:text-slate-400">End:</span> {item.endDate}</p>
                     </div>
                   </td>
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5">
-                      <p className="text-white font-bold">{item.amount}</p>
-                      <p className={`text-[11px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"}`}>
+                      <p className="text-slate-900 dark:text-white font-bold">{item.amount}</p>
+                      <p className={`text-[11px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-600 dark:text-sky-400" : "text-rose-600 dark:text-rose-400"}`}>
                         {item.paymentStatus}
                       </p>
                     </div>
@@ -208,10 +208,10 @@ export function BookingsTable() {
                     <span
                       className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         item.bookingStatus === "Returned"
-                          ? "bg-slate-800 text-slate-200 border border-slate-700"
+                          ? "bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700"
                           : item.bookingStatus === "Ongoing"
-                          ? "bg-sky-950 text-sky-300 border border-sky-800/50"
-                          : "bg-rose-950 text-rose-300 border border-rose-800/50"
+                          ? "bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-800/50"
+                          : "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800/50"
                       }`}
                     >
                       {item.bookingStatus}

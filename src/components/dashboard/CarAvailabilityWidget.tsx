@@ -9,10 +9,10 @@ export function CarAvailabilityWidget() {
   const [selectedType, setSelectedType] = useState("VinFast VF 8 (SUV)");
 
   return (
-    <div className="bg-[#1f1f1f] p-6 rounded-2xl border border-[#333333] shadow-sm space-y-4">
+    <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-white tracking-tight">{t("overview.carAvailability")}</h3>
-        <button className="text-slate-400 hover:text-white transition-colors cursor-pointer">
+        <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{t("overview.carAvailability")}</h3>
+        <button className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>
@@ -20,11 +20,11 @@ export function CarAvailabilityWidget() {
       <div className="space-y-3">
         {/* Car Type Select */}
         <div className="relative">
-          <Car className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Car className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <select
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none font-medium transition-all cursor-pointer"
+            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] appearance-none font-medium transition-all cursor-pointer"
           >
             <option value="VinFast VF 8 (SUV)">VinFast VF 8 (SUV)</option>
             <option value="VinFast VF 9 (Full-Size)">VinFast VF 9 (Full-Size)</option>
@@ -37,21 +37,21 @@ export function CarAvailabilityWidget() {
 
         {/* Date Select */}
         <div className="relative">
-          <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             defaultValue="17 August 2028"
-            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none focus:ring-2 focus:ring-[#38bdf8] font-medium transition-all"
+            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] font-medium transition-all"
           />
         </div>
 
         {/* Time Select */}
         <div className="relative">
-          <Clock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Clock className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             defaultValue="10:00 AM"
-            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-[#2a2a2a] border border-[#3a3a3a] text-white outline-none focus:ring-2 focus:ring-[#38bdf8] font-medium transition-all"
+            className="w-full pl-10 pr-4 py-3 text-xs rounded-xl bg-slate-50 dark:bg-[#2a2a2a] border border-slate-200 dark:border-[#3a3a3a] text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-[#38bdf8] font-medium transition-all"
           />
         </div>
 
