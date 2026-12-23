@@ -35,7 +35,7 @@ export function AddBookingModal({ isOpen, onClose, onSuccess }: AddBookingModalP
           <h3 className="text-xl font-bold theme-text tracking-tight">Add New Booking</h3>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -146,7 +146,7 @@ export function AddBookingModal({ isOpen, onClose, onSuccess }: AddBookingModalP
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95"
+              className="inline-flex items-center gap-1.5 bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95"
             >
               <Check className="w-4 h-4" />
               <span>Create Booking</span>

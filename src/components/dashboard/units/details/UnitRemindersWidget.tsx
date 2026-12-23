@@ -35,7 +35,7 @@ export function UnitRemindersWidget() {
     <div className="theme-card p-6 rounded-2xl border shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold theme-text tracking-tight">Reminders</h3>
-        <Link href="/dashboard" className="text-xs font-bold text-slate-400 hover:text-[#00a8ff] transition-colors">
+        <Link href="/dashboard" className="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-[#00a8ff] transition-colors">
           View All
         </Link>
       </div>
@@ -54,7 +54,7 @@ export function UnitRemindersWidget() {
               style={{
                 backgroundColor: theme === "dark" ? "#0f172a" : "#ffffff",
               }}
-              className="w-7 h-7 rounded-full text-slate-500 dark:text-slate-400 flex items-center justify-center shrink-0 shadow-2xs"
+              className="w-7 h-7 rounded-full text-slate-600 dark:text-slate-400 dark:text-slate-400 flex items-center justify-center shrink-0 shadow-2xs"
             >
               <Info className="w-4 h-4" />
             </div>

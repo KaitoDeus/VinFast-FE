@@ -28,8 +28,8 @@ export function TrackingInfoBar({ vehicle }: TrackingInfoBarProps) {
             className={`inline-block px-3 py-[3px] rounded-md text-[11px] font-bold
               ${
                 vehicle.status === "On Trip"
-                  ? "bg-sky-950/80 text-sky-300 border border-sky-800/40"
-                  : "bg-rose-950/80 text-rose-300 border border-rose-800/40"
+                  ? "bg-sky-50 dark:bg-sky-950/80 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40"
+                  : "bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40"
               }`}
           >
             {vehicle.status}
@@ -39,7 +39,7 @@ export function TrackingInfoBar({ vehicle }: TrackingInfoBarProps) {
           onClick={() => router.push("/dashboard/messages")}
           className="w-full py-2.5 rounded-lg
             bg-slate-100 dark:bg-[#2a2a2a] border border-slate-300 dark:border-[#3a3a3a]
-            text-slate-200 text-[12px] font-medium
+            text-slate-700 dark:text-slate-200 text-[12px] font-medium
             hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors cursor-pointer
             flex items-center justify-center gap-2"
         >
@@ -56,11 +56,11 @@ export function TrackingInfoBar({ vehicle }: TrackingInfoBarProps) {
         <h4 className="text-[15px] font-bold text-slate-900 dark:text-white">{vehicle.carModel}</h4>
         <div className="w-full space-y-2 pt-1 border-t border-slate-200 dark:border-[#333333]">
           <div className="flex justify-between text-[12px] pt-2">
-            <span className="text-slate-400">{t("tracking.carType")}</span>
+            <span className="text-slate-600 dark:text-slate-400">{t("tracking.carType")}</span>
             <span className="font-semibold text-slate-900 dark:text-white uppercase">{vehicle.carType}</span>
           </div>
           <div className="flex justify-between text-[12px]">
-            <span className="text-slate-400">{t("tracking.carNumber")}</span>
+            <span className="text-slate-600 dark:text-slate-400">{t("tracking.carNumber")}</span>
             <span className="font-bold text-slate-900 dark:text-white">{vehicle.carNumber}</span>
           </div>
         </div>
@@ -92,7 +92,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex items-center justify-between text-[12px]">
-      <div className="flex items-center gap-1.5 text-slate-400">
+      <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
         {icon}
         <span>{label}</span>
       </div>

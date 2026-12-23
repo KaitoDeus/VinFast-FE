@@ -27,13 +27,13 @@ export function CalendarHeaderControls({
 
         <div className="flex items-center gap-1">
           <button
-            className="p-2 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-[#38bdf8] transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
+            className="p-2 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-sky-700 dark:text-[#38bdf8] transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
             title="Previous Week"
           >
             <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
           <button
-            className="p-2 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-[#38bdf8] transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
+            className="p-2 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-sky-700 dark:text-[#38bdf8] transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
             title="Next Week"
           >
             <ChevronRight className="w-4 h-4 stroke-[2.5]" />
@@ -54,7 +54,7 @@ export function CalendarHeaderControls({
           <button
             onClick={() => onFilterChange("All")}
             className={`px-3.5 py-1.5 rounded-full transition-all font-black cursor-pointer ${
-              selectedFilter === "All" ? "bg-[#ff3366] text-white shadow-md" : "text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              selectedFilter === "All" ? "bg-[#be123c] text-white shadow-md" : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.all")}
@@ -62,7 +62,7 @@ export function CalendarHeaderControls({
           <button
             onClick={() => onFilterChange("Pickup")}
             className={`px-3.5 py-1.5 rounded-full transition-all font-black cursor-pointer ${
-              selectedFilter === "Pickup" ? "bg-[#00a8ff] text-white shadow-md" : "text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              selectedFilter === "Pickup" ? "bg-[#00a8ff] text-white shadow-md" : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.pickup")}
@@ -70,7 +70,7 @@ export function CalendarHeaderControls({
           <button
             onClick={() => onFilterChange("Return")}
             className={`px-3.5 py-1.5 rounded-full transition-all font-black cursor-pointer ${
-              selectedFilter === "Return" ? "bg-[#f43f5e] text-white shadow-md" : "text-slate-300 hover:text-slate-900 dark:hover:text-white"
+              selectedFilter === "Return" ? "bg-[#f43f5e] text-white shadow-md" : "text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.return")}
@@ -83,7 +83,7 @@ export function CalendarHeaderControls({
             className="flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-full border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white transition-all shadow-2xs hover:bg-slate-200 dark:hover:bg-[#333333] cursor-pointer"
           >
             <span>{lang === "vi" ? "Tuần" : "Week"}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
           </button>
         </div>
       </div>

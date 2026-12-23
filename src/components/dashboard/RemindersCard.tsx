@@ -46,7 +46,7 @@ export function RemindersCard() {
 
             <div className="space-y-1">
               <p className="text-xs font-semibold text-slate-900 dark:text-white leading-snug">{item.title}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">{item.date}</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-medium">{item.date}</p>
             </div>
           </div>
         ))}

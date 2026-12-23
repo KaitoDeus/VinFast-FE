@@ -31,11 +31,11 @@ export function CashflowChart() {
           <div className="flex items-center gap-4 text-xs font-bold">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-1 rounded-full bg-[#38bdf8]"></span>
-              <span className="text-slate-200">{t("financials.income")}</span>
+              <span className="text-slate-700 dark:text-slate-200">{t("financials.income")}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-3 h-1 rounded-full bg-[#ff3366]"></span>
-              <span className="text-slate-200">{t("financials.expenses")}</span>
+              <span className="w-3 h-1 rounded-full bg-[#be123c]"></span>
+              <span className="text-slate-700 dark:text-slate-200">{t("financials.expenses")}</span>
             </div>
           </div>
         </div>
@@ -46,10 +46,10 @@ export function CashflowChart() {
             className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white text-xs font-extrabold shadow-2xs cursor-pointer"
           >
             <span>{t("overview.thisYear")}</span>
-            <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+            <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
           </div>
 
-          <button className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+          <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
             <MoreHorizontal className="w-5 h-5" />
           </button>
         </div>
@@ -58,7 +58,7 @@ export function CashflowChart() {
       {/* SVG Canvas Area */}
       <div className="relative w-full h-[220px] pt-4">
         {/* Y Axis Grid Labels */}
-        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-400 font-medium">
+        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-600 dark:text-slate-400 font-medium">
           <span>$24K</span>
           <span>$18K</span>
           <span>$12K</span>
@@ -101,7 +101,7 @@ export function CashflowChart() {
           </svg>
 
           {/* Month labels */}
-          <div className="flex justify-between text-[11px] text-slate-400 font-semibold pt-2 px-2">
+          <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 font-semibold pt-2 px-2">
             {months.map((m, idx) => (
               <button
                 key={m}

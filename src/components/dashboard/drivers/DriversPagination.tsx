@@ -34,7 +34,7 @@ export function DriversPagination() {
         <button className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-sky-50 hover:text-[#00a8ff] hover:border-sky-200 dark:hover:bg-slate-800 transition-all shadow-2xs">
           &lt; Prev
         </button>
-        <button className="w-8.5 h-8.5 rounded-xl bg-[#ff3366] text-white font-extrabold flex items-center justify-center shadow-md">
+        <button className="w-8.5 h-8.5 rounded-xl bg-[#be123c] text-white font-extrabold flex items-center justify-center shadow-md">
           1
         </button>
         <button className="w-8.5 h-8.5 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-sky-50 hover:text-[#00a8ff] hover:border-sky-200 dark:hover:bg-slate-800 transition-all flex items-center justify-center shadow-2xs font-bold">

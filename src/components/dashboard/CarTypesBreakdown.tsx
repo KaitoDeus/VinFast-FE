@@ -16,7 +16,7 @@ export function CarTypesBreakdown() {
     <div className="bg-white dark:bg-[#1f1f1f] p-6 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{t("overview.carTypes")}</h3>
-        <button className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
+        <button className="text-slate-600 dark:text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>

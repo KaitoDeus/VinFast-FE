@@ -15,7 +15,7 @@ export function BookingKpiCards() {
       trend: "+2.97%",
       isPositive: true,
       icon: CircleDollarSign,
-      iconBg: "bg-sky-950/60 text-sky-400 border border-sky-800/40",
+      iconBg: "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/40",
       sparklineColor: "#00a8ff",
       sparklinePath: "M0 25 C30 15, 60 22, 90 8 C120 18, 150 5, 180 2",
     },
@@ -26,7 +26,7 @@ export function BookingKpiCards() {
       trend: "+1.72%",
       isPositive: true,
       icon: Calendar,
-      iconBg: "bg-amber-950/60 text-amber-400 border border-amber-800/40",
+      iconBg: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40",
       sparklineColor: "#f59e0b",
       sparklinePath: "M0 22 C30 25, 60 10, 90 18 C120 8, 150 12, 180 4",
     },
@@ -37,7 +37,7 @@ export function BookingKpiCards() {
       trend: "-4.02%",
       isPositive: false,
       icon: AlertCircle,
-      iconBg: "bg-rose-950/60 text-rose-400 border border-rose-800/40",
+      iconBg: "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40",
       sparklineColor: "#ff3366",
       sparklinePath: "M0 5 C30 12, 60 8, 90 20 C120 15, 150 25, 180 28",
     },
@@ -48,7 +48,7 @@ export function BookingKpiCards() {
       trend: "+3.15%",
       isPositive: true,
       icon: CheckCircle2,
-      iconBg: "bg-emerald-950/60 text-emerald-400 border border-emerald-800/40",
+      iconBg: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40",
       sparklineColor: "#10b981",
       sparklinePath: "M0 28 C30 20, 60 15, 90 10 C120 12, 150 6, 180 3",
     },
@@ -66,7 +66,7 @@ export function BookingKpiCards() {
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border ${card.iconBg}`}>
                 <card.icon className="w-4 h-4" />
               </div>
-              <p className="text-xs text-slate-400 font-semibold">{card.title}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold">{card.title}</p>
             </div>
 
             <div>
@@ -75,13 +75,13 @@ export function BookingKpiCards() {
                 <span
                   className={`inline-flex items-center text-[11px] font-bold px-1.5 py-0.5 rounded ${
                     card.isPositive
-                      ? "bg-cyan-950/60 text-cyan-400 border border-cyan-800/40"
-                      : "bg-rose-950/60 text-rose-400 border border-rose-800/40"
+                      ? "bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-400 border border-cyan-200 dark:border-cyan-800/40"
+                      : "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40"
                   }`}
                 >
                   {card.isPositive ? "↑" : "↓"} {card.trend}
                 </span>
-                <span className="text-[11px] text-slate-400">{card.subtext}</span>
+                <span className="text-[11px] text-slate-600 dark:text-slate-400">{card.subtext}</span>
               </div>
             </div>
           </div>

@@ -40,7 +40,7 @@ export function PaymentsTable({
     return (
       <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
         <p className="text-sm font-bold text-slate-900 dark:text-white">No invoices found</p>
-        <p className="text-xs text-slate-400">Try adjusting your search query or status filter.</p>
+        <p className="text-xs text-slate-600 dark:text-slate-400">Try adjusting your search query or status filter.</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export function PaymentsTable({
           <button
             onClick={() => setViewMode("cards")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.cards")}
@@ -62,7 +62,7 @@ export function PaymentsTable({
           <button
             onClick={() => setViewMode("table")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.table")}
@@ -90,10 +90,10 @@ export function PaymentsTable({
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                   payment.status === "Completed"
-                    ? "bg-emerald-950 text-emerald-300 border border-emerald-800/40"
+                    ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40"
                     : payment.status === "Awaiting"
-                    ? "bg-sky-950 text-sky-300 border border-sky-800/40"
-                    : "bg-rose-950 text-rose-300 border border-rose-800/40"
+                    ? "bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40"
+                    : "bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40"
                 }`}
               >
                 {payment.status}
@@ -102,13 +102,13 @@ export function PaymentsTable({
 
             <div className="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-200 dark:border-[#333333]">
               <div>
-                <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
                   <User className="w-3 h-3" /> {t("bookings.client")}
                 </span>
                 <p className="font-bold text-slate-900 dark:text-white truncate">{payment.clientName}</p>
               </div>
               <div>
-                <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
                   <Car className="w-3 h-3" /> {t("bookings.car")}
                 </span>
                 <p className="font-bold text-slate-900 dark:text-white truncate">{payment.carModel}</p>
@@ -117,13 +117,13 @@ export function PaymentsTable({
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
               <div>
-                <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
                   <Calendar className="w-3 h-3" /> {t("financials.dueDate")}
                 </span>
-                <p className="text-slate-300 font-medium">{payment.dueDate}</p>
+                <p className="text-slate-700 dark:text-slate-300 font-medium">{payment.dueDate}</p>
               </div>
               <div className="text-right">
-                <span className="text-slate-400 text-[11px] flex items-center justify-end gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center justify-end gap-1">
                   <DollarSign className="w-3 h-3" /> {t("financials.amount")}
                 </span>
                 <p className="font-black text-slate-900 dark:text-white text-sm">${payment.amount}</p>
@@ -139,7 +139,7 @@ export function PaymentsTable({
               </button>
               <button
                 onClick={() => onDeletePayment(payment.id)}
-                className="px-3 py-1.5 rounded-lg bg-rose-950/40 text-rose-400 border border-rose-900/40 text-xs font-semibold hover:bg-rose-900/60 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 text-xs font-semibold hover:bg-rose-900/60 transition-colors"
               >
                 {t("common.delete")}
               </button>
@@ -151,9 +151,9 @@ export function PaymentsTable({
       {/* ─── 2. FULL HORIZONTAL SCROLL TABLE (Desktop & Mobile if viewMode === "table") ─── */}
       <div className={`${viewMode === "table" ? "block" : "hidden sm:block"}`}>
         {/* Swipe hint on mobile */}
-        <div className="sm:hidden flex items-center justify-between py-2 text-[11px] text-slate-400">
+        <div className="sm:hidden flex items-center justify-between py-2 text-[11px] text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1">
-            <ArrowRightLeft className="w-3 h-3 text-[#38bdf8]" />
+            <ArrowRightLeft className="w-3 h-3 text-sky-700 dark:text-[#38bdf8]" />
             {t("common.swipeHint")}
           </span>
         </div>
@@ -161,7 +161,7 @@ export function PaymentsTable({
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-300 font-black uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-700 dark:text-slate-300 font-black uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4 w-10 text-center">
                   <input
                     type="checkbox"
@@ -216,7 +216,7 @@ export function PaymentsTable({
                 <th className="py-3.5 px-4 text-center">{t("common.action")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
               {payments.map((payment) => {
                 const isSelected = selectedIds.includes(payment.id);
 
@@ -244,31 +244,31 @@ export function PaymentsTable({
                     <td className="py-3.5 px-4 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
                       {payment.carModel}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 font-bold whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-bold whitespace-nowrap">
                       ${payment.ratePerDay}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {payment.rentalPeriodDays} {payment.rentalPeriodDays > 1 ? "Days" : "Day"}
                     </td>
                     <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold whitespace-nowrap">
                       ${payment.amount}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {payment.dueDate}
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
                       {payment.status === "Completed" && (
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40">
                           Completed
                         </span>
                       )}
                       {payment.status === "Awaiting" && (
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-950 text-sky-300 border border-sky-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40">
                           Awaiting
                         </span>
                       )}
                       {payment.status === "Overdue" && (
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-950 text-rose-300 border border-rose-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/40">
                           Overdue
                         </span>
                       )}
@@ -283,7 +283,7 @@ export function PaymentsTable({
                         </button>
                         <button
                           onClick={() => onDeletePayment(payment.id)}
-                          className="px-3 py-1 rounded-lg bg-rose-950/40 text-rose-400 border border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
                         >
                           {t("common.delete")}
                         </button>

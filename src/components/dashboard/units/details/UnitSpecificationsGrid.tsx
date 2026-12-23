@@ -62,13 +62,13 @@ export function UnitSpecificationsGrid({ unit }: UnitSpecificationsGridProps) {
             className="bg-slate-50 dark:bg-[#262626] p-3.5 rounded-2xl border border-slate-200 dark:border-[#333333] shadow-2xs flex items-center gap-3.5 transition-all hover:border-slate-300 dark:hover:border-[#444444]"
           >
             <div
-              className="w-10 h-10 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#1f1f1f] text-[#38bdf8] flex items-center justify-center shrink-0 shadow-2xs"
+              className="w-10 h-10 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-white dark:bg-[#1f1f1f] text-sky-700 dark:text-[#38bdf8] flex items-center justify-center shrink-0 shadow-2xs"
             >
               <item.icon className="w-5 h-5" />
             </div>
 
             <div className="space-y-0.5 min-w-0">
-              <p className="text-[11px] text-slate-400 font-medium uppercase tracking-wider">{item.title}</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium uppercase tracking-wider">{item.title}</p>
               <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{item.value}</p>
             </div>
           </div>

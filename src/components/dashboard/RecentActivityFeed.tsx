@@ -60,7 +60,7 @@ export function RecentActivityFeed() {
             </div>
             <div className="space-y-0.5">
               <p className="theme-text font-medium leading-snug">{act.text}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">{act.time}</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400">{act.time}</p>
             </div>
           </div>
         ))}
@@ -77,7 +77,7 @@ export function RecentActivityFeed() {
             </div>
             <div className="space-y-0.5">
               <p className="theme-text font-medium leading-snug">{act.text}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">{act.time}</p>
+              <p className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400">{act.time}</p>
             </div>
           </div>
         ))}

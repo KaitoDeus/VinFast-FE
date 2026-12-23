@@ -21,7 +21,7 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
         <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{t("calendar.scheduleDetail")}</h3>
         <button
           onClick={onClose}
-          className="p-1.5 rounded-xl text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:bg-[#2a2a2a] transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:bg-[#2a2a2a] transition-colors cursor-pointer"
           title="Close Panel"
         >
           <X className="w-5 h-5" />
@@ -30,7 +30,7 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
 
       {/* Agenda Header */}
       <div className="space-y-1">
-        <span className="text-xs font-semibold text-slate-400 block">{t("calendar.agenda")}</span>
+        <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 block">{t("calendar.agenda")}</span>
         <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
           {lang === "vi"
             ? `${event.type === "Pickup" ? "Nhận xe" : "Trả xe"} lúc ${event.timeSlot}`
@@ -40,7 +40,7 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
 
       {/* Client Info Card */}
       <div className="space-y-3">
-        <span className="text-xs font-bold text-slate-400 block uppercase tracking-wider">{t("calendar.clientInfo")}</span>
+        <span className="text-xs font-bold text-slate-600 dark:text-slate-400 block uppercase tracking-wider">{t("calendar.clientInfo")}</span>
         
         <div className="bg-slate-50 dark:bg-[#262626] p-4 rounded-2xl border border-slate-200 dark:border-[#333333] space-y-4 shadow-2xs">
           {/* Avatar & Name */}
@@ -60,21 +60,21 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
           {/* Key Details List */}
           <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("bookings.driver")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("bookings.driver")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{event.driverName}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("calendar.startDate")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("calendar.startDate")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{event.startDate}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("calendar.endDate")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("calendar.endDate")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{event.endDate}</span>
             </div>
             {event.notes && (
               <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-[#333333]">
-                <span className="text-slate-400 font-medium block">{t("calendar.notes")}</span>
-                <p className="text-slate-300 font-medium text-[11px] leading-relaxed">
+                <span className="text-slate-600 dark:text-slate-400 font-medium block">{t("calendar.notes")}</span>
+                <p className="text-slate-700 dark:text-slate-300 font-medium text-[11px] leading-relaxed">
                   {event.notes}
                 </p>
               </div>
@@ -85,7 +85,7 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
 
       {/* Car Info Card */}
       <div className="space-y-3">
-        <span className="text-xs font-bold text-slate-400 block uppercase tracking-wider">{t("calendar.carInfo")}</span>
+        <span className="text-xs font-bold text-slate-600 dark:text-slate-400 block uppercase tracking-wider">{t("calendar.carInfo")}</span>
 
         <div className="bg-slate-50 dark:bg-[#262626] p-4 rounded-2xl border border-slate-200 dark:border-[#333333] space-y-4 shadow-2xs">
           {/* Car Image Preview */}
@@ -104,15 +104,15 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
           {/* Car Specs List */}
           <div className="space-y-2.5 pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("tracking.carType")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("tracking.carType")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{event.carType}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("tracking.carNumber")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("tracking.carNumber")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{event.carNumber}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-400 font-medium">{t("common.transmission")}</span>
+              <span className="text-slate-600 dark:text-slate-400 font-medium">{t("common.transmission")}</span>
               <span className="text-slate-900 dark:text-white font-bold">{t("common.automatic")}</span>
             </div>
           </div>

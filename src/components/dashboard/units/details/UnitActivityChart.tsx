@@ -46,11 +46,11 @@ export function UnitActivityChart() {
         <div className="ml-8 h-full flex flex-col justify-between">
           <svg className="w-full h-[140px] overflow-visible" viewBox="0 0 500 140" preserveAspectRatio="none">
             {/* Horizontal Grid lines */}
-            <line x1="0" y1="0" x2="500" y2="0" stroke="currentColor" className="text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
-            <line x1="0" y1="35" x2="500" y2="35" stroke="currentColor" className="text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
-            <line x1="0" y1="70" x2="500" y2="70" stroke="currentColor" className="text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
-            <line x1="0" y1="105" x2="500" y2="105" stroke="currentColor" className="text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
-            <line x1="0" y1="140" x2="500" y2="140" stroke="currentColor" className="text-slate-200 dark:text-slate-800" />
+            <line x1="0" y1="0" x2="500" y2="0" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
+            <line x1="0" y1="35" x2="500" y2="35" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
+            <line x1="0" y1="70" x2="500" y2="70" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
+            <line x1="0" y1="105" x2="500" y2="105" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-slate-800" strokeDasharray="3 3" />
+            <line x1="0" y1="140" x2="500" y2="140" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-slate-800" />
 
             {/* Gradient Fill under path */}
             <defs>
@@ -83,7 +83,7 @@ export function UnitActivityChart() {
 
           {/* Active Tooltip Callout matching mockup */}
           <div className="absolute left-[42%] top-[30px] -translate-x-1/2 bg-slate-900/90 text-white rounded-xl px-2.5 py-1 text-center shadow-lg z-20 border border-slate-700 pointer-events-none">
-            <p className="text-[11px] text-slate-300 font-medium">Traveled on March 2028</p>
+            <p className="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Traveled on March 2028</p>
             <p className="text-xs font-extrabold text-slate-900 dark:text-white">65 Km</p>
           </div>
 

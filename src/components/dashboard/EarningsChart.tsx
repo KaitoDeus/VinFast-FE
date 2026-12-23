@@ -22,7 +22,7 @@ export function EarningsChart() {
       {/* SVG Interactive Smooth Line Chart */}
       <div className="relative w-full h-[220px] pt-4">
         {/* Y Axis Labels */}
-        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-medium">
           <span>600 tr</span>
           <span>450 tr</span>
           <span>300 tr</span>
@@ -34,11 +34,11 @@ export function EarningsChart() {
         <div className="ml-10 h-full flex flex-col justify-between">
           <svg className="w-full h-[180px] overflow-visible" viewBox="0 0 700 180" preserveAspectRatio="none">
             {/* Horizontal Grid lines */}
-            <line x1="0" y1="0" x2="700" y2="0" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="45" x2="700" y2="45" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="90" x2="700" y2="90" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="135" x2="700" y2="135" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
-            <line x1="0" y1="180" x2="700" y2="180" stroke="currentColor" className="text-slate-200 dark:text-[#333333]" />
+            <line x1="0" y1="0" x2="700" y2="0" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="45" x2="700" y2="45" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="90" x2="700" y2="90" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="135" x2="700" y2="135" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#333333]" strokeDasharray="4 4" />
+            <line x1="0" y1="180" x2="700" y2="180" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#333333]" />
 
             {/* Gradient Fill under path */}
             <defs>
@@ -68,12 +68,12 @@ export function EarningsChart() {
 
           {/* Active Tooltip Callout */}
           <div className="absolute left-[40%] top-[8px] -translate-x-1/2 bg-slate-900 text-white rounded-xl px-3 py-1 text-center shadow-xl z-20 border border-slate-700 pointer-events-none">
-            <p className="text-[11px] text-slate-300 font-medium">Apr 2028</p>
+            <p className="text-[11px] text-slate-700 dark:text-slate-300 font-medium">Apr 2028</p>
             <p className="text-sm font-extrabold">460 tr ₫</p>
           </div>
 
           {/* X Axis Month Labels */}
-          <div className="flex justify-between text-[11px] text-slate-500 dark:text-slate-400 font-semibold pt-2">
+          <div className="flex justify-between text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-semibold pt-2">
             <span>Jan</span>
             <span>Feb</span>
             <span>Mar</span>

@@ -14,7 +14,7 @@ export function ChatMessagesList({ thread }: ChatMessagesListProps) {
     <div className="flex-1 p-6 space-y-5 overflow-y-auto bg-white dark:bg-[#1f1f1f]">
       {/* Date Divider Pill */}
       <div className="flex items-center justify-center my-2">
-        <span className="px-4 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-[#2a2a2a] text-slate-300">
+        <span className="px-4 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300">
           Today
         </span>
       </div>
@@ -68,9 +68,9 @@ export function ChatMessagesList({ thread }: ChatMessagesListProps) {
               )}
 
               {/* Timestamp & Status */}
-              <div className="flex items-center gap-1 text-[11px] font-medium text-slate-400 px-1">
+              <div className="flex items-center gap-1 text-[11px] font-medium text-slate-600 dark:text-slate-400 px-1">
                 <span>{msg.timestamp}</span>
-                {!isClient && <CheckCheck className="w-3.5 h-3.5 text-slate-400" />}
+                {!isClient && <CheckCheck className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />}
               </div>
             </div>
           </div>

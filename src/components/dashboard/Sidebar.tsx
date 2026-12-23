@@ -106,10 +106,10 @@ export function Sidebar() {
   };
 
   const activeClass = isDark
-    ? "bg-[#2a2a2a] text-[#38bdf8] border-[#38bdf8]/40 font-bold"
+    ? "bg-[#2a2a2a] text-sky-700 dark:text-[#38bdf8] border-[#38bdf8]/40 font-bold"
     : "bg-sky-50 text-sky-700 border-sky-200 font-bold";
   const idleClass = isDark
-    ? "border-transparent text-slate-300 hover:bg-[#2a2a2a] hover:text-white"
+    ? "border-transparent text-slate-700 dark:text-slate-300 hover:bg-[#2a2a2a] hover:text-white"
     : "border-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900";
 
   return (
@@ -145,7 +145,7 @@ export function Sidebar() {
             <button
               onClick={closeMobileSidebar}
               className={`p-1.5 rounded-xl lg:hidden cursor-pointer ${
-                isDark ? "text-slate-400 hover:text-white hover:bg-[#2a2a2a]" : "text-slate-500 hover:bg-slate-100"
+                isDark ? "text-slate-600 dark:text-slate-400 hover:text-white hover:bg-[#2a2a2a]" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100"
               }`}
               title="Close Menu"
             >
@@ -236,7 +236,7 @@ export function Sidebar() {
             onClick={handleLogout}
             className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
               isDark
-                ? "text-slate-300 hover:bg-rose-950/30 hover:text-rose-400"
+                ? "text-slate-700 dark:text-slate-300 hover:bg-rose-950/30 hover:text-rose-400"
                 : "text-slate-600 hover:bg-rose-50 hover:text-rose-600"
             }`}
           >

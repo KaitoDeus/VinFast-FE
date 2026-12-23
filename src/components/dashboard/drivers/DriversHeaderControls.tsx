@@ -26,7 +26,7 @@ export function DriversHeaderControls({
       <div className="flex items-center gap-3 w-full sm:w-auto">
         {/* Search Input */}
         <div className="relative flex-1 sm:w-[280px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t("drivers.searchPlaceholder")}
@@ -48,14 +48,14 @@ export function DriversHeaderControls({
             <option value="Sick Leave">Sick Leave</option>
             <option value="Half-Day Leave">Half-Day Leave</option>
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
 
       {/* Add Driver Red CTA Button */}
       <button
         onClick={onAddDriverClick}
-        className="inline-flex items-center gap-1.5 bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
+        className="inline-flex items-center gap-1.5 bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
       >
         <Plus className="w-4 h-4" />
         <span>{t("drivers.addDriver")}</span>

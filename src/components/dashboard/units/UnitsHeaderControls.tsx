@@ -33,7 +33,7 @@ export function UnitsHeaderControls({
     <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
       {/* Search Bar */}
       <div className="relative flex-1 w-full lg:max-w-[320px]">
-        <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           placeholder={t("units.search")}
@@ -58,7 +58,7 @@ export function UnitsHeaderControls({
             <option value="Compact">Compact</option>
             <option value="E-Scooter">E-Scooter</option>
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
         {/* Status Dropdown Filter */}
@@ -73,7 +73,7 @@ export function UnitsHeaderControls({
             <option value="Maintenance">Maintenance</option>
             <option value="Unavailable">Unavailable</option>
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
 
         {/* View Mode Toggle Buttons */}
@@ -84,8 +84,8 @@ export function UnitsHeaderControls({
             onClick={() => onViewModeChange("list")}
             className={`p-2 rounded-xl transition-all border cursor-pointer ${
               viewMode === "list"
-                ? "bg-white dark:bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
-                : "border-transparent text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-white dark:bg-[#1f1f1f] text-sky-700 dark:text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
+                : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="List View"
           >
@@ -95,8 +95,8 @@ export function UnitsHeaderControls({
             onClick={() => onViewModeChange("grid")}
             className={`p-2 rounded-xl transition-all border cursor-pointer ${
               viewMode === "grid"
-                ? "bg-white dark:bg-[#1f1f1f] text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
-                : "border-transparent text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-white dark:bg-[#1f1f1f] text-sky-700 dark:text-[#38bdf8] border-[#38bdf8]/40 shadow-sm font-bold"
+                : "border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
             title="Grid View"
           >
@@ -107,7 +107,7 @@ export function UnitsHeaderControls({
         {/* Add Unit Red CTA Button */}
         <button
           onClick={onAddUnitClick}
-          className="inline-flex items-center gap-1.5 bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold text-xs px-4.5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-1.5 bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold text-xs px-4.5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{t("units.addUnit")}</span>

@@ -30,7 +30,7 @@ export function TrackingSidebarList({
       {/* ─── Search bar ─── */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
           <input
             type="text"
             placeholder={t("tracking.searchPlaceholder")}
@@ -45,7 +45,7 @@ export function TrackingSidebarList({
         </div>
         <button
           className="p-2.5 rounded-lg border border-slate-300 dark:border-[#3a3a3a]
-            bg-slate-100 dark:bg-[#2a2a2a] text-slate-300
+            bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300
             hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors cursor-pointer"
           title="Filter"
         >
@@ -75,8 +75,8 @@ export function TrackingSidebarList({
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[13px] font-bold text-slate-900 dark:text-white truncate">{v.carModel}</h4>
-                  <p className="text-[11px] text-slate-400 truncate">{v.clientName}</p>
-                  <p className="text-[11px] text-slate-500 font-mono font-bold mt-0.5">{v.carNumber}</p>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 truncate">{v.clientName}</p>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 font-mono font-bold mt-0.5">{v.carNumber}</p>
                 </div>
               </div>
 
@@ -84,13 +84,13 @@ export function TrackingSidebarList({
                 <span
                   className={`inline-block px-2 py-0.5 rounded text-[11px] font-bold ${
                     v.status === "On Trip"
-                      ? "bg-sky-950 text-sky-400 border border-sky-800/40"
-                      : "bg-rose-950 text-rose-400 border border-rose-800/40"
+                      ? "bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-400 border border-sky-200 dark:border-sky-800/40"
+                      : "bg-rose-50 dark:bg-rose-950 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-800/40"
                   }`}
                 >
                   {v.status}
                 </span>
-                <p className="text-[11px] font-bold text-slate-300 mt-1">{v.totalDistance}</p>
+                <p className="text-[11px] font-bold text-slate-700 dark:text-slate-300 mt-1">{v.totalDistance}</p>
               </div>
             </button>
           );
@@ -100,7 +100,7 @@ export function TrackingSidebarList({
       {/* ─── Add Car CTA ─── */}
       <button
         onClick={onAddCarClick}
-        className="w-full py-3 rounded-xl bg-[#ff3366] hover:bg-[#e02654] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+        className="w-full py-3 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98"
       >
         <Plus className="w-4 h-4" />
         <span>{t("tracking.addVehicle")}</span>

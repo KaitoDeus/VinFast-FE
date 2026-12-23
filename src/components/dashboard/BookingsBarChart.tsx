@@ -37,7 +37,7 @@ export function BookingsBarChart() {
       {/* SVG Bar Chart Container */}
       <div className="relative w-full h-[200px] pt-4">
         {/* Y Axis Grid Values */}
-        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+        <div className="absolute left-0 top-0 bottom-6 flex flex-col justify-between text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-medium">
           <span>1.2K</span>
           <span>900</span>
           <span>600</span>
@@ -62,7 +62,7 @@ export function BookingsBarChart() {
                     : "bg-slate-200 dark:bg-[#2a2a2a] hover:bg-[#00a8ff]"
                 }`}
               />
-              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold mt-2 absolute -bottom-5">
+              <span className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-semibold mt-2 absolute -bottom-5">
                 {item.month}
               </span>
             </div>

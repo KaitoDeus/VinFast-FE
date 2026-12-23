@@ -26,7 +26,7 @@ export function PaymentsHeaderControls({
       <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
         {/* Search Input */}
         <div className="relative flex-1 sm:w-[260px]">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t("financials.searchInvoice")}
@@ -40,9 +40,9 @@ export function PaymentsHeaderControls({
         <div
           className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-900 dark:text-white text-xs font-extrabold shadow-2xs cursor-pointer"
         >
-          <Calendar className="w-3.5 h-3.5 text-[#38bdf8]" />
+          <Calendar className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
           <span>1 Aug - 20 Aug 2028</span>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
         </div>
 
         {/* Status Filter Dropdown */}
@@ -57,14 +57,14 @@ export function PaymentsHeaderControls({
             <option value="Awaiting">Awaiting</option>
             <option value="Overdue">Overdue</option>
           </select>
-          <ChevronDown className="w-3.5 h-3.5 text-[#38bdf8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         </div>
       </div>
 
       {/* Create Invoice Red CTA Button */}
       <button
         onClick={onCreateInvoiceClick}
-        className="inline-flex items-center gap-1.5 bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
+        className="inline-flex items-center gap-1.5 bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
       >
         <Plus className="w-4 h-4" />
         <span>{t("financials.createInvoice")}</span>

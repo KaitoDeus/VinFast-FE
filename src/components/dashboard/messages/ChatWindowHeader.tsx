@@ -21,7 +21,7 @@ export function ChatWindowHeader({ thread, onBack }: ChatWindowHeaderProps) {
         {onBack && (
           <button
             onClick={onBack}
-            className="p-1.5 rounded-xl text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-[#2a2a2a] transition-colors lg:hidden cursor-pointer shrink-0"
+            className="p-1.5 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:bg-[#2a2a2a] transition-colors lg:hidden cursor-pointer shrink-0"
             title="Back to conversations"
           >
             <ArrowLeft className="w-5 h-5" />
@@ -45,14 +45,14 @@ export function ChatWindowHeader({ thread, onBack }: ChatWindowHeaderProps) {
           <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white tracking-tight truncate max-w-[140px] sm:max-w-none">
             {thread.clientName}
           </h4>
-          <span className="text-[11px] sm:text-[11px] font-normal text-slate-400 block leading-none">
+          <span className="text-[11px] sm:text-[11px] font-normal text-slate-600 dark:text-slate-400 block leading-none">
             {thread.isOnline ? t("messages.online") : t("messages.offline")}
           </span>
         </div>
       </div>
 
       {/* Action Icons */}
-      <div className="flex items-center gap-0.5 sm:gap-1 text-slate-400">
+      <div className="flex items-center gap-0.5 sm:gap-1 text-slate-600 dark:text-slate-400">
         <button
           className="p-1.5 sm:p-2 rounded-xl hover:bg-slate-100 dark:bg-[#2a2a2a] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
           title="Phone Call"

@@ -40,7 +40,7 @@ export function ClientsTable({
     return (
       <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
         <p className="text-sm font-bold text-slate-900 dark:text-white">No clients found</p>
-        <p className="text-xs text-slate-400">Try adjusting your search query.</p>
+        <p className="text-xs text-slate-600 dark:text-slate-400">Try adjusting your search query.</p>
       </div>
     );
   }
@@ -64,49 +64,49 @@ export function ClientsTable({
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{lang === "vi" ? "Mã KH" : "Client ID"}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{t("bookings.client")}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>Email</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{lang === "vi" ? "Số điện thoại" : "Phone"}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{lang === "vi" ? "Căn cước / Hộ chiếu" : "Residence Card"}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{lang === "vi" ? "Giấy phép lái xe" : "Driver License"}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4">
                 <div className="flex items-center gap-1.5 cursor-pointer">
                   <span>{lang === "vi" ? "Điểm tích lũy" : "Points"}</span>
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#38bdf8]" />
+                  <ArrowUpDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
                 </div>
               </th>
               <th className="py-3.5 px-4 text-center">{t("common.action")}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
+          <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
             {clients.map((client) => {
               const isSelected = selectedIds.includes(client.id);
 
@@ -142,20 +142,20 @@ export function ClientsTable({
                       <span className="font-semibold text-slate-900 dark:text-white">{client.name}</span>
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                  <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                     {client.email}
                   </td>
-                  <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                  <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                     {client.phone}
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <button className="flex items-center gap-1.5 text-xs text-sky-400 font-semibold hover:underline">
+                    <button className="flex items-center gap-1.5 text-xs text-sky-700 dark:text-sky-400 font-semibold hover:underline">
                       <FileText className="w-3.5 h-3.5" />
                       <span>{client.residenceCard}</span>
                     </button>
                   </td>
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <button className="flex items-center gap-1.5 text-xs text-sky-400 font-semibold hover:underline">
+                    <button className="flex items-center gap-1.5 text-xs text-sky-700 dark:text-sky-400 font-semibold hover:underline">
                       <FileText className="w-3.5 h-3.5" />
                       <span>{client.driverLicense}</span>
                     </button>
@@ -173,7 +173,7 @@ export function ClientsTable({
                       </button>
                       <button
                         onClick={() => onDeleteClient(client.id)}
-                        className="px-3 py-1 rounded-lg bg-rose-950/40 text-rose-400 border border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
+                        className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
                       >
                         {t("common.delete")}
                       </button>

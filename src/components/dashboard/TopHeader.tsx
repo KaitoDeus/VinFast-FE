@@ -92,7 +92,7 @@ export function TopHeader() {
   };
 
   const btnSurface = isDark
-    ? "border-[#333333] bg-[#2a2a2a] text-slate-300 hover:text-white hover:bg-[#333333]"
+    ? "border-[#333333] bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:text-white hover:bg-[#333333]"
     : "border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100";
 
   return (
@@ -124,7 +124,7 @@ export function TopHeader() {
       {/* Right Action Icons & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         <div className="relative hidden md:block">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t("header.search")}
@@ -143,7 +143,7 @@ export function TopHeader() {
           title={isDark ? "Chuyển sang Light Mode" : "Chuyển sang Dark Mode"}
           aria-label="Toggle theme"
         >
-          {isDark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
+          {isDark ? <Sun className="w-4 h-4 text-amber-700 dark:text-amber-400" /> : <Moon className="w-4 h-4 text-slate-700" />}
         </button>
 
         {/* Notification Bell */}
@@ -190,13 +190,13 @@ export function TopHeader() {
               </span>
               <p
                 className={`text-[11px] leading-none ${
-                  isDark ? "text-slate-400" : "text-slate-600"
+                  isDark ? "text-slate-600 dark:text-slate-400" : "text-slate-600"
                 }`}
               >
                 {displayRole}
               </p>
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 hidden sm:block" />
           </button>
 
           {userMenuOpen && (
@@ -226,7 +226,7 @@ export function TopHeader() {
                     >
                       {displayName}
                     </h5>
-                    <p className="text-[10px] text-slate-400 truncate">{displayEmail}</p>
+                    <p className="text-[10px] text-slate-600 dark:text-slate-400 truncate">{displayEmail}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 text-[10px] text-emerald-500 font-semibold pt-1">
@@ -241,11 +241,11 @@ export function TopHeader() {
                   onClick={() => setUserMenuOpen(false)}
                   className={`flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-xl transition-colors ${
                     isDark
-                      ? "text-slate-300 hover:text-white hover:bg-[#333333]"
+                      ? "text-slate-700 dark:text-slate-300 hover:text-white hover:bg-[#333333]"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
-                  <User className="w-4 h-4 text-slate-400" />
+                  <User className="w-4 h-4 text-slate-600 dark:text-slate-400" />
                   <span>{t("profile.overview")}</span>
                 </Link>
                 <Link
@@ -253,11 +253,11 @@ export function TopHeader() {
                   onClick={() => setUserMenuOpen(false)}
                   className={`flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-xl transition-colors ${
                     isDark
-                      ? "text-slate-300 hover:text-white hover:bg-[#333333]"
+                      ? "text-slate-700 dark:text-slate-300 hover:text-white hover:bg-[#333333]"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
-                  <Settings className="w-4 h-4 text-slate-400" />
+                  <Settings className="w-4 h-4 text-slate-600 dark:text-slate-400" />
                   <span>{lang === "vi" ? "Quản lý bảo hành" : "Warranty Center"}</span>
                 </Link>
                 <div className={`h-px my-1 ${isDark ? "bg-[#3a3a3a]" : "bg-slate-200"}`} />
@@ -265,7 +265,7 @@ export function TopHeader() {
                   onClick={handleLogout}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-bold rounded-xl transition-colors cursor-pointer text-left ${
                     isDark
-                      ? "text-rose-400 hover:text-rose-300 hover:bg-rose-950/40"
+                      ? "text-rose-700 dark:text-rose-400 hover:text-rose-300 hover:bg-rose-950/40"
                       : "text-rose-600 hover:bg-rose-50"
                   }`}
                 >

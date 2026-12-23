@@ -25,20 +25,20 @@ function statusStyle(status: ClaimStatus, isDark: boolean) {
     case "APPROVED":
     case "COMPLETED":
       return isDark
-        ? "bg-emerald-950/50 text-emerald-300 border-emerald-700/40"
+        ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-700/40"
         : "bg-emerald-50 text-emerald-700 border-emerald-200";
     case "REJECTED":
       return isDark
-        ? "bg-rose-950/50 text-rose-300 border-rose-700/40"
+        ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-700/40"
         : "bg-rose-50 text-rose-700 border-rose-200";
     case "SUBMITTED":
     case "UNDER_REVIEW":
       return isDark
-        ? "bg-amber-950/50 text-amber-300 border-amber-700/40"
+        ? "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-700/40"
         : "bg-amber-50 text-amber-700 border-amber-200";
     default:
       return isDark
-        ? "bg-sky-950/50 text-sky-300 border-sky-700/40"
+        ? "bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border-sky-700/40"
         : "bg-sky-50 text-sky-700 border-sky-200";
   }
 }
@@ -131,13 +131,13 @@ export default function WarrantyClaimsPage() {
     ? "bg-[#262626] border-[#333333]"
     : "bg-white border-slate-200";
   const textMain = isDark ? "text-white" : "text-slate-900";
-  const textSub = isDark ? "text-slate-400" : "text-slate-500";
+  const textSub = isDark ? "text-slate-600 dark:text-slate-400" : "text-slate-600 dark:text-slate-400";
 
   return (
     <div className="space-y-6">
       <div className={`rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${cardClass}`}>
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isDark ? "bg-sky-950/60 text-[#38bdf8]" : "bg-sky-50 text-sky-600"}`}>
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isDark ? "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-[#38bdf8]" : "bg-sky-50 text-sky-600"}`}>
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
@@ -151,7 +151,7 @@ export default function WarrantyClaimsPage() {
           onClick={() => void loadClaims()}
           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
             isDark
-              ? "border-[#3a3a3a] bg-[#2a2a2a] text-slate-200 hover:bg-[#333333]"
+              ? "border-[#3a3a3a] bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:bg-[#333333]"
               : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
           }`}
         >
@@ -171,10 +171,10 @@ export default function WarrantyClaimsPage() {
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 active
                   ? isDark
-                    ? "bg-[#38bdf8]/15 text-[#38bdf8] border-[#38bdf8]/40"
+                    ? "bg-[#38bdf8]/15 text-sky-700 dark:text-[#38bdf8] border-[#38bdf8]/40"
                     : "bg-sky-50 text-sky-700 border-sky-300"
                   : isDark
-                  ? "bg-[#262626] text-slate-400 border-[#333333] hover:text-white"
+                  ? "bg-[#262626] text-slate-600 dark:text-slate-400 border-[#333333] hover:text-white"
                   : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
@@ -185,7 +185,7 @@ export default function WarrantyClaimsPage() {
       </div>
 
       {error && (
-        <div className={`rounded-2xl border px-4 py-3 text-xs flex items-center gap-2 ${isDark ? "border-rose-700/40 bg-rose-950/40 text-rose-200" : "border-rose-200 bg-rose-50 text-rose-700"}`}>
+        <div className={`rounded-2xl border px-4 py-3 text-xs flex items-center gap-2 ${isDark ? "border-rose-700/40 bg-rose-50 dark:bg-rose-950/40 text-rose-200" : "border-rose-200 bg-rose-50 text-rose-700"}`}>
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -195,7 +195,7 @@ export default function WarrantyClaimsPage() {
       <div className={`rounded-2xl border overflow-hidden ${cardClass}`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className={isDark ? "bg-[#1f1f1f] text-slate-400 border-b border-[#333333]" : "bg-slate-50 text-slate-500 border-b border-slate-200"}>
+            <thead className={isDark ? "bg-[#1f1f1f] text-slate-600 dark:text-slate-400 border-b border-[#333333]" : "bg-slate-50 text-slate-600 dark:text-slate-400 border-b border-slate-200"}>
               <tr>
                 <th className="py-3 px-4 font-semibold">Mã claim</th>
                 <th className="py-3 px-4 font-semibold">Xe / VIN</th>

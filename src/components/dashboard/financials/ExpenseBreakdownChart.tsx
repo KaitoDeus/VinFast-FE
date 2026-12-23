@@ -8,7 +8,7 @@ export function ExpenseBreakdownChart() {
   const { lang, t } = useLanguage();
 
   const categories = [
-    { name: lang === "vi" ? "Bảo dưỡng xe" : "Vehicle Maintenance", percentage: "30%", amount: "$3,000", color: "bg-[#ff3366]" },
+    { name: lang === "vi" ? "Bảo dưỡng xe" : "Vehicle Maintenance", percentage: "30%", amount: "$3,000", color: "bg-[#be123c]" },
     { name: lang === "vi" ? "Lương nhân viên" : "Staff Salaries", percentage: "25%", amount: "$2,500", color: "bg-amber-400" },
     { name: lang === "vi" ? "Nhiên liệu & Điện" : "Fuel", percentage: "20%", amount: "$2,000", color: "bg-[#00a8ff]" },
     { name: lang === "vi" ? "Bảo hiểm xe" : "Insurance", percentage: "15%", amount: "$1,500", color: "bg-rose-400" },
@@ -21,7 +21,7 @@ export function ExpenseBreakdownChart() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h4 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">{t("financials.expenseBreakdown")}</h4>
-        <button className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+        <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>
@@ -48,7 +48,7 @@ export function ExpenseBreakdownChart() {
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
             <path
-              className="text-amber-400"
+              className="text-amber-700 dark:text-amber-400"
               strokeDasharray="25, 100"
               strokeDashoffset="-30"
               strokeWidth="4"
@@ -66,7 +66,7 @@ export function ExpenseBreakdownChart() {
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
             />
             <path
-              className="text-rose-400"
+              className="text-rose-700 dark:text-rose-400"
               strokeDasharray="15, 100"
               strokeDashoffset="-75"
               strokeWidth="4"
@@ -78,7 +78,7 @@ export function ExpenseBreakdownChart() {
 
           {/* Center Callout */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-[11px] text-slate-400 font-bold uppercase">{t("overview.totalStatus")}</span>
+            <span className="text-[11px] text-slate-600 dark:text-slate-400 font-bold uppercase">{t("overview.totalStatus")}</span>
             <span className="text-sm font-black text-slate-900 dark:text-white">$10,000</span>
           </div>
         </div>
@@ -90,10 +90,10 @@ export function ExpenseBreakdownChart() {
           <div key={c.name} className="flex items-center justify-between text-xs font-semibold">
             <div className="flex items-center gap-2">
               <span className={`w-2.5 h-2.5 rounded-sm ${c.color}`} />
-              <span className="text-slate-300">{c.name}</span>
+              <span className="text-slate-700 dark:text-slate-300">{c.name}</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-slate-400">{c.percentage}</span>
+              <span className="text-slate-600 dark:text-slate-400">{c.percentage}</span>
               <span className="font-bold text-slate-900 dark:text-white min-w-[50px] text-right">{c.amount}</span>
             </div>
           </div>

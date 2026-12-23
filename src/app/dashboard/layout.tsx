@@ -30,7 +30,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     return (
       <div
         className={`min-h-screen flex items-center justify-center ${
-          isDark ? "bg-[#1f1f1f] text-slate-300" : "bg-[#f4f6f9] text-slate-600"
+          isDark ? "bg-[#1f1f1f] text-slate-700 dark:text-slate-300" : "bg-[#f4f6f9] text-slate-600"
         }`}
       >
         <div className="flex items-center gap-3 text-sm font-medium">

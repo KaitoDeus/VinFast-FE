@@ -55,7 +55,7 @@ export function AddDriverModal({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-slate-500 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -137,7 +137,7 @@ export function AddDriverModal({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold shadow-md transition-all active:scale-95"
+              className="px-5 py-2 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold shadow-md transition-all active:scale-95"
             >
               {driverToEdit ? "Save Changes" : "Create Driver"}
             </button>

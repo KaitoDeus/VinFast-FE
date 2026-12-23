@@ -73,7 +73,7 @@ export function MetricCards() {
             >
               {card.isPositive ? "↑" : "↓"} {card.trend}
             </span>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">{card.subtext}</p>
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 mt-1">{card.subtext}</p>
           </div>
         </div>
       ))}

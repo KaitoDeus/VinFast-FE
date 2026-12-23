@@ -30,7 +30,7 @@ export function ChatSidebarList({
       {/* Search & Action Bar */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder={t("messages.searchPlaceholder")}
@@ -41,14 +41,14 @@ export function ChatSidebarList({
         </div>
 
         <button
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
+          className="p-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
           title="Filter"
         >
           <SlidersHorizontal className="w-4 h-4" />
         </button>
 
         <button
-          className="w-9 h-9 rounded-xl bg-[#ff3366] hover:bg-[#e02654] text-white flex items-center justify-center shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
+          className="w-9 h-9 rounded-xl bg-[#be123c] hover:bg-[#9f1239] text-white flex items-center justify-center shadow-md transition-all active:scale-95 shrink-0 cursor-pointer"
           title="New Message"
         >
           <Plus className="w-4 h-4" />
@@ -59,7 +59,7 @@ export function ChatSidebarList({
       <div className="space-y-4 max-h-[640px] overflow-y-auto pr-1">
         {/* Today Section */}
         <div className="space-y-2">
-          <span className="text-[11px] font-bold text-slate-400 px-1 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 px-1 uppercase tracking-wider">
             {t("messages.today")}
           </span>
           <div className="space-y-1">
@@ -93,17 +93,17 @@ export function ChatSidebarList({
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight truncate">
                         {thread.clientName}
                       </h4>
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
                         {thread.timestamp}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-300 truncate font-normal">
+                    <p className="text-[11px] text-slate-700 dark:text-slate-300 truncate font-normal">
                       {thread.lastMessage}
                     </p>
                   </div>
 
                   {thread.unreadCount && thread.unreadCount > 0 ? (
-                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-[#be123c] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
                       {thread.unreadCount}
                     </span>
                   ) : null}
@@ -115,7 +115,7 @@ export function ChatSidebarList({
 
         {/* Yesterday Section */}
         <div className="space-y-2">
-          <span className="text-[11px] font-bold text-slate-400 px-1 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 px-1 uppercase tracking-wider">
             {t("messages.yesterday")}
           </span>
           <div className="space-y-1">
@@ -149,17 +149,17 @@ export function ChatSidebarList({
                       <h4 className="text-xs font-bold text-slate-900 dark:text-white tracking-tight truncate">
                         {thread.clientName}
                       </h4>
-                      <span className="text-[11px] text-slate-400 font-medium">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-400 font-medium">
                         {thread.timestamp}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-300 truncate font-normal">
+                    <p className="text-[11px] text-slate-700 dark:text-slate-300 truncate font-normal">
                       {thread.lastMessage}
                     </p>
                   </div>
 
                   {thread.unreadCount && thread.unreadCount > 0 ? (
-                    <span className="w-4 h-4 rounded-full bg-[#ff3366] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                    <span className="w-4 h-4 rounded-full bg-[#be123c] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">
                       {thread.unreadCount}
                     </span>
                   ) : null}

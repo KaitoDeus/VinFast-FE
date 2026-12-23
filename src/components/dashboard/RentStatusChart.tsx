@@ -23,7 +23,7 @@ export function RentStatusChart() {
       <div className="relative flex items-center justify-center py-2">
         <svg className="w-[180px] h-[180px] -rotate-90 transform" viewBox="0 0 100 100">
           {/* Base Background Track */}
-          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" className="text-slate-200 dark:text-[#2a2a2a]" strokeWidth="14" />
+          <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" className="text-slate-700 dark:text-slate-200 dark:text-[#2a2a2a]" strokeWidth="14" />
           
           {/* Hired Arc (58%) -> stroke-dasharray = 58*2.387 = 138.4, gap = 238.7 */}
           <circle
@@ -67,7 +67,7 @@ export function RentStatusChart() {
 
         {/* Center Label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-          <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">{t("overview.totalStatus")}</span>
+          <span className="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-400 font-medium">{t("overview.totalStatus")}</span>
           <span className="text-xl font-extrabold text-slate-900 dark:text-white">100%</span>
         </div>
       </div>
@@ -87,7 +87,7 @@ export function RentStatusChart() {
 
         <div className="flex items-center justify-between text-xs">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#ff3366]" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#be123c]" />
             <span className="text-slate-600 dark:text-slate-300 font-medium">{t("overview.pending")}</span>
           </div>
           <div className="flex items-center gap-1 font-bold text-slate-900 dark:text-white">

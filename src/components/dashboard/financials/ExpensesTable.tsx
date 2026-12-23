@@ -45,7 +45,7 @@ export function ExpensesTable({
       case "Insurance":
         return "bg-rose-400";
       case "Office Supplies":
-        return "bg-[#ff3366]";
+        return "bg-[#be123c]";
       case "Staff Salaries":
         return "bg-amber-500";
       case "Marketing":
@@ -59,7 +59,7 @@ export function ExpensesTable({
     return (
       <div className="bg-white dark:bg-[#1f1f1f] p-12 rounded-2xl border border-slate-200 dark:border-[#333333] text-center space-y-2">
         <p className="text-sm font-bold text-slate-900 dark:text-white">No expense transactions found</p>
-        <p className="text-xs text-slate-400">Try adjusting your search query or status filter.</p>
+        <p className="text-xs text-slate-600 dark:text-slate-400">Try adjusting your search query or status filter.</p>
       </div>
     );
   }
@@ -73,7 +73,7 @@ export function ExpensesTable({
           <button
             onClick={() => setViewMode("cards")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              viewMode === "cards" ? "bg-[#1464f4] text-white" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.cards")}
@@ -81,7 +81,7 @@ export function ExpensesTable({
           <button
             onClick={() => setViewMode("table")}
             className={`px-2.5 py-1 text-[11px] font-bold rounded-lg transition-colors ${
-              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
+              viewMode === "table" ? "bg-[#1464f4] text-white" : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             }`}
           >
             {t("common.table")}
@@ -109,8 +109,8 @@ export function ExpensesTable({
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                   expense.status === "Completed"
-                    ? "bg-emerald-950 text-emerald-300 border border-emerald-800/40"
-                    : "bg-amber-950 text-amber-300 border border-amber-800/40"
+                    ? "bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40"
+                    : "bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40"
                 }`}
               >
                 {expense.status}
@@ -120,11 +120,11 @@ export function ExpensesTable({
             <div className="space-y-1 pt-1 border-t border-slate-200 dark:border-[#333333]">
               <p className="text-xs font-bold text-slate-900 dark:text-white leading-snug">{expense.name}</p>
               <div className="flex items-center justify-between text-[11px]">
-                <div className="flex items-center gap-1.5 font-semibold text-slate-200">
+                <div className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
                   <span className={`w-2 h-2 rounded-full ${getCategoryDotColor(expense.category)}`} />
                   <span>{expense.category}</span>
                 </div>
-                <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
                   <Package className="w-3 h-3" /> {t("financials.quantity")}: {expense.quantity}
                 </span>
               </div>
@@ -132,13 +132,13 @@ export function ExpensesTable({
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#333333] text-xs">
               <div>
-                <span className="text-slate-400 text-[11px] flex items-center gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center gap-1">
                   <Calendar className="w-3 h-3" /> {t("bookings.date")}
                 </span>
-                <p className="text-slate-300 font-medium">{expense.date}</p>
+                <p className="text-slate-700 dark:text-slate-300 font-medium">{expense.date}</p>
               </div>
               <div className="text-right">
-                <span className="text-slate-400 text-[11px] flex items-center justify-end gap-1">
+                <span className="text-slate-600 dark:text-slate-400 text-[11px] flex items-center justify-end gap-1">
                   <DollarSign className="w-3 h-3" /> {t("financials.amount")}
                 </span>
                 <p className="font-black text-slate-900 dark:text-white text-sm">${expense.amount.toLocaleString()}</p>
@@ -154,7 +154,7 @@ export function ExpensesTable({
               </button>
               <button
                 onClick={() => onDeleteExpense(expense.id)}
-                className="px-3 py-1.5 rounded-lg bg-rose-950/40 text-rose-400 border border-rose-900/40 text-xs font-semibold hover:bg-rose-900/60 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 text-xs font-semibold hover:bg-rose-900/60 transition-colors"
               >
                 {t("common.delete")}
               </button>
@@ -166,9 +166,9 @@ export function ExpensesTable({
       {/* ─── 2. FULL HORIZONTAL SCROLL TABLE (Desktop & Mobile if viewMode === "table") ─── */}
       <div className={`${viewMode === "table" ? "block" : "hidden sm:block"}`}>
         {/* Swipe hint on mobile */}
-        <div className="sm:hidden flex items-center justify-between py-2 text-[11px] text-slate-400">
+        <div className="sm:hidden flex items-center justify-between py-2 text-[11px] text-slate-600 dark:text-slate-400">
           <span className="flex items-center gap-1">
-            <ArrowRightLeft className="w-3 h-3 text-[#38bdf8]" />
+            <ArrowRightLeft className="w-3 h-3 text-sky-700 dark:text-[#38bdf8]" />
             {t("common.swipeHint")}
           </span>
         </div>
@@ -176,7 +176,7 @@ export function ExpensesTable({
         <div className="overflow-x-auto scrollbar-thin">
           <table className="w-full text-left text-xs border-collapse min-w-[700px]">
             <thead>
-              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-300 font-black uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#262626] text-slate-700 dark:text-slate-300 font-black uppercase tracking-wider text-[11px]">
                 <th className="py-3.5 px-4 w-10 text-center">
                   <input
                     type="checkbox"
@@ -225,7 +225,7 @@ export function ExpensesTable({
                 <th className="py-3.5 px-4 text-center">{t("common.action")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-200">
+            <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
               {expenses.map((expense) => {
                 const isSelected = selectedIds.includes(expense.id);
 
@@ -256,23 +256,23 @@ export function ExpensesTable({
                         <span>{expense.category}</span>
                       </div>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {expense.quantity}
                     </td>
                     <td className="py-3.5 px-4 font-black text-slate-900 dark:text-white whitespace-nowrap">
                       ${expense.amount.toLocaleString()}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-300 font-medium whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap">
                       {expense.date}
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
                       {expense.status === "Completed" && (
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-950 text-emerald-300 border border-emerald-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40">
                           Completed
                         </span>
                       )}
                       {expense.status === "Pending" && (
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-950 text-amber-300 border border-amber-800/40">
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/40">
                           Pending
                         </span>
                       )}
@@ -287,7 +287,7 @@ export function ExpensesTable({
                         </button>
                         <button
                           onClick={() => onDeleteExpense(expense.id)}
-                          className="px-3 py-1 rounded-lg bg-rose-950/40 text-rose-400 border border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-900/40 font-bold text-[11px] hover:bg-rose-900/60 transition-all shadow-sm cursor-pointer"
                         >
                           {t("common.delete")}
                         </button>
