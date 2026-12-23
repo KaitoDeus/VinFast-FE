@@ -161,10 +161,10 @@ export function BookingsTable() {
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#333333] scrollbar-thin">
-          <table className="w-full text-left text-xs min-w-[700px] border-collapse bg-[#1f1f1f]">
+        <div className="overflow-x-auto scrollbar-thin">
+          <table className="w-full text-left text-xs min-w-[700px] border-collapse">
             <thead>
-              <tr className="border-b border-[#333333] bg-[#262626] text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+              <tr className="border-b border-[#333333] text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
                 <th className="py-3 px-4">{t("bookings.id")}</th>
                 <th className="py-3 px-3">{t("bookings.date")}</th>
                 <th className="py-3 px-3">{t("bookings.client")}</th>
@@ -184,7 +184,7 @@ export function BookingsTable() {
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5">
                       <p className="text-white font-semibold">{item.carModel}</p>
-                      <span className="inline-block px-1.5 py-0.5 text-[9px] rounded bg-[#2a2a2a] text-slate-300 border border-[#3a3a3a] font-mono font-bold">
+                      <span className="inline-block px-1.5 py-0.5 text-[11px] rounded bg-[#2a2a2a] text-slate-200 border border-[#3a3a3a] font-mono font-bold">
                         {item.plateNumber}
                       </span>
                     </div>
@@ -192,21 +192,21 @@ export function BookingsTable() {
                   <td className="py-3.5 px-3 text-slate-300">{item.planDays}</td>
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5 text-[11px]">
-                      <p className="text-slate-300"><span className="text-slate-500">Start:</span> {item.startDate}</p>
-                      <p className="text-slate-300"><span className="text-slate-500">End:</span> {item.endDate}</p>
+                      <p className="text-slate-200"><span className="text-slate-400">Start:</span> {item.startDate}</p>
+                      <p className="text-slate-200"><span className="text-slate-400">End:</span> {item.endDate}</p>
                     </div>
                   </td>
                   <td className="py-3.5 px-3">
                     <div className="space-y-0.5">
                       <p className="text-white font-bold">{item.amount}</p>
-                      <p className={`text-[10px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"}`}>
+                      <p className={`text-[11px] font-bold ${item.paymentStatus === "Paid" ? "text-sky-400" : "text-rose-400"}`}>
                         {item.paymentStatus}
                       </p>
                     </div>
                   </td>
                   <td className="py-3.5 px-4 text-center">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         item.bookingStatus === "Returned"
                           ? "bg-slate-800 text-slate-200 border border-slate-700"
                           : item.bookingStatus === "Ongoing"

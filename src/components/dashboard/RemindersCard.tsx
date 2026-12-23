@@ -34,22 +34,19 @@ export function RemindersCard() {
         </button>
       </div>
 
-      <div className="space-y-3">
+      <div className="divide-y divide-[#333333]">
         {reminders.map((item, index) => (
           <div
             key={index}
-            className="p-4 rounded-2xl bg-[#262626] border border-[#333333] flex items-start gap-3.5 transition-all hover:border-[#444444]"
+            className="py-3.5 first:pt-1 last:pb-1 flex items-start gap-3.5"
           >
-            {/* Dark Circle Badge */}
-            <div
-              className="w-9 h-9 rounded-full bg-[#1f1f1f] text-[#ff3366] flex items-center justify-center shrink-0 mt-0.5 shadow-sm border border-[#333333]"
-            >
-              <AlertCircle className="w-5 h-5 stroke-[2.5]" />
+            <div className="w-9 h-9 rounded-full bg-[#2a2a2a] text-rose-400 flex items-center justify-center shrink-0 mt-0.5">
+              <AlertCircle className="w-4 h-4 stroke-[2.25]" />
             </div>
 
             <div className="space-y-1">
               <p className="text-xs font-semibold text-white leading-snug">{item.title}</p>
-              <p className="text-[11px] text-slate-400 font-medium pt-0.5">{item.date}</p>
+              <p className="text-[11px] text-slate-400 font-medium">{item.date}</p>
             </div>
           </div>
         ))}

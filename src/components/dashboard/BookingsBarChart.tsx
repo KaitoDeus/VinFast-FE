@@ -50,7 +50,7 @@ export function BookingsBarChart() {
           {monthsData.map((item) => (
             <div key={item.month} className="flex flex-col items-center flex-1 h-full justify-end relative group">
               {item.isPeak && (
-                <div className="absolute -top-7 bg-slate-900 text-white rounded-lg px-2 py-0.5 text-[10px] font-bold shadow-md z-10 animate-bounce border border-slate-700">
+                <div className="absolute -top-7 bg-slate-900 text-white rounded-lg px-2 py-0.5 text-[11px] font-bold shadow-md z-10 border border-slate-700">
                   {item.value}
                 </div>
               )}
@@ -62,7 +62,7 @@ export function BookingsBarChart() {
                     : "bg-[#2a2a2a] hover:bg-[#00a8ff]"
                 }`}
               />
-              <span className="text-[10px] text-slate-400 font-semibold mt-2 absolute -bottom-5">
+              <span className="text-[11px] text-slate-400 font-semibold mt-2 absolute -bottom-5">
                 {item.month}
               </span>
             </div>

@@ -51,7 +51,7 @@ export function RecentActivityFeed() {
 
       {/* Today Timeline */}
       <div className="space-y-3">
-        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Today</p>
+        <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Today</p>
 
         {activitiesToday.map((act, index) => (
           <div key={index} className="flex items-start gap-3 text-xs">
@@ -60,7 +60,7 @@ export function RecentActivityFeed() {
             </div>
             <div className="space-y-0.5">
               <p className="theme-text font-medium leading-snug">{act.text}</p>
-              <p className="text-[10px] theme-muted">{act.time}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{act.time}</p>
             </div>
           </div>
         ))}
@@ -68,7 +68,7 @@ export function RecentActivityFeed() {
 
       {/* Yesterday Timeline */}
       <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-800">
-        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Yesterday</p>
+        <p className="text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Yesterday</p>
 
         {activitiesYesterday.map((act, index) => (
           <div key={index} className="flex items-start gap-3 text-xs">
@@ -77,7 +77,7 @@ export function RecentActivityFeed() {
             </div>
             <div className="space-y-0.5">
               <p className="theme-text font-medium leading-snug">{act.text}</p>
-              <p className="text-[10px] theme-muted">{act.time}</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{act.time}</p>
             </div>
           </div>
         ))}

@@ -131,7 +131,7 @@ export function TopHeader() {
             className={`pl-9 pr-3 py-1.5 sm:py-2 text-xs sm:text-sm rounded-xl border outline-none focus:ring-2 focus:ring-[#38bdf8] w-[150px] lg:w-[230px] transition-all ${
               isDark
                 ? "bg-[#2a2a2a] border-[#3a3a3a] text-white placeholder:text-slate-400"
-                : "bg-slate-50 border-slate-200 text-slate-900 placeholder:text-slate-400"
+                : "bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-500"
             }`}
           />
         </div>
@@ -181,14 +181,20 @@ export function TopHeader() {
               {initials}
             </div>
             <div className="hidden xl:block text-left">
-              <h4
-                className={`text-xs sm:text-sm font-bold leading-tight ${
+              <span
+                className={`block text-xs sm:text-sm font-bold leading-tight ${
                   isDark ? "text-white" : "text-slate-900"
                 }`}
               >
                 {displayName}
-              </h4>
-              <p className="text-[11px] text-slate-400 leading-none">{displayRole}</p>
+              </span>
+              <p
+                className={`text-[11px] leading-none ${
+                  isDark ? "text-slate-400" : "text-slate-600"
+                }`}
+              >
+                {displayRole}
+              </p>
             </div>
             <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
           </button>

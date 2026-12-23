@@ -68,7 +68,7 @@ export function EarningsChart() {
 
           {/* Active Tooltip Callout */}
           <div className="absolute left-[40%] top-[8px] -translate-x-1/2 bg-slate-900 text-white rounded-xl px-3 py-1 text-center shadow-xl z-20 border border-slate-700 pointer-events-none">
-            <p className="text-[10px] text-slate-400 font-medium">Apr 2028</p>
+            <p className="text-[11px] text-slate-300 font-medium">Apr 2028</p>
             <p className="text-sm font-extrabold">$18,450</p>
           </div>
 

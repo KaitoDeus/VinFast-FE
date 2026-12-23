@@ -58,7 +58,7 @@ export function CarAvailabilityWidget() {
         {/* Action Button matching bright CTA in mockup */}
         <button
           onClick={() => alert("Vehicle is available for booking!")}
-          className="w-full bg-[#ff3366] hover:bg-[#e02654] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
+          className="w-full bg-[#be123c] hover:bg-[#9f1239] text-white font-extrabold text-sm py-3.5 rounded-xl shadow-md transition-all active:scale-[0.98] cursor-pointer"
         >
           {t("overview.checkAvailability")}
         </button>
