@@ -4,18 +4,22 @@ Cảm ơn bạn đã đóng góp cho `VinFast-FE` (`vinfast-fe`).
 
 ## 1. Quy trình Git
 - Branch chính: `main` (`https://github.com/KaitoDeus/VinFast-FE.git`).
-- Sử dụng Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`).
+- Commit độc lập với `VinFast-BE` theo Conventional Commits (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`).
 
 ## 2. Quy chuẩn Code Frontend
-- **Dark Mode Lock:** Toàn bộ `/dashboard/*` phải giữ Dark Mode (`#1f1f1f`, borders `#333333`), không thêm nút đổi theme ở `TopHeader`.
-- **Lean Next.js Pattern:** Tuân thủ [CLAUDE.md](CLAUDE.md), đặt types trong `src/types/` và data/API client trong `src/data/` hoặc `src/lib/api/`; không tạo thêm boilerplate `src/domain/`.
-- **TypeScript Strict:** Không dùng `any` tùy tiện, giữ `strict: true` sạch lỗi.
+- **Dual Theme & Accessibility:** Hỗ trợ cả **Dark Mode (`#1f1f1f`)** và **Light Mode (`#f4f6f9`)** trên `/` và `/dashboard/*`. Đảm bảo độ tương phản WCAG AA `>=4.5:1` và font chức năng `>=11px`.
+- **Modals:** Dùng `ConfirmModal` / `PromptModal` trong `src/components/dashboard/common/`, không dùng `window.alert`/`confirm`/`prompt`.
+- **Data & API Layer:** Tập trung REST trong `src/lib/api/` (JWT Bearer + `ApiResponse<T>`) và STOMP trong `src/lib/api/stomp.ts`. Không tạo lại `src/domain/` hay `mockDashboardData.ts`.
+- **RBAC:** Mọi link menu và nút hành động phải đồng bộ 1-1 với quyền của `VinFast-BE` (`0` lỗi `401/403/500` thụ động).
+- **TypeScript Strict:** Tránh `any`, giữ `strict: true` sạch lỗi.
 
 ## 3. Kiểm thử trước khi Push
-Bắt buộc chạy trước khi commit/push:
+CI (`.github/workflows/ci.yml`) kiểm tra TypeScript, Lint, Build và E2E. Chạy local trước khi push:
 ```powershell
 npx tsc --noEmit
 npm run lint
+npm run build
+npx playwright test --workers=1
 ```
 
-Khi thay đổi luồng trang hoặc tích hợp API mới, vui lòng cập nhật tương ứng [docs/SRS.md](docs/SRS.md) và [MEMORY.md](MEMORY.md).
+Khi thay đổi route hoặc luồng UI, vui lòng cập nhật tương ứng [docs/SRS.md](docs/SRS.md), [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), và [MEMORY.md](MEMORY.md).

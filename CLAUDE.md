@@ -1,26 +1,24 @@
-# VinFast - AI Agent Instructions
+# VinFast-FE - AI Agent Instructions
 
-This document provides mandatory project context, coding standards, and operational guidelines for all AI Coding Agents (Claude Code, Antigravity, Cursor, Windsurf, Copilot).
+Authoritative project context and verification standards for AI agents working in `VinFast-FE`.
 
----
+## Quick Reference Commands
+- **Dev Server:** `npm run dev`
+- **TypeScript Check:** `npx tsc --noEmit`
+- **ESLint:** `npm run lint`
+- **Production Build (Turbopack):** `npm run build`
+- **Playwright E2E:** `npx playwright test --workers=1`
 
-## 🚀 Quick Reference Commands
-
-- **Development Server**: `npm run dev`
-- **TypeScript Check**: `npx tsc --noEmit`
-- **Turbopack Build**: `npm run build`
-- **Lint Check**: `npm run lint`
-
----
-
-## 🎯 Key Architectural Directives
-
-1. **Dashboard Dual-Theme (`#1f1f1f` Dark + Light)**:
-   - `/dashboard/*` supports **Dark Mode (`#1f1f1f`, default)** and **Light Mode (`#f4f6f9`)** via `ThemeProvider` toggle in `TopHeader.tsx`.
-   - In Dark Mode, card backgrounds use `#1f1f1f` / `#262626` / `#2a2a2a` with borders `#333333`.
-2. **Landing Page Dual-Theme**:
-   - The root landing page (`/`) supports Light and Dark mode via `ThemeProvider` and bilingual VI/EN via `LanguageProvider`.
-3. **Lean Next.js Pattern**:
-   - Types are located in `src/types/`.
-   - Mock data & data access are located in `src/data/`.
-   - Avoid redundant OOP classes, DI containers, or repository boilerplate.
+## Key Architectural Directives
+1. **Dual Theme (`Dark #1f1f1f` + `Light #f4f6f9`):**
+   - Both `/` and `/dashboard/*` support Light and Dark Mode via `ThemeProvider`.
+   - Maintain WCAG AA contrast (`>=4.5:1`), `11px` functional font floor, and accessible `#be123c` primary CTA buttons.
+2. **Real API Integration:**
+   - All network calls go through `src/lib/api/` (JWT Bearer, `ApiResponse<T>` unwrap, expiry guard).
+   - Realtime updates use `@stomp/stompjs` (`src/lib/api/stomp.ts`).
+   - Do not re-create deleted `src/domain/`, `ServiceContainer.ts`, or `mockDashboardData.ts`.
+3. **UI Components & Dialogs:**
+   - Use `ConfirmModal` and `PromptModal` from `src/components/dashboard/common/` — zero `window.alert`/`confirm`/`prompt`.
+   - Keep `GlobalSearch` (`Ctrl+K`), `NotificationBell`, and `Sidebar` strictly role-gated across all 5 roles (`ADMIN`, `EVM_STAFF`, `SC_STAFF`, `SC_TECHNICIAN`, `CLIENT`).
+4. **Canonical Routes:**
+   - Auth lives at `/login`, `/register`, `/forgot-password` (with `/auth/*` redirects) and per-route `metadata` `<title>` layouts.
