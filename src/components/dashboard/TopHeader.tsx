@@ -7,10 +7,10 @@ import { useLanguage } from "@/components/language-provider";
 import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useSidebar } from "@/components/dashboard/SidebarContext";
+import { NotificationBell } from "@/components/dashboard/NotificationBell";
 import {
   Search,
   Settings,
-  Bell,
   Menu,
   LogOut,
   User,
@@ -159,17 +159,7 @@ export function TopHeader() {
         </button>
 
         {/* Notification Bell */}
-        <button
-          className={`p-1.5 sm:p-2.5 rounded-xl border transition-colors relative cursor-pointer flex items-center justify-center shrink-0 ${btnSurface}`}
-          title="Notifications"
-        >
-          <Bell className="w-4 h-4" />
-          <span
-            className={`w-2 h-2 rounded-full bg-rose-500 absolute top-1 right-1 sm:top-1.5 sm:right-1.5 ring-2 ${
-              isDark ? "ring-[#1f1f1f]" : "ring-white"
-            }`}
-          />
-        </button>
+        <NotificationBell />
 
         {/* Language Switcher */}
         <button
