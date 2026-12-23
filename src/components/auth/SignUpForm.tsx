@@ -193,14 +193,12 @@ export function SignUpForm() {
         <div className="w-full border-t border-[#333333]" />
       </div>
 
-      {/* Social Sign Up with Google */}
+      {/* Social Sign Up with Google (OAuth2 pending production credentials) */}
       <button
         type="button"
-        onClick={() => {
-          setIsLoading(true);
-          setTimeout(() => (window.location.href = "/dashboard"), 600);
-        }}
-        className="w-full py-3 px-4 rounded-2xl bg-[#262626] hover:bg-[#2e2e2e] border border-[#3a3a3a] text-white font-bold text-xs flex items-center justify-center gap-3 transition-all active:scale-[0.98] cursor-pointer shadow-xs"
+        disabled
+        title="Google OAuth2 chưa được cấu hình ở môi trường local"
+        className="w-full py-3 px-4 rounded-2xl bg-[#262626]/60 border border-[#3a3a3a] text-slate-400 font-bold text-xs flex items-center justify-center gap-3 cursor-not-allowed opacity-70"
       >
         <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
           <path

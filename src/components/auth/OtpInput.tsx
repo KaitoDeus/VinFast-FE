@@ -12,10 +12,7 @@ export function OtpInput({ value, onChange, length = 6 }: OtpInputProps) {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
-    // Auto-focus the first empty box
-    const firstEmptyIndex = value.findIndex((v) => !v);
-    const targetIndex = firstEmptyIndex === -1 ? 0 : firstEmptyIndex;
-    inputRefs.current[targetIndex]?.focus();
+    inputRefs.current[0]?.focus();
   }, []);
 
   const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {

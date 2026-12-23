@@ -8,8 +8,8 @@ import { useTheme } from "@/components/theme-provider";
 import { useAuth } from "@/components/providers/auth-provider";
 import { useSidebar } from "@/components/dashboard/SidebarContext";
 import { NotificationBell } from "@/components/dashboard/NotificationBell";
+import { GlobalSearch } from "@/components/dashboard/GlobalSearch";
 import {
-  Search,
   Settings,
   Menu,
   LogOut,
@@ -135,18 +135,7 @@ export function TopHeader() {
 
       {/* Right Action Icons & Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <div className="relative hidden md:block">
-          <Search className="w-4 h-4 text-slate-600 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            placeholder={t("header.search")}
-            className={`pl-9 pr-3 py-1.5 sm:py-2 text-xs sm:text-sm rounded-xl border outline-none focus:ring-2 focus:ring-[#38bdf8] w-[150px] lg:w-[230px] transition-all ${
-              isDark
-                ? "bg-[#2a2a2a] border-[#3a3a3a] text-white placeholder:text-slate-400"
-                : "bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-500"
-            }`}
-          />
-        </div>
+        <GlobalSearch />
 
         {/* Theme Switcher (Dark #1f1f1f <-> Light) */}
         <button
