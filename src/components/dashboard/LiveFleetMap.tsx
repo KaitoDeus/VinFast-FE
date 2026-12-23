@@ -9,6 +9,7 @@ interface LiveFleetMapProps {
   vehicles: TelemetryVehicleDto[];
   stations: ChargingStationDto[];
   selectedId: string;
+  trails?: Record<string, Array<[number, number]>>;
   onSelectVehicle: (id: string) => void;
 }
 
@@ -16,12 +17,14 @@ export default function LiveFleetMap({
   vehicles,
   stations,
   selectedId,
+  trails = {},
   onSelectVehicle,
 }: LiveFleetMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const vehicleLayerRef = useRef<L.LayerGroup | null>(null);
   const stationLayerRef = useRef<L.LayerGroup | null>(null);
+  const trailLayerRef = useRef<L.LayerGroup | null>(null);
   const hasFitRef = useRef(false);
 
   useEffect(() => {
@@ -35,6 +38,7 @@ export default function LiveFleetMap({
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19,
     }).addTo(map);
+    trailLayerRef.current = L.layerGroup().addTo(map);
     vehicleLayerRef.current = L.layerGroup().addTo(map);
     stationLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -42,6 +46,7 @@ export default function LiveFleetMap({
     return () => {
       map.remove();
       mapRef.current = null;
+      trailLayerRef.current = null;
       vehicleLayerRef.current = null;
       stationLayerRef.current = null;
       hasFitRef.current = false;
@@ -50,14 +55,27 @@ export default function LiveFleetMap({
 
   useEffect(() => {
     const map = mapRef.current;
+    const tLayer = trailLayerRef.current;
     const vLayer = vehicleLayerRef.current;
     const sLayer = stationLayerRef.current;
-    if (!map || !vLayer || !sLayer) return;
+    if (!map || !tLayer || !vLayer || !sLayer) return;
 
+    tLayer.clearLayers();
     vLayer.clearLayers();
     sLayer.clearLayers();
 
     const bounds: L.LatLngExpression[] = [];
+
+    for (const [id, points] of Object.entries(trails)) {
+      if (!points || points.length < 2) continue;
+      const isSelected = id === selectedId;
+      L.polyline(points, {
+        color: isSelected ? "#be123c" : "#1464f4",
+        weight: isSelected ? 4 : 2,
+        opacity: isSelected ? 0.85 : 0.45,
+        dashArray: isSelected ? "8 6" : "4 6",
+      }).addTo(tLayer);
+    }
 
     for (const s of stations) {
       if (!s.coordinates || s.coordinates.length < 2) continue;
@@ -114,7 +132,7 @@ export default function LiveFleetMap({
       map.fitBounds(L.latLngBounds(bounds), { padding: [40, 40], maxZoom: 13 });
       hasFitRef.current = true;
     }
-  }, [vehicles, stations, selectedId, onSelectVehicle]);
+  }, [vehicles, stations, selectedId, trails, onSelectVehicle]);
 
   useEffect(() => {
     const map = mapRef.current;
