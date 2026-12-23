@@ -1,6 +1,8 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { LanguageProvider, useLanguage } from "@/components/language-provider";
 
 interface AuthLayoutProps {
@@ -15,8 +17,16 @@ function AuthLayoutContent({ children }: { children: React.ReactNode }) {
       {/* Background ambient lighting */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-96 bg-gradient-to-b from-[#1464f4]/10 via-transparent to-transparent blur-3xl pointer-events-none" />
 
-      {/* Top Bar: Flag Language Switcher like Landing Page */}
-      <header className="w-full px-6 py-5 flex items-center justify-end z-10">
+      {/* Top Bar: Back to Home + Flag Language Switcher */}
+      <header className="w-full px-6 py-5 flex items-center justify-between z-10">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#333333] bg-[#1f1f1f] text-xs font-bold text-slate-200 hover:text-white hover:border-[#555555] hover:bg-[#262626] transition-all shadow-md active:scale-95"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>{lang === "vi" ? "Trang chủ" : "Home"}</span>
+        </Link>
+
         <button
           onClick={toggleLanguage}
           className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#333333] bg-[#1f1f1f] text-xs font-bold text-white hover:border-[#555555] hover:bg-[#262626] transition-all cursor-pointer shadow-md active:scale-95"
