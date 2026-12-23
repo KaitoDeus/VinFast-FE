@@ -28,5 +28,8 @@ jobs:
       - name: ESLint
         run: npm run lint
 
+      - name: Unit tests (Vitest)
+        run: npm test
+
       - name: Production build
         run: npm run build
