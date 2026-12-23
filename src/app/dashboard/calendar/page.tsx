@@ -152,7 +152,7 @@ export default function CalendarPage() {
               {lang === "vi" ? "Lịch biểu đội xe & Lịch hẹn bảo dưỡng" : "Fleet Calendar & Service Appointments"}
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {lang === "vi" ? "Lưu trữ bền vững trên PostgreSQL (calendar_events & appointments)" : "Persisted in PostgreSQL (calendar_events & appointments)"}
+              {lang === "vi" ? "Quản lý lịch giao xe, bảo dưỡng và lịch hẹn dịch vụ" : "Manage schedules, maintenance, and service appointments"}
             </p>
           </div>
         </div>

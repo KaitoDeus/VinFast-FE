@@ -117,7 +117,7 @@ export default function UnitsPage() {
           </div>
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Kho xe đa hãng (20 hãng / 12 phân khúc)" : "Fleet Units (20 Brands / 12 Categories)"}</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Đồng bộ trực tiếp với /api/v1/vehicles" : "Live sync with /api/v1/vehicles"}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Quản lý danh sách và tình trạng kỹ thuật đội xe" : "Manage fleet inventory and technical status"}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">

@@ -72,8 +72,8 @@ export function DashboardOverviewClient() {
       if (failures.length === 3) {
         setError(
           lang === "vi"
-            ? "Không thể kết nối máy chủ VinFast-BE (http://localhost:8080). Vui lòng kiểm tra backend và thử lại."
-            : "Cannot reach VinFast-BE (http://localhost:8080). Please verify the backend and retry."
+            ? "Không thể kết nối máy chủ. Vui lòng thử lại sau."
+            : "Cannot reach the server. Please try again later."
         );
       }
     } catch (err) {
@@ -135,7 +135,7 @@ export function DashboardOverviewClient() {
     {
       title: lang === "vi" ? "Đơn đặt xe" : "Bookings",
       value: String(bookings.length),
-      sub: lang === "vi" ? "Từ PostgreSQL" : "Live from DB",
+      sub: lang === "vi" ? "Dữ liệu thực tế" : "Live data",
       icon: Calendar,
       tone: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-400 dark:border-sky-800/40",
     },
@@ -176,7 +176,7 @@ export function DashboardOverviewClient() {
             {lang === "vi" ? "Tổng quan vận hành trực tiếp" : "Live Operations Overview"}
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            {lang === "vi" ? "Dữ liệu đồng bộ thời gian thực từ VinFast-BE (VNĐ)" : "Real-time data synced from VinFast-BE (VND)"}
+            {lang === "vi" ? "Dữ liệu đồng bộ thời gian thực (VNĐ)" : "Real-time synced data (VND)"}
           </p>
         </div>
         <button

@@ -92,7 +92,7 @@ export default function SettingsPage() {
               {lang === "vi" ? "Hồ sơ cá nhân" : "Profile Information"}
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {lang === "vi" ? "Cập nhật họ tên, số điện thoại và ảnh đại diện (PUT /api/v1/auth/me)" : "Update your display name, phone, and avatar"}
+              {lang === "vi" ? "Cập nhật họ tên, số điện thoại và ảnh đại diện" : "Update your display name, phone, and avatar"}
             </p>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function SettingsPage() {
               {lang === "vi" ? "Đổi mật khẩu" : "Change Password"}
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {lang === "vi" ? "Xác thực mật khẩu hiện tại trước khi cập nhật (POST /api/v1/auth/me/password)" : "Verify your current password before changing"}
+              {lang === "vi" ? "Xác thực mật khẩu hiện tại trước khi cập nhật" : "Verify your current password before changing"}
             </p>
           </div>
         </div>

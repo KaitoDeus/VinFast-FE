@@ -121,7 +121,7 @@ export default function ReportsPage() {
               {lang === "vi" ? "Trung tâm Báo cáo & Xuất dữ liệu" : "Reports & Export Center"}
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              {lang === "vi" ? "Tổng hợp từ /api/v1/reports, hỗ trợ CSV UTF-8 BOM (mở chuẩn Excel) & In / Lưu PDF" : "Live report data with Excel-ready UTF-8 CSV and Print/PDF export"}
+              {lang === "vi" ? "Xuất báo cáo tổng hợp định dạng CSV (Excel) và In / Lưu PDF" : "Export summary reports in Excel-ready CSV and Print / PDF"}
             </p>
           </div>
         </div>

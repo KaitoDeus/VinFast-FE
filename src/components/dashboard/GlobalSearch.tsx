@@ -298,7 +298,7 @@ export function GlobalSearch() {
 
               {searching && (
                 <p className="px-3 py-2 text-xs text-slate-600 dark:text-slate-400">
-                  {lang === "vi" ? "Đang tìm dữ liệu từ backend..." : "Searching backend..."}
+                  {lang === "vi" ? "Đang tìm kiếm dữ liệu..." : "Searching..."}
                 </p>
               )}
 

@@ -63,7 +63,7 @@ export default function ClientsPage() {
           </div>
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Khách hàng" : "Clients"}</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Dữ liệu thực từ /api/v1/clients" : "Live data from /api/v1/clients"}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Quản lý hồ sơ khách hàng và thông tin liên hệ" : "Manage customer profiles and contact details"}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">

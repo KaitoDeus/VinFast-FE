@@ -81,8 +81,8 @@ function SandboxCheckoutContent() {
           <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5 text-amber-700 dark:text-amber-400" />
           <p>
             {lang === "vi"
-              ? "Chế độ Sandbox cục bộ (chưa cấu hình Merchant Key thật cho VNPay / MoMo / Stripe). Xác nhận ở đây sẽ ký HMAC-SHA512 nội bộ và cập nhật trạng thái thật trong PostgreSQL."
-              : "Local Sandbox Mode (no live merchant keys configured). Actions below execute an HMAC-SHA512 verified settlement inside PostgreSQL."}
+              ? "Chế độ thanh toán thử nghiệm (Sandbox). Xác nhận sẽ cập nhật trạng thái đơn hàng và hóa đơn."
+              : "Sandbox checkout mode. Confirming will update the order and invoice status."}
           </p>
         </div>
 
@@ -127,7 +127,7 @@ function SandboxCheckoutContent() {
               </div>
               {txn.signatureValid !== undefined && txn.signatureValid !== null && (
                 <div className="flex justify-between">
-                  <span className="text-slate-600 dark:text-slate-400">HMAC-SHA512</span>
+                  <span className="text-slate-600 dark:text-slate-400">{lang === "vi" ? "Xác thực chữ ký" : "Signature check"}</span>
                   <span className="font-bold text-emerald-700 dark:text-emerald-400">{txn.signatureValid ? "VALID" : "INVALID"}</span>
                 </div>
               )}

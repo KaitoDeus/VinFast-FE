@@ -136,7 +136,7 @@ export default function TrackingPage() {
           <div>
             <h2 className="text-base font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Định vị GPS & Trạm sạc V-GREEN" : "Live GPS & V-GREEN Stations"}</h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-              {wsLive ? <><Wifi className="w-3.5 h-3.5 text-emerald-600" /> STOMP /topic/telemetry/fleet Live</> : <><WifiOff className="w-3.5 h-3.5" /> REST Snapshot (STOMP listening)</>}
+              {wsLive ? <><Wifi className="w-3.5 h-3.5 text-emerald-600" /> {lang === "vi" ? "Đang kết nối trực tuyến" : "Live tracking"}</> : <><WifiOff className="w-3.5 h-3.5" /> {lang === "vi" ? "Chế độ đồng bộ định kỳ" : "Snapshot mode"}</>}
             </p>
           </div>
         </div>

@@ -57,7 +57,7 @@ export default function AdminAiInsightsPage() {
           <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-[#38bdf8] flex items-center justify-center"><Sparkles className="w-5 h-5" /></div>
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">{lang === "vi" ? "Phân tích & Dự báo AI" : "AI Insights & Forecasting"}</h2>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Tính toán trực tiếp từ số lượng xe thật trong PostgreSQL (không còn hardcode 1000)." : "Computed from real vehicle counts in PostgreSQL."}</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{lang === "vi" ? "Phân tích rủi ro dựa trên dữ liệu vận hành đội xe thực tế." : "Risk analysis based on real fleet operational data."}</p>
           </div>
         </div>
         <button type="button" onClick={() => void loadData()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-[#3a3a3a] bg-slate-50 dark:bg-[#2a2a2a] text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"><RefreshCw className="w-3.5 h-3.5" /></button>
