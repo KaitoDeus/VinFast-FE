@@ -32,3 +32,26 @@ export function safeAvatar(url?: string | null, fallbackName?: string): string {
   const label = encodeURIComponent(fallbackName || "VF");
   return `https://ui-avatars.com/api/?name=${label}&background=1464f4&color=ffffff&bold=true`;
 }
+
+export function resolveCarImage(
+  url?: string | null,
+  brand?: string | null,
+  model?: string | null
+): string {
+  if (url) {
+    const cleaned = url.trim();
+    if (cleaned === "/cars/vf7.png") return "/cars/vf7.jpg";
+    if (cleaned === "/cars/vf8.png") return "/cars/vf8.jpg";
+    if (cleaned === "/cars/vf9.png") return "/cars/vf9.jpg";
+    if (cleaned.startsWith("/cars/") || cleaned.startsWith("/section/") || cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
+      return cleaned;
+    }
+  }
+  const hint = `${brand || ""} ${model || ""}`.toLowerCase();
+  if (hint.includes("vf9") || hint.includes("vf 9")) return "/cars/vf9.jpg";
+  if (hint.includes("vf7") || hint.includes("vf 7")) return "/cars/vf7.jpg";
+  if (hint.includes("model 3")) return "/cars/tesla-model-3.jpg";
+  if (hint.includes("model y")) return "/cars/tesla-model-y.jpg";
+  if (hint.includes("ioniq 5") || hint.includes("ioniq5")) return "/cars/hyundai-ioniq-5.jpg";
+  return "/cars/vf8.jpg";
+}

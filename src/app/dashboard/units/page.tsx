@@ -5,13 +5,13 @@ import Link from "next/link";
 import { Plus, RefreshCw, Search, Trash2, X, Car } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { VehicleDto } from "@/lib/api/types";
-import { extractArray, formatVND } from "@/lib/format";
+import { extractArray, formatVND, resolveCarImage } from "@/lib/format";
 import { CAR_BRAND_CATALOG, CAR_CATEGORIES } from "@/data/carCatalog";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
-const FALLBACK_CAR_IMG = "/section/sec1.png";
+const FALLBACK_CAR_IMG = "/cars/vf8.jpg";
 
 export default function UnitsPage() {
   const { lang } = useLanguage();
@@ -78,6 +78,7 @@ export default function UnitsPage() {
         dailyPrice: Number(form.dailyPrice || 0),
         rangeKm: Number(form.rangeKm || 450),
         batteryFuelPercent: Number(form.batteryFuelPercent || 90),
+        heroImageUrl: resolveCarImage(null, form.brand, form.modelName),
         fleetStatus: "AVAILABLE",
       });
       setModalOpen(false);
@@ -139,8 +140,19 @@ export default function UnitsPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {units.map((u) => (
             <div key={u.id} className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-hidden flex flex-col">
-              <div className="h-40 bg-slate-100 dark:bg-[#262626] flex items-center justify-center p-4">
-                <img src={u.image || u.heroImageUrl || FALLBACK_CAR_IMG} alt={u.modelName || u.model || u.vin} className="max-h-full max-w-full object-contain" />
+              <div className="h-44 bg-slate-100 dark:bg-[#262626] overflow-hidden relative">
+                <img
+                  src={resolveCarImage(u.image || u.heroImageUrl, u.brand || u.make, u.modelName || u.model)}
+                  alt={u.modelName || u.model || u.vin}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.fallback) {
+                      img.dataset.fallback = "1";
+                      img.src = FALLBACK_CAR_IMG;
+                    }
+                  }}
+                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                />
               </div>
               <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                 <div>

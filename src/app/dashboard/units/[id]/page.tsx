@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Sparkles, BatteryCharging, Gauge, Shield } from "lucide-react";
 import { api } from "@/lib/api/client";
 import { PredictionResultDto, VehicleDto } from "@/lib/api/types";
-import { extractArray, formatVND } from "@/lib/format";
+import { extractArray, formatVND, resolveCarImage } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
@@ -71,8 +71,19 @@ export default function UnitDetailsPage({ params }: { params: Promise<{ id: stri
       {unit && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl p-6 space-y-5">
-            <div className="h-56 bg-slate-100 dark:bg-[#262626] rounded-xl flex items-center justify-center p-6">
-              <img src={unit.image || unit.heroImageUrl || "/section/sec1.png"} alt={unit.modelName || unit.model || unit.vin} className="max-h-full object-contain" />
+            <div className="h-64 bg-slate-100 dark:bg-[#262626] rounded-xl overflow-hidden">
+              <img
+                src={resolveCarImage(unit.image || unit.heroImageUrl, unit.brand || unit.make, unit.modelName || unit.model)}
+                alt={unit.modelName || unit.model || unit.vin}
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.dataset.fallback) {
+                    img.dataset.fallback = "1";
+                    img.src = "/cars/vf8.jpg";
+                  }
+                }}
+                className="w-full h-full object-cover"
+              />
             </div>
             <div>
               <p className="text-xs font-bold text-sky-700 dark:text-[#38bdf8]">{unit.brand || unit.make} • {unit.carType || "SUV"}</p>
