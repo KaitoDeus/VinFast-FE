@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mulish } from "next/font/google";
 import { AnalyticsScripts } from "@/components/analytics/AnalyticsScripts";
 import { AuthProvider } from "@/components/providers/auth-provider";
+import { PwaRegister } from "@/components/providers/PwaRegister";
 import "./globals.css";
 
 const mulish = Mulish({
@@ -126,6 +127,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AnalyticsScripts />
+        <PwaRegister />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
