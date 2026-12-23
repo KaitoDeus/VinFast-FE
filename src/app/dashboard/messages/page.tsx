@@ -55,13 +55,12 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Main 2-Column Chat Layout matching Wheelzie mockup with Mobile Responsive toggling */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Conversations Sidebar (~4 cols) - Hidden on mobile when chat is active */}
+    <div className="w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch h-[calc(100vh-160px)] min-h-[520px] max-h-[820px]">
+        {/* Left Conversations Sidebar */}
         <div
-          className={`lg:col-span-4 ${
-            showMobileChat ? "hidden lg:block" : "block"
+          className={`lg:col-span-4 min-h-0 flex flex-col overflow-hidden ${
+            showMobileChat ? "hidden lg:flex" : "flex"
           }`}
         >
           <ChatSidebarList
@@ -73,10 +72,10 @@ export default function MessagesPage() {
           />
         </div>
 
-        {/* Right Active Chat Window Card (~8 cols) - Full width on mobile when active */}
+        {/* Right Active Chat Window */}
         <div
-          className={`lg:col-span-8 bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-xs flex flex-col h-[640px] sm:h-[700px] justify-between overflow-hidden ${
-            showMobileChat ? "block" : "hidden lg:flex"
+          className={`lg:col-span-8 min-h-0 bg-white dark:bg-[#1f1f1f] rounded-2xl border border-slate-200 dark:border-[#333333] shadow-xs flex flex-col justify-between overflow-hidden ${
+            showMobileChat ? "flex" : "hidden lg:flex"
           }`}
         >
           {selectedThread ? (
@@ -90,7 +89,9 @@ export default function MessagesPage() {
             </>
           ) : (
             <div className="flex items-center justify-center h-full p-12 text-center">
-              <p className="text-sm font-bold text-slate-900 dark:text-white">Select a conversation to start messaging</p>
+              <p className="text-sm font-bold text-slate-900 dark:text-white">
+                Select a conversation to start messaging
+              </p>
             </div>
           )}
         </div>

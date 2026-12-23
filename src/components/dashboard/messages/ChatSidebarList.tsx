@@ -26,7 +26,7 @@ export function ChatSidebarList({
   const yesterdayThreads = threads.filter((t) => t.timeGroup === "Yesterday");
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col h-full min-h-0 gap-3">
       {/* Search & Action Bar */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
@@ -41,7 +41,7 @@ export function ChatSidebarList({
         </div>
 
         <button
-          className="p-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
+          className="p-2.5 rounded-xl border border-slate-300 dark:border-[#3a3a3a] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-[#333333] transition-colors shadow-2xs cursor-pointer"
           title="Filter"
         >
           <SlidersHorizontal className="w-4 h-4" />
@@ -56,7 +56,7 @@ export function ChatSidebarList({
       </div>
 
       {/* Conversations List */}
-      <div className="space-y-4 max-h-[640px] overflow-y-auto pr-1">
+      <div className="flex-1 min-h-0 space-y-4 overflow-y-auto pr-1">
         {/* Today Section */}
         <div className="space-y-2">
           <span className="text-[11px] font-bold text-slate-600 dark:text-slate-400 px-1 uppercase tracking-wider">
@@ -72,7 +72,7 @@ export function ChatSidebarList({
                   className={`w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all cursor-pointer border ${
                     isSelected
                       ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
-                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626]"
+                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:hover:bg-[#262626]"
                   }`}
                 >
                   <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-700">
@@ -128,7 +128,7 @@ export function ChatSidebarList({
                   className={`w-full text-left p-3 rounded-2xl flex items-center gap-3 transition-all cursor-pointer border ${
                     isSelected
                       ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/40 shadow-sm"
-                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626]"
+                      : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:hover:bg-[#262626]"
                   }`}
                 >
                   <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0 border border-neutral-700">

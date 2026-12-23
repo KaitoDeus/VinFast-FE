@@ -49,7 +49,7 @@ export function CashflowChart() {
             <ChevronDown className="w-3.5 h-3.5 text-sky-700 dark:text-[#38bdf8]" />
           </div>
 
-          <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+          <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
             <MoreHorizontal className="w-5 h-5" />
           </button>
         </div>

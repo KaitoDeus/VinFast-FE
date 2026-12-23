@@ -21,7 +21,7 @@ export function ExpenseBreakdownChart() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <h4 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">{t("financials.expenseBreakdown")}</h4>
-        <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+        <button className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </div>

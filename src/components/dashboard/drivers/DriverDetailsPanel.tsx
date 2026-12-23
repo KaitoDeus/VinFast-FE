@@ -63,7 +63,7 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
         <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{t("drivers.driverDetails")}</h3>
         <button
           onClick={() => onEditClick(driver)}
-          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
+          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
         >
           <MoreHorizontal className="w-5 h-5" />
         </button>
@@ -136,11 +136,11 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
         <div className="flex items-center justify-between">
           <h5 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">{lang === "vi" ? "Lịch làm việc" : "Duty Calendar"}</h5>
           <div className="flex items-center gap-1">
-            <button className="p-1 rounded-lg hover:bg-slate-100 dark:bg-[#2a2a2a] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+            <button className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
               <ChevronLeft className="w-4 h-4" />
             </button>
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{lang === "vi" ? "Tháng 8, 2028" : currentMonth}</span>
-            <button className="p-1 rounded-lg hover:bg-slate-100 dark:bg-[#2a2a2a] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer">
+            <button className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-[#2a2a2a] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer">
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
@@ -166,7 +166,7 @@ export function DriverDetailsPanel({ driver, onEditClick }: DriverDetailsPanelPr
                   isActive
                     ? "bg-[#be123c] text-white font-bold shadow-xs"
                     : d.current
-                    ? "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:bg-[#2a2a2a]"
+                    ? "text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a2a2a]"
                     : "text-slate-600"
                 }`}
               >

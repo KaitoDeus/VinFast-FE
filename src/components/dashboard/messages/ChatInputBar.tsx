@@ -28,7 +28,7 @@ export function ChatInputBar({ onSendMessage }: ChatInputBarProps) {
         {/* Emoji Button */}
         <button
           type="button"
-          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
+          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
           title="Add Emoji"
         >
           <Smile className="w-5 h-5" />
@@ -46,7 +46,7 @@ export function ChatInputBar({ onSendMessage }: ChatInputBarProps) {
         {/* Attachment Button */}
         <button
           type="button"
-          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-colors cursor-pointer"
+          className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
           title="Attach File"
         >
           <Paperclip className="w-5 h-5" />

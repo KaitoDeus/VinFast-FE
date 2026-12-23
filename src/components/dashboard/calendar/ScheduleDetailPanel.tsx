@@ -21,7 +21,7 @@ export function ScheduleDetailPanel({ event, onClose }: ScheduleDetailPanelProps
         <h3 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">{t("calendar.scheduleDetail")}</h3>
         <button
           onClick={onClose}
-          className="p-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:bg-[#2a2a2a] transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-[#2a2a2a] transition-colors cursor-pointer"
           title="Close Panel"
         >
           <X className="w-5 h-5" />

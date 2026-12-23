@@ -66,7 +66,7 @@ export function TrackingSidebarList({
                 ${
                   isSelected
                     ? "bg-slate-100 dark:bg-[#2a2a2a] border-[#38bdf8]/60 shadow-md ring-1 ring-[#38bdf8]/30"
-                    : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:bg-[#262626] hover:border-slate-300 dark:hover:border-[#444444]"
+                    : "bg-white dark:bg-[#1f1f1f] border-slate-200 dark:border-[#333333] hover:bg-slate-50 dark:hover:bg-[#262626] hover:border-slate-300 dark:hover:border-[#444444]"
                 }`}
             >
               <div className="flex items-center gap-3 min-w-0">

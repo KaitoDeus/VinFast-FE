@@ -71,7 +71,7 @@ export function DriversTable({
                 <tr
                   key={driver.id}
                   onClick={() => onSelectDriver(driver)}
-                  className={`hover:bg-slate-50 dark:bg-[#262626] transition-colors cursor-pointer ${
+                  className={`hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors cursor-pointer ${
                     isSelected ? "bg-slate-50 dark:bg-[#262626]/80 ring-1 ring-[#38bdf8]/40" : ""
                   }`}
                 >

@@ -235,7 +235,7 @@ export function FullBookingsTable() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
               {filteredBookings.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50 dark:bg-[#262626] transition-colors">
+                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors">
                   <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold">{item.id}</td>
                   <td className="py-3.5 px-3 text-slate-600 dark:text-slate-400">{item.bookingDate}</td>
                   <td className="py-3.5 px-3 text-slate-900 dark:text-white font-semibold">{item.clientName}</td>
@@ -310,23 +310,23 @@ export function FullBookingsTable() {
 
         {/* Page Buttons */}
         <div className="flex items-center gap-1.5 font-semibold">
-          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all text-xs cursor-pointer">
+          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-white transition-all text-xs cursor-pointer">
             &lt; {t("common.prev")}
           </button>
           <button className="w-8 h-8 rounded-xl bg-[#be123c] text-white font-extrabold flex items-center justify-center shadow-md text-xs">
             1
           </button>
-          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             2
           </button>
-          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             3
           </button>
           <span className="px-1 text-slate-600 dark:text-slate-400">..</span>
-          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
+          <button className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#333333] hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-center font-bold text-xs cursor-pointer">
             18
           </button>
-          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition-all text-xs cursor-pointer">
+          <button className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-100 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#333333] hover:text-slate-900 dark:hover:text-white transition-all text-xs cursor-pointer">
             {t("common.next")} &gt;
           </button>
         </div>

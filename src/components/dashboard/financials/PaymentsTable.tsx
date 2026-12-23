@@ -223,7 +223,7 @@ export function PaymentsTable({
                 return (
                   <tr
                     key={payment.id}
-                    className={`hover:bg-slate-50 dark:bg-[#262626] transition-colors ${
+                    className={`hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors ${
                       isSelected ? "bg-slate-50 dark:bg-[#262626]/80" : ""
                     }`}
                   >

@@ -60,7 +60,7 @@ export function BookingsTable() {
           </div>
 
           {/* Filter Button */}
-          <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-[#333333] transition-colors shrink-0 cursor-pointer">
+          <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-[#333333] bg-slate-50 dark:bg-[#2a2a2a] text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#333333] transition-colors shrink-0 cursor-pointer">
             <Filter className="w-3.5 h-3.5" />
             <span>{t("common.filter")}</span>
           </button>
@@ -177,7 +177,7 @@ export function BookingsTable() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a] font-medium text-slate-700 dark:text-slate-200">
               {bookings.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-50 dark:bg-[#262626] transition-colors">
+                <tr key={item.id} className="hover:bg-slate-50 dark:hover:bg-slate-50 dark:hover:bg-[#262626] transition-colors">
                   <td className="py-3.5 px-4 text-slate-900 dark:text-white font-bold">{item.id}</td>
                   <td className="py-3.5 px-3 text-slate-600 dark:text-slate-400 dark:text-slate-400">{item.bookingDate}</td>
                   <td className="py-3.5 px-3 text-slate-900 dark:text-white font-semibold">{item.clientName}</td>
