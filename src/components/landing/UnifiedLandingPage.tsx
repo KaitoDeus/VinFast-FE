@@ -57,6 +57,7 @@ export function UnifiedLandingPage() {
     { name: t("nav.specs"), href: "#specs" },
     { name: t("nav.colors"), href: "#colors" },
     { name: t("nav.faq"), href: "#faq" },
+    { name: lang === "vi" ? "Tra cứu BH" : "Portal", href: "/portal" },
   ];
 
   const valueProps = [

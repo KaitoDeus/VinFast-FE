@@ -65,6 +65,15 @@ export function TopHeader() {
     if (pathname === "/dashboard/tracking") return t("header.tracking");
     if (pathname === "/dashboard/messages") return t("header.messages");
     if (pathname === "/dashboard/bookings") return t("header.bookings");
+    if (pathname.startsWith("/dashboard/preorders")) {
+      return lang === "vi" ? "Đơn đặt cọc B2C" : "B2C Pre-Orders";
+    }
+    if (pathname.startsWith("/dashboard/reports")) {
+      return lang === "vi" ? "Báo cáo & Xuất dữ liệu" : "Reports & Export";
+    }
+    if (pathname.startsWith("/dashboard/settings")) {
+      return lang === "vi" ? "Hồ sơ & Cài đặt" : "Profile & Settings";
+    }
     if (pathname === "/dashboard/units") return t("header.units");
     if (pathname.startsWith("/dashboard/units/")) {
       return lang === "vi" ? "Chi tiết xe" : "Unit Details";
@@ -240,7 +249,7 @@ export function TopHeader() {
                   <span>{t("profile.overview")}</span>
                 </Link>
                 <Link
-                  href="/dashboard/warranty/claims"
+                  href="/dashboard/settings"
                   onClick={() => setUserMenuOpen(false)}
                   className={`flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-xl transition-colors ${
                     isDark
@@ -249,7 +258,7 @@ export function TopHeader() {
                   }`}
                 >
                   <Settings className="w-4 h-4 text-slate-600 dark:text-slate-400" />
-                  <span>{lang === "vi" ? "Quản lý bảo hành" : "Warranty Center"}</span>
+                  <span>{lang === "vi" ? "Hồ sơ & Cài đặt" : "Profile & Settings"}</span>
                 </Link>
                 <div className={`h-px my-1 ${isDark ? "bg-[#3a3a3a]" : "bg-slate-200"}`} />
                 <button

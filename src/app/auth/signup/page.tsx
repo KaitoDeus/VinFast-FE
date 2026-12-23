@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function AuthSignUpRedirect() {
+export default function LegacyAuthSignupRedirect() {
   redirect("/register");
 }

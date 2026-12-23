@@ -20,6 +20,10 @@ interface SearchHit {
 const ROUTES: Array<{ href: string; vi: string; en: string; keywords: string }> = [
   { href: "/dashboard", vi: "Tổng quan", en: "Overview", keywords: "dashboard home kpi" },
   { href: "/dashboard/bookings", vi: "Đơn đặt xe", en: "Bookings", keywords: "booking order rent" },
+  { href: "/dashboard/preorders", vi: "Đơn đặt cọc B2C", en: "B2C Pre-Orders", keywords: "preorder deposit lead" },
+  { href: "/dashboard/reports", vi: "Báo cáo & Xuất file", en: "Reports & Export", keywords: "report csv excel pdf export" },
+  { href: "/dashboard/settings", vi: "Hồ sơ & Cài đặt", en: "Profile & Settings", keywords: "profile password settings avatar" },
+  { href: "/portal", vi: "Cổng Khách hàng (Tra cứu VIN)", en: "Customer Portal", keywords: "portal vin warranty lookup" },
   { href: "/dashboard/units", vi: "Kho xe đa hãng", en: "Fleet Units", keywords: "vehicle car vin vf8 vf9" },
   { href: "/dashboard/calendar", vi: "Lịch biểu & Lịch hẹn", en: "Calendar & Appointments", keywords: "calendar schedule appointment" },
   { href: "/dashboard/clients", vi: "Khách hàng", en: "Clients", keywords: "client customer" },

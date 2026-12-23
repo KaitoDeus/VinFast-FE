@@ -9,6 +9,7 @@ import { useAuth } from "@/components/providers/auth-provider";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+import { ConfirmModal } from "@/components/dashboard/common/ConfirmModal";
 
 export default function WarrantyPoliciesPage() {
   const { lang } = useLanguage();
@@ -19,6 +20,8 @@ export default function WarrantyPoliciesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [form, setForm] = useState({ name: "", description: "", durationMonths: "48", mileageLimit: "100000", coverageType: "BUMPER_TO_BUMPER", applicableModels: "VF 8, VF 9" });
 
   const loadPolicies = useCallback(async () => {
@@ -51,12 +54,15 @@ export default function WarrantyPoliciesPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!window.confirm(lang === "vi" ? "Xóa chính sách này?" : "Delete this policy?")) return;
+    setDeleting(true);
     try {
       await api.delete(`/policies/${id}`);
+      setConfirmDeleteId(null);
       await loadPolicies();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Xóa chính sách thất bại.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -87,7 +93,7 @@ export default function WarrantyPoliciesPage() {
                   <span className="text-[11px] font-bold text-sky-700 dark:text-[#38bdf8]">{p.coverageType}</span>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">{p.name}</h3>
                 </div>
-                {canEdit && <button type="button" onClick={() => void handleDelete(p.id)} className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"><Trash2 className="w-4 h-4" /></button>}
+                {canEdit && <button type="button" onClick={() => setConfirmDeleteId(p.id)} className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"><Trash2 className="w-4 h-4" /></button>}
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-400">{p.description || "—"}</p>
               <div className="flex flex-wrap gap-3 text-xs font-semibold text-slate-700 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-[#2a2a2a]">
@@ -130,6 +136,16 @@ export default function WarrantyPoliciesPage() {
           </form>
         </div>
       )}
+      <ConfirmModal
+        open={confirmDeleteId !== null}
+        title={lang === "vi" ? "Xóa chính sách bảo hành?" : "Delete warranty policy?"}
+        description={lang === "vi" ? "Chính sách bảo hành này sẽ bị gỡ bỏ khỏi danh mục áp dụng." : "This policy will be removed from the active catalog."}
+        confirmLabel={lang === "vi" ? "Xóa chính sách" : "Delete"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteId(null)}
+        onConfirm={() => { if (confirmDeleteId !== null) void handleDelete(confirmDeleteId); }}
+      />
     </div>
   );
 }

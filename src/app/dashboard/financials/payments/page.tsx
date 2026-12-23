@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Plus, RefreshCw, CheckCircle2, X, Receipt } from "lucide-react";
+import { Plus, RefreshCw, CheckCircle2, X, Receipt, CreditCard } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { api } from "@/lib/api/client";
 import { FinancialOverviewDto, InvoiceDto } from "@/lib/api/types";
 import { extractArray, formatVND } from "@/lib/format";
@@ -11,8 +12,10 @@ import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
 
 export default function PaymentsPage() {
   const { lang } = useLanguage();
+  const router = useRouter();
   const [overview, setOverview] = useState<FinancialOverviewDto | null>(null);
   const [invoices, setInvoices] = useState<InvoiceDto[]>([]);
+  const [txns, setTxns] = useState<Array<{ id: number; txnRef: string; gateway: string; targetType: string; targetCode: string; amount: number; status: string; sandboxMode: boolean; createdAt?: string }>>([]);
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,12 +28,14 @@ export default function PaymentsPage() {
     setError(null);
     try {
       const qs = statusFilter === "ALL" ? "" : `&status=${encodeURIComponent(statusFilter)}`;
-      const [oRes, iRes] = await Promise.all([
+      const [oRes, iRes, tRes] = await Promise.all([
         api.get<FinancialOverviewDto>("/financials/overview"),
         api.get<unknown>(`/invoices?page=0&size=50${qs}`),
+        api.get<unknown>("/payments"),
       ]);
       setOverview(oRes);
       setInvoices(extractArray<InvoiceDto>(iRes, ["invoices"]));
+      setTxns(extractArray(tRes));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể tải dữ liệu hóa đơn.");
     } finally {
@@ -70,6 +75,24 @@ export default function PaymentsPage() {
       await loadData();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Xác nhận thanh toán thất bại.");
+    }
+  };
+
+  const handleOnlineCheckout = async (numericId: number, gateway: "VNPAY" | "MOMO" | "STRIPE") => {
+    setError(null);
+    try {
+      const txn = await api.post<{ paymentUrl?: string; txnRef: string }>("/payments/checkout", {
+        gateway,
+        targetType: "INVOICE",
+        targetId: numericId,
+      });
+      if (txn?.paymentUrl?.includes("/payments/sandbox-checkout")) {
+        router.push(`/payments/sandbox-checkout?txnRef=${encodeURIComponent(txn.txnRef)}`);
+      } else if (txn?.paymentUrl) {
+        window.location.assign(txn.paymentUrl);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Không thể khởi tạo cổng thanh toán.");
     }
   };
 
@@ -142,16 +165,61 @@ export default function PaymentsPage() {
                           {inv.status}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right">
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
                         {inv.status.toUpperCase() !== "COMPLETED" && (
-                          <button type="button" onClick={() => void handleMarkPaid(inv.numericId)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer">
-                            <CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Xác nhận thu" : "Mark Paid"}
-                          </button>
+                          <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                            <button type="button" onClick={() => void handleOnlineCheckout(inv.numericId, "VNPAY")} className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#1464f4] hover:bg-[#0f52cc] text-white text-[11px] font-semibold cursor-pointer">
+                              <CreditCard className="w-3 h-3" /> VNPay
+                            </button>
+                            <button type="button" onClick={() => void handleOnlineCheckout(inv.numericId, "MOMO")} className="px-2 py-1 rounded-lg bg-[#be123c] hover:bg-[#9f1239] text-white text-[11px] font-semibold cursor-pointer">
+                              MoMo
+                            </button>
+                            <button type="button" onClick={() => void handleOnlineCheckout(inv.numericId, "STRIPE")} className="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[11px] font-semibold cursor-pointer">
+                              Stripe
+                            </button>
+                            <button type="button" onClick={() => void handleMarkPaid(inv.numericId)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-semibold cursor-pointer">
+                              <CheckCircle2 className="w-3 h-3" /> {lang === "vi" ? "Đã thu" : "Mark Paid"}
+                            </button>
+                          </div>
                         )}
                       </td>
                     </tr>
                   ))
                 )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {txns.length > 0 && (
+        <div className="bg-white dark:bg-[#1f1f1f] border border-slate-200 dark:border-[#333333] rounded-2xl overflow-hidden">
+          <div className="px-4 py-3 border-b border-slate-200 dark:border-[#333333]">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              {lang === "vi" ? "Lịch sử giao dịch cổng thanh toán (VNPay / MoMo / Stripe)" : "Gateway Payment Transactions"}
+            </h3>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[680px]">
+              <thead className="bg-slate-50 dark:bg-[#262626] text-slate-600 dark:text-slate-400">
+                <tr>
+                  <th className="py-2.5 px-4 font-semibold">TxnRef</th>
+                  <th className="py-2.5 px-4 font-semibold">{lang === "vi" ? "Cổng" : "Gateway"}</th>
+                  <th className="py-2.5 px-4 font-semibold">{lang === "vi" ? "Đối tượng" : "Target"}</th>
+                  <th className="py-2.5 px-4 font-semibold">{lang === "vi" ? "Số tiền" : "Amount"}</th>
+                  <th className="py-2.5 px-4 font-semibold">{lang === "vi" ? "Trạng thái" : "Status"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#2a2a2a]">
+                {txns.slice(0, 15).map((t) => (
+                  <tr key={t.id}>
+                    <td className="py-2.5 px-4 font-mono text-slate-900 dark:text-white">{t.txnRef}</td>
+                    <td className="py-2.5 px-4 font-semibold text-slate-700 dark:text-slate-300">{t.gateway}{t.sandboxMode ? " (Sandbox)" : ""}</td>
+                    <td className="py-2.5 px-4 font-mono text-slate-600 dark:text-slate-400">{t.targetType} · {t.targetCode}</td>
+                    <td className="py-2.5 px-4 font-bold text-slate-900 dark:text-white">{formatVND(Number(t.amount), lang)}</td>
+                    <td className="py-2.5 px-4 font-bold text-sky-700 dark:text-[#38bdf8]">{t.status}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

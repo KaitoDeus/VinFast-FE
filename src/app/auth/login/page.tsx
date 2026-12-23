@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function AuthLoginRedirect() {
+export default function LegacyAuthLoginRedirect() {
   redirect("/login");
 }

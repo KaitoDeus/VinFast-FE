@@ -18,6 +18,7 @@ interface AuthContextValue {
   login: (identifier: string, password: string, rememberMe?: boolean) => Promise<UserSummary>;
   register: (fullName: string, email: string, password: string) => Promise<RegisterResponse>;
   logout: () => Promise<void>;
+  refreshUser: (updated?: UserSummary) => Promise<void>;
   hasRole: (...roles: string[]) => boolean;
 }
 
@@ -113,6 +114,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const refreshUser = useCallback(async (updated?: UserSummary) => {
+    const profile = updated ?? (await api.get<UserSummary>("/auth/me"));
+    setUser(profile);
+    if (typeof window !== "undefined") {
+      window.localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(profile));
+    }
+  }, []);
+
   const hasRole = useCallback(
     (...allowed: string[]) => {
       if (!user) return false;
@@ -136,6 +145,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         login,
         register,
         logout,
+        refreshUser,
         hasRole,
       }}
     >

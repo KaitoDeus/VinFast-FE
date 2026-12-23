@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
-export default function AuthResetPasswordRedirect() {
+export default function LegacyAuthResetRedirect() {
   redirect("/forgot-password");
 }

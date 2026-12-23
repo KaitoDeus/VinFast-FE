@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, KeyRound, Mail, Phone, ArrowRight, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { CheckCircle2, KeyRound, Mail, Phone, ArrowRight, X, CreditCard } from "lucide-react";
+import { api } from "@/lib/api/client";
 import { useLanguage } from "@/components/language-provider";
 
 interface PreorderSuccessModalProps {
@@ -25,8 +27,30 @@ export function PreorderSuccessModal({
   customerData,
 }: PreorderSuccessModalProps) {
   const { t } = useLanguage();
+  const router = useRouter();
+  const [paying, setPaying] = useState(false);
 
   if (!isOpen) return null;
+
+  const handlePayDeposit = async (gateway: "VNPAY" | "MOMO" | "STRIPE") => {
+    if (!customerData.preorderId || !customerData.email) return;
+    setPaying(true);
+    try {
+      const txn = await api.post<{ paymentUrl?: string; txnRef: string }>(
+        "/payments/preorder-checkout",
+        { gateway, preorderCode: customerData.preorderId, email: customerData.email },
+        { skipAuth: true }
+      );
+      if (txn?.paymentUrl?.includes("/payments/sandbox-checkout")) {
+        onClose();
+        router.push(`/payments/sandbox-checkout?txnRef=${encodeURIComponent(txn.txnRef)}`);
+      } else if (txn?.paymentUrl) {
+        window.location.assign(txn.paymentUrl);
+      }
+    } finally {
+      setPaying(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
@@ -126,6 +150,21 @@ export function PreorderSuccessModal({
 
         {/* Action Buttons */}
         <div className="space-y-2.5 pt-1">
+          {customerData.preorderId && (
+            <div className="grid grid-cols-3 gap-2">
+              {(["VNPAY", "MOMO", "STRIPE"] as const).map((gw) => (
+                <button
+                  key={gw}
+                  type="button"
+                  disabled={paying}
+                  onClick={() => void handlePayDeposit(gw)}
+                  className="py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer disabled:opacity-60"
+                >
+                  <CreditCard className="w-3.5 h-3.5" /> {gw}
+                </button>
+              ))}
+            </div>
+          )}
           <Link
             href={`/login?email=${encodeURIComponent(customerData.email)}`}
             className="w-full py-3.5 px-5 rounded-2xl bg-[#1464f4] hover:bg-[#0f52cc] text-white font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#1464f4]/25 transition-all active:scale-[0.98]"

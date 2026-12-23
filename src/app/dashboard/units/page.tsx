@@ -10,6 +10,7 @@ import { CAR_BRAND_CATALOG, CAR_CATEGORIES } from "@/data/carCatalog";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+import { ConfirmModal } from "@/components/dashboard/common/ConfirmModal";
 
 const FALLBACK_CAR_IMG = "/cars/vf8.jpg";
 
@@ -22,6 +23,8 @@ export default function UnitsPage() {
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [form, setForm] = useState({
     vin: "",
     brand: "VinFast",
@@ -92,13 +95,16 @@ export default function UnitsPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!window.confirm(lang === "vi" ? "Xóa xe này khỏi hệ thống?" : "Delete this vehicle?")) return;
+    setDeleting(true);
     setError(null);
     try {
       await api.delete(`/vehicles/${id}`);
+      setConfirmDeleteId(null);
       await loadUnits();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể xóa xe.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -174,7 +180,7 @@ export default function UnitsPage() {
                   <Link href={`/dashboard/units/${u.id}`} className="text-xs font-bold text-[#1464f4] dark:text-[#38bdf8] hover:underline">
                     {lang === "vi" ? "Chi tiết & Dự đoán AI →" : "Details & AI Predict →"}
                   </Link>
-                  <button type="button" onClick={() => void handleDelete(u.id)} aria-label="Delete vehicle" className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer">
+                  <button type="button" onClick={() => setConfirmDeleteId(u.id)} aria-label="Delete vehicle" className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
@@ -222,6 +228,16 @@ export default function UnitsPage() {
           </form>
         </div>
       )}
+      <ConfirmModal
+        open={confirmDeleteId !== null}
+        title={lang === "vi" ? "Xóa xe khỏi hệ thống?" : "Delete vehicle?"}
+        description={lang === "vi" ? "Dữ liệu xe đã chọn sẽ bị xóa khỏi kho xe đa hãng." : "The selected vehicle will be removed from the fleet catalog."}
+        confirmLabel={lang === "vi" ? "Xóa xe" : "Delete"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteId(null)}
+        onConfirm={() => { if (confirmDeleteId !== null) void handleDelete(confirmDeleteId); }}
+      />
     </div>
   );
 }

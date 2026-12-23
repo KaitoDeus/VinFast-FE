@@ -8,6 +8,7 @@ import { extractArray } from "@/lib/format";
 import { useLanguage } from "@/components/language-provider";
 import { ApiErrorBanner } from "@/components/dashboard/common/ApiErrorBanner";
 import { LoadingSkeleton } from "@/components/dashboard/common/LoadingSkeleton";
+import { ConfirmModal } from "@/components/dashboard/common/ConfirmModal";
 
 const ROLES = ["ADMIN", "EVM_STAFF", "SC_STAFF", "SC_TECHNICIAN", "FLEET_MANAGER", "DISPATCHER", "CLIENT"];
 
@@ -17,6 +18,8 @@ export default function AdminUsersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
   const [form, setForm] = useState({ username: "", fullName: "", email: "", password: "Password@123", phone: "", serviceCenter: "SC-HANOI-01", role: "SC_STAFF" });
 
   const loadUsers = useCallback(async () => {
@@ -69,13 +72,16 @@ export default function AdminUsersPage() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!window.confirm(lang === "vi" ? "Xóa tài khoản này?" : "Delete this user?")) return;
+    setDeleting(true);
     setError(null);
     try {
       await api.delete(`/admin/users/${id}`);
+      setConfirmDeleteId(null);
       await loadUsers();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Xóa tài khoản thất bại.");
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -124,7 +130,7 @@ export default function AdminUsersPage() {
                   </td>
                   <td className="py-3 px-4 text-right space-x-1">
                     <button type="button" onClick={() => void handleToggle(u.id)} aria-label="Toggle active" className="p-1.5 rounded-lg border border-slate-200 dark:border-[#3a3a3a] text-slate-700 dark:text-slate-200 cursor-pointer"><Power className="w-4 h-4" /></button>
-                    <button type="button" onClick={() => void handleDelete(u.id)} aria-label="Delete user" className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                    <button type="button" onClick={() => setConfirmDeleteId(u.id)} aria-label="Delete user" className="p-1.5 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                   </td>
                 </tr>
               ))}
@@ -156,6 +162,16 @@ export default function AdminUsersPage() {
           </form>
         </div>
       )}
+      <ConfirmModal
+        open={confirmDeleteId !== null}
+        title={lang === "vi" ? "Xóa tài khoản người dùng?" : "Delete user account?"}
+        description={lang === "vi" ? "Hành động này sẽ gỡ bỏ tài khoản khỏi hệ thống và không thể hoàn tác." : "This action removes the account permanently and cannot be undone."}
+        confirmLabel={lang === "vi" ? "Xóa tài khoản" : "Delete"}
+        cancelLabel={lang === "vi" ? "Hủy" : "Cancel"}
+        loading={deleting}
+        onCancel={() => setConfirmDeleteId(null)}
+        onConfirm={() => { if (confirmDeleteId !== null) void handleDelete(confirmDeleteId); }}
+      />
     </div>
   );
 }

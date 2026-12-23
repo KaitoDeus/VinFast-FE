@@ -29,6 +29,9 @@ import {
   Users,
   ScrollText,
   Sparkles,
+  ShoppingBag,
+  BarChart3,
+  UserCog,
 } from "lucide-react";
 
 export function Sidebar() {
@@ -63,6 +66,7 @@ export function Sidebar() {
   const navItems = [
     { name: t("sidebar.dashboard"), icon: LayoutGrid, href: "/dashboard" },
     { name: t("sidebar.bookings"), icon: CheckSquare, href: "/dashboard/bookings" },
+    { name: lang === "vi" ? "Đặt cọc B2C" : "Pre-Orders", icon: ShoppingBag, href: "/dashboard/preorders" },
     { name: t("sidebar.units"), icon: Car, href: "/dashboard/units" },
     { name: t("sidebar.calendar"), icon: CalendarDays, href: "/dashboard/calendar" },
     { name: t("sidebar.clients"), icon: UserCircle, href: "/dashboard/clients" },
@@ -136,8 +140,10 @@ export function Sidebar() {
           },
         ]
       : []),
+    { name: lang === "vi" ? "Báo cáo & Xuất file" : "Reports", icon: BarChart3, href: "/dashboard/reports" },
     { name: t("sidebar.tracking"), icon: Activity, href: "/dashboard/tracking" },
     { name: t("sidebar.messages"), icon: MessageCircle, href: "/dashboard/messages" },
+    { name: lang === "vi" ? "Hồ sơ & Cài đặt" : "Settings", icon: UserCog, href: "/dashboard/settings" },
   ];
 
   const handleLogout = async () => {
