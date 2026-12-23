@@ -87,7 +87,7 @@ const jsonLdSchema = {
         addressLocality: "Hà Nội",
         addressCountry: "VN",
       },
-      priceRange: "21.000.000 VNĐ - 1.980.000.000 VNĐ",
+      priceRange: "21.000.000 VNĐ - 52.000.000 VNĐ",
     },
     {
       "@type": "Product",

@@ -5,13 +5,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "@/components/theme-provider";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 import { useMobileMenu } from "@/hooks";
 import { AnalyticsManager } from "@/infrastructure/analytics";
 import { Sun, Moon, Menu, X } from "lucide-react";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { isAuthenticated } = useAuth();
   const { mobileMenuOpen, toggleMobileMenu, closeMobileMenu } = useMobileMenu();
 
   const navLinks = [
@@ -94,6 +96,20 @@ export function Header() {
                 <span className="text-xs text-primary">→</span>
               </Link>
             ))}
+            <Link
+              href={isAuthenticated ? "/dashboard" : "/login"}
+              onClick={closeMobileMenu}
+              className="theme-text hover:text-primary font-bold text-base py-2.5 transition-colors flex items-center justify-between"
+            >
+              <span>
+                {isAuthenticated
+                  ? "Dashboard"
+                  : lang === "vi"
+                  ? "Đăng nhập"
+                  : "Sign in"}
+              </span>
+              <span className="text-xs text-primary">→</span>
+            </Link>
           </nav>
         </div>
       )}

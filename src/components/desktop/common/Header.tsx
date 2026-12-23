@@ -5,12 +5,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { useTheme } from "@/components/theme-provider";
 import { useLanguage } from "@/components/language-provider";
+import { useAuth } from "@/components/providers/auth-provider";
 import { AnalyticsManager } from "@/infrastructure/analytics";
 import { Sun, Moon } from "lucide-react";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+  const { isAuthenticated } = useAuth();
 
   const navLinks = [
     { name: t("nav.about"), href: "#about" },
@@ -74,11 +76,23 @@ export function Header() {
             )}
           </button>
 
+          {/* Auth / Dashboard Entry */}
+          <Link
+            href={isAuthenticated ? "/dashboard" : "/login"}
+            className="text-sm font-bold theme-text px-4 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            {isAuthenticated
+              ? "Dashboard"
+              : lang === "vi"
+              ? "Đăng nhập"
+              : "Sign in"}
+          </Link>
+
           {/* Enlarged CTA Pre-Order Button */}
           <Link
             href="#preorder"
             onClick={handlePreorderClick}
-            className="bg-[#00a8ff] hover:bg-[#0093e0] text-white font-extrabold text-[16px] px-7 py-3 rounded-full transition-all duration-200 shadow-lg shadow-cyan-500/25 active:scale-95 text-center"
+            className="bg-[#0077b6] hover:bg-[#025d8f] text-white font-extrabold text-[15px] px-6 py-2.5 rounded-full transition-all duration-200 shadow-lg shadow-cyan-500/20 active:scale-95 text-center"
           >
             {t("nav.preorder")}
           </Link>

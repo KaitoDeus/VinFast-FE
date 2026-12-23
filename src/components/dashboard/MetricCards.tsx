@@ -10,7 +10,7 @@ export function MetricCards() {
   const cards = [
     {
       title: t("metrics.revenue"),
-      value: "$8,450",
+      value: "215 tr ₫",
       subtext: t("metrics.fromLastWeek"),
       trend: "+2.85%",
       isPositive: true,

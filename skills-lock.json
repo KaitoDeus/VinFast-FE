@@ -13,6 +13,12 @@
       "skillPath": "archify-pr/SKILL.md",
       "computedHash": "7e3baaaa9eb9c010ac8e46101f4c0f95cb52637349ed49d62ad94840634f2eba"
     },
+    "astryx": {
+      "source": "meta/astryx",
+      "sourceType": "github",
+      "skillPath": "plugins/astryx/skills/astryx/SKILL.md",
+      "computedHash": "ad5beebc6d60f1cc2ce503ccf037106f782f05489461a1822a051ae12d68fe80"
+    },
     "design-taste-frontend": {
       "source": "Leonxlnx/taste-skill",
       "sourceType": "github",
